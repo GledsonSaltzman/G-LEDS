@@ -1,6 +1,6 @@
 {
-  "name": "Palifer Orçamentos",
-  "description": "Sistema profissional de digitação de orçamentos, cadastro automático de produtos e preços, catálogo completo Palifer Distribuidora e geração de PDF.",
+  "name": "G-LEDS",
+  "description": "Sistema profissional de digitação de orçamentos, cadastro automático de produtos e preços, catálogo completo G-LEDS  Distribuidora e geração de PDF.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
