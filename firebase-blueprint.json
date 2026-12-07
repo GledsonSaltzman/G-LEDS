@@ -1,0 +1,592 @@
+{
+  "entities": {
+    "Seller": {
+      "title": "Seller",
+      "description": "Registered salesperson profile and role metadata for G-leds.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the seller."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Full display name of the seller."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Verified login email of the seller."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40,
+          "description": "Seller WhatsApp or phone number."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["vendedor", "admin"],
+          "description": "Access role assigned to the seller."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the seller account is active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["uid", "name", "email", "phone", "role", "active", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator lookup document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Quote": {
+      "title": "Quote",
+      "description": "Commercial quote created by a registered seller.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "number": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "sellerEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "createdAtISO": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "updatedAtISO": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "validUntil": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "orderDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "status": {
+          "type": "string",
+          "enum": ["rascunho", "enviado", "aprovado"]
+        },
+        "customer": {
+          "type": "object",
+          "description": "Embedded snapshot of the customer for this quote."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list (max 120) of quoted line items."
+        },
+        "discountPercent": {
+          "type": "number"
+        },
+        "freightType": {
+          "type": "string",
+          "enum": ["CIF", "FOB"]
+        },
+        "freightValue": {
+          "type": "number"
+        },
+        "paymentTerms": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "installmentDays": {
+          "type": "array",
+          "description": "Bounded list (max 24) of boleto term days."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "number",
+        "sellerId",
+        "sellerName",
+        "sellerEmail",
+        "createdAtISO",
+        "updatedAtISO",
+        "validUntil",
+        "orderDate",
+        "status",
+        "customer",
+        "items",
+        "discountPercent",
+        "freightType",
+        "freightValue",
+        "paymentTerms",
+        "installmentDays",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Customer registered by a seller.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "document": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "city": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "address": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "defaultPaymentTerms": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "createdAtISO": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "updatedAtISO": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "sellerId",
+        "sellerName",
+        "name",
+        "document",
+        "phone",
+        "email",
+        "city",
+        "address",
+        "defaultPaymentTerms",
+        "notes",
+        "createdAtISO",
+        "updatedAtISO",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BoletoEntry": {
+      "title": "BoletoEntry",
+      "description": "Financial boleto installment generated for a confirmed order.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "quoteId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "quoteNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "customerId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "customerDocument": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "installmentNumber": {
+          "type": "number"
+        },
+        "installmentTotal": {
+          "type": "number"
+        },
+        "termDays": {
+          "type": "number"
+        },
+        "issueDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "dueDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "amount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["em_aberto", "pago"]
+        },
+        "paidAt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "sellerId",
+        "sellerName",
+        "quoteId",
+        "quoteNumber",
+        "customerId",
+        "customerName",
+        "customerDocument",
+        "customerPhone",
+        "installmentNumber",
+        "installmentTotal",
+        "termDays",
+        "issueDate",
+        "dueDate",
+        "amount",
+        "status",
+        "paidAt",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomProduct": {
+      "title": "CustomProduct",
+      "description": "Custom product or custom price override saved by a seller.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "price": {
+          "type": "number"
+        },
+        "multiple": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "source": {
+          "type": "string",
+          "enum": ["catalog", "custom"]
+        },
+        "updatedAtISO": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "sellerId",
+        "code",
+        "name",
+        "brand",
+        "price",
+        "multiple",
+        "source",
+        "updatedAtISO",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CompanySettings": {
+      "title": "CompanySettings",
+      "description": "Shared commercial configuration for G-leds.",
+      "type": "object",
+      "properties": {
+        "companyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "campaignLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "whatsapp": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "minOrderValue": {
+          "type": "number"
+        },
+        "minBoletoValue": {
+          "type": "number"
+        },
+        "defaultFreight": {
+          "type": "string",
+          "enum": ["CIF", "FOB"]
+        },
+        "defaultPaymentTerms": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "defaultNotes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "companyName",
+        "subtitle",
+        "campaignLabel",
+        "whatsapp",
+        "email",
+        "minOrderValue",
+        "minBoletoValue",
+        "defaultFreight",
+        "defaultPaymentTerms",
+        "defaultNotes",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/sellers/{sellerId}": {
+      "schema": { "$ref": "#/entities/Seller" },
+      "description": "Registered salesperson accounts and roles."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator lookup table."
+    },
+    "/quotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/Quote" },
+      "description": "Commercial quotes saved per seller."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customers registered per seller."
+    },
+    "/boletos/{boletoId}": {
+      "schema": { "$ref": "#/entities/BoletoEntry" },
+      "description": "Financial boleto due dates launched from confirmed orders."
+    },
+    "/customProducts/{productId}": {
+      "schema": { "$ref": "#/entities/CustomProduct" },
+      "description": "Seller-added products and custom prices persisted in Firestore."
+    },
+    "/companySettings/{docId}": {
+      "schema": { "$ref": "#/entities/CompanySettings" },
+      "description": "Shared G-leds commercial settings document ('default')."
+    }
+  }
+}

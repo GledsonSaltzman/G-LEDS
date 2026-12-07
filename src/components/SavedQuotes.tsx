@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
   Copy,
@@ -8,7 +8,7 @@ import {
   Search,
   Trash2,
 } from 'lucide-react';
-import { Quote, QuoteStatus } from '../types';
+import { Quote, QuoteStatus, SellerProfile } from '../types';
 import {
   calculateQuoteTotals,
   formatBRL,
@@ -18,6 +18,9 @@ import {
 
 interface SavedQuotesProps {
   quotes: Quote[];
+  sellers: SellerProfile[];
+  isAdmin: boolean;
+  initialSellerFilter?: string;
   activeQuoteId: string;
   boletosCountByQuoteId: Map<string, number>;
   onOpenQuote: (quote: Quote) => void;
@@ -43,6 +46,9 @@ const STATUS_TEXT_CLASS: Record<QuoteStatus, string> = {
 
 export function SavedQuotes({
   quotes,
+  sellers,
+  isAdmin,
+  initialSellerFilter = 'all',
   activeQuoteId,
   boletosCountByQuoteId,
   onOpenQuote,
@@ -55,13 +61,35 @@ export function SavedQuotes({
 }: SavedQuotesProps) {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | QuoteStatus>('all');
+  const [sellerFilter, setSellerFilter] = useState<string>(initialSellerFilter);
+
+  useEffect(() => {
+    setSellerFilter(initialSellerFilter);
+  }, [initialSellerFilter]);
+
+  const filtered = useMemo(() => {
+    const norm = normalizeSearch(search);
+    return quotes
+      .filter((q) => {
+        if (statusFilter !== 'all' && q.status !== statusFilter) return false;
+        if (isAdmin && sellerFilter !== 'all' && q.sellerId !== sellerFilter) return false;
+        if (!norm) return true;
+        const haystack = normalizeSearch(
+          `${q.number} ${q.customer.name} ${q.customer.city} ${q.customer.document} ${
+            q.sellerName || ''
+          } ${q.items.map((i) => `${i.code} ${i.name}`).join(' ')}`
+        );
+        return haystack.includes(norm);
+      })
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  }, [quotes, search, statusFilter, isAdmin, sellerFilter]);
 
   const kpis = useMemo(() => {
     let totalValue = 0;
     let approvedValue = 0;
     let approvedCount = 0;
 
-    for (const q of quotes) {
+    for (const q of filtered) {
       const t = calculateQuoteTotals(q.items, q.discountPercent, q.freightType, q.freightValue);
       totalValue += t.total;
       if (q.status === 'aprovado') {
@@ -70,28 +98,12 @@ export function SavedQuotes({
       }
     }
     return {
-      count: quotes.length,
+      count: filtered.length,
       totalValue,
       approvedCount,
       approvedValue,
     };
-  }, [quotes]);
-
-  const filtered = useMemo(() => {
-    const norm = normalizeSearch(search);
-    return quotes
-      .filter((q) => {
-        if (statusFilter !== 'all' && q.status !== statusFilter) return false;
-        if (!norm) return true;
-        const haystack = normalizeSearch(
-          `${q.number} ${q.customer.name} ${q.customer.city} ${q.customer.document} ${q.items
-            .map((i) => `${i.code} ${i.name}`)
-            .join(' ')}`
-        );
-        return haystack.includes(norm);
-      })
-      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-  }, [quotes, search, statusFilter]);
+  }, [filtered]);
 
   return (
     <div className="space-y-5">
@@ -127,7 +139,8 @@ export function SavedQuotes({
               Histórico de Orçamentos
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Abra qualquer orçamento salvo para continuar editando, duplicar ou exportar em PDF.
+              Orçamentos sincronizados no banco de dados em nuvem. Abra para editar, duplicar ou
+              gerar PDF.
             </p>
           </div>
           <button
@@ -147,10 +160,26 @@ export function SavedQuotes({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar por número, cliente, cidade ou produto..."
+              placeholder="Buscar por número, cliente, vendedor, cidade ou produto..."
               className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#162C42]"
             />
           </div>
+
+          {isAdmin && sellers.length > 0 && (
+            <select
+              aria-label="Filtrar por vendedor"
+              value={sellerFilter}
+              onChange={(e) => setSellerFilter(e.target.value)}
+              className="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-[#162C42]"
+            >
+              <option value="all">Todos os vendedores ({sellers.length})</option>
+              {sellers.map((s) => (
+                <option key={s.uid} value={s.uid}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          )}
 
           <div className="inline-flex p-1 bg-slate-100 rounded-lg border border-slate-200">
             {(
@@ -184,12 +213,12 @@ export function SavedQuotes({
           <div className="px-6 py-14 text-center">
             <p className="font-display text-base font-semibold text-slate-800">
               {quotes.length === 0
-                ? 'Nenhum orçamento salvo ainda'
+                ? 'Nenhum orçamento salvo no banco ainda'
                 : 'Nenhum orçamento encontrado com este filtro'}
             </p>
             <p className="text-sm text-slate-500 mt-1">
               {quotes.length === 0
-                ? 'Monte um orçamento na aba "Digitar Orçamento" e clique em Salvar Orçamento para armazená-lo aqui.'
+                ? 'Monte um orçamento na aba "Digitar Orçamento" e clique em Salvar para armazená-lo na nuvem.'
                 : 'Limpe os filtros para visualizar todos os orçamentos salvos.'}
             </p>
             {quotes.length === 0 && (
@@ -210,6 +239,7 @@ export function SavedQuotes({
                 <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-600">
                   <th className="py-3 pl-5 pr-3 w-36">Número</th>
                   <th className="py-3 px-3 min-w-[200px]">Cliente</th>
+                  {isAdmin && <th className="py-3 px-3 w-36">Vendedor</th>}
                   <th className="py-3 px-3 w-28">Emissão</th>
                   <th className="py-3 px-3 w-24 text-right">Itens</th>
                   <th className="py-3 px-3 w-32">Status</th>
@@ -226,8 +256,8 @@ export function SavedQuotes({
                     q.freightValue
                   );
                   const isCurrent = q.id === activeQuoteId;
-
                   const boletosCount = boletosCountByQuoteId.get(q.id) || 0;
+                  const lockedForSeller = !isAdmin && q.status === 'aprovado';
 
                   return (
                     <tr
@@ -245,7 +275,8 @@ export function SavedQuotes({
                         )}
                         {boletosCount > 0 && (
                           <div className="font-sans text-[11px] font-normal text-emerald-700">
-                            {boletosCount} {boletosCount === 1 ? 'boleto lançado' : 'boletos lançados'}
+                            {boletosCount}{' '}
+                            {boletosCount === 1 ? 'boleto lançado' : 'boletos lançados'}
                           </div>
                         )}
                       </td>
@@ -257,6 +288,11 @@ export function SavedQuotes({
                           {[q.customer.city, q.customer.phone].filter(Boolean).join(' · ') || '—'}
                         </div>
                       </td>
+                      {isAdmin && (
+                        <td className="py-3 px-3 text-xs text-slate-700 whitespace-nowrap">
+                          {q.sellerName || '—'}
+                        </td>
+                      )}
                       <td className="py-3 px-3 font-mono text-xs tabular-nums text-slate-600 whitespace-nowrap">
                         {formatDateBR(q.createdAt)}
                       </td>
@@ -267,8 +303,9 @@ export function SavedQuotes({
                         <select
                           aria-label={`Status do orçamento ${q.number}`}
                           value={q.status}
+                          disabled={lockedForSeller}
                           onChange={(e) => onChangeStatus(q.id, e.target.value as QuoteStatus)}
-                          className={`text-xs font-semibold bg-transparent border border-slate-200 rounded-md px-2 py-1 focus:outline-none focus:border-[#162C42] ${STATUS_TEXT_CLASS[q.status]}`}
+                          className={`text-xs font-semibold bg-transparent border border-slate-200 rounded-md px-2 py-1 focus:outline-none focus:border-[#162C42] disabled:opacity-60 ${STATUS_TEXT_CLASS[q.status]}`}
                         >
                           {(['rascunho', 'enviado', 'aprovado'] as const).map((st) => (
                             <option key={st} value={st} className="text-slate-900">
@@ -319,15 +356,17 @@ export function SavedQuotes({
                           >
                             <Copy className="w-3.5 h-3.5" />
                           </button>
-                          <button
-                            type="button"
-                            onClick={() => onDeleteQuote(q.id)}
-                            className="p-1.5 rounded-md text-slate-400 hover:text-rose-700 hover:bg-rose-50 transition-colors"
-                            title="Excluir orçamento"
-                            aria-label={`Excluir ${q.number}`}
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                          {!lockedForSeller && (
+                            <button
+                              type="button"
+                              onClick={() => onDeleteQuote(q.id)}
+                              className="p-1.5 rounded-md text-slate-400 hover:text-rose-700 hover:bg-rose-50 transition-colors"
+                              title="Excluir orçamento"
+                              aria-label={`Excluir ${q.number}`}
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          )}
                         </div>
                       </td>
                     </tr>

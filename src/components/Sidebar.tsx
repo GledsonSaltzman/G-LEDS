@@ -2,13 +2,15 @@ import {
   FileSpreadsheet,
   FolderClock,
   LayoutDashboard,
+  LogOut,
   Package,
   Settings,
+  UserCheck,
   Users,
   Wallet,
   X,
 } from 'lucide-react';
-import { ActiveTab, CompanySettings } from '../types';
+import { ActiveTab, CompanySettings, SellerProfile } from '../types';
 import { formatBRL } from '../utils/format';
 import { BrandLogo } from './BrandLogo';
 
@@ -20,6 +22,10 @@ interface SidebarProps {
   openBoletosCount: number;
   productsCount: number;
   customProductsCount: number;
+  sellersCount: number;
+  currentSeller: SellerProfile;
+  isAdmin: boolean;
+  onSignOut: () => void;
   settings: CompanySettings;
   mobileOpen: boolean;
   onCloseMobile: () => void;
@@ -33,6 +39,10 @@ export function Sidebar({
   openBoletosCount,
   productsCount,
   customProductsCount,
+  sellersCount,
+  currentSeller,
+  isAdmin,
+  onSignOut,
   settings,
   mobileOpen,
   onCloseMobile,
@@ -78,6 +88,12 @@ export function Sidebar({
       icon: Package,
     },
     {
+      id: 'sellers',
+      label: isAdmin ? 'Vendedores' : 'Meu Perfil',
+      meta: isAdmin ? String(sellersCount) : undefined,
+      icon: UserCheck,
+    },
+    {
       id: 'settings',
       label: 'Empresa e Backup',
       icon: Settings,
@@ -119,7 +135,7 @@ export function Sidebar({
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-3 py-4 space-y-1" aria-label="Navegação principal">
+      <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto" aria-label="Navegação principal">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -156,9 +172,8 @@ export function Sidebar({
         })}
       </nav>
 
-      {/* Commercial Reference Footer */}
-      <div className="px-5 py-4 border-t border-white/10 text-xs text-slate-300/85 space-y-2">
-        <div className="font-medium text-slate-200">Condições de Referência</div>
+      {/* Commercial Reference & Logged Seller Footer */}
+      <div className="px-4 py-3.5 border-t border-white/10 text-xs text-slate-300/85 space-y-3">
         <div className="space-y-1 text-slate-300/80">
           <div className="flex items-center justify-between gap-2">
             <span>Pedido mínimo</span>
@@ -173,19 +188,27 @@ export function Sidebar({
             </span>
           </div>
           <div className="flex items-center justify-between gap-2">
-            <span>Entrega padrão</span>
-            <span className="text-[#F5A623] font-medium">Frete {settings.defaultFreight}</span>
+            <span>Itens próprios</span>
+            <span className="font-mono tabular-nums text-white">{customProductsCount}</span>
           </div>
-          {settings.whatsapp && (
-            <div className="flex items-center justify-between gap-2">
-              <span>WhatsApp</span>
-              <span className="font-mono tabular-nums text-white">{settings.whatsapp}</span>
-            </div>
-          )}
         </div>
-        <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
-          <span>Itens próprios salvos</span>
-          <span className="font-mono tabular-nums text-slate-200">{customProductsCount}</span>
+
+        <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <div className="text-xs font-semibold text-white truncate">{currentSeller.name}</div>
+            <div className="text-[11px] text-slate-400 truncate">
+              {isAdmin ? 'Administrador' : 'Vendedor'} · {currentSeller.email}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onSignOut}
+            className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+            title="Sair da conta"
+            aria-label="Sair da conta"
+          >
+            <LogOut className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </div>

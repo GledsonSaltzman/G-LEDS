@@ -1,13 +1,17 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { onAuthStateChanged, signOut, User } from 'firebase/auth';
 import {
   CheckCircle2,
   FileDown,
   Info,
+  Loader2,
   Menu,
   Plus,
   Save,
   X,
 } from 'lucide-react';
+import { AuthScreen } from './components/AuthScreen';
+import { BrandLogo } from './components/BrandLogo';
 import { CompanySettingsView } from './components/CompanySettingsView';
 import { CustomerModal } from './components/CustomerModal';
 import { CustomersView } from './components/CustomersView';
@@ -17,7 +21,32 @@ import { NewProductModal } from './components/NewProductModal';
 import { ProductCatalog } from './components/ProductCatalog';
 import { QuoteBuilder } from './components/QuoteBuilder';
 import { SavedQuotes } from './components/SavedQuotes';
+import { SellersView } from './components/SellersView';
 import { Sidebar } from './components/Sidebar';
+import { auth } from './firebase';
+import {
+  confirmOrderAtomicBatch,
+  createBoletoDoc,
+  deleteBoletoDoc,
+  deleteCustomerDoc,
+  deleteCustomProductDoc,
+  deleteQuoteDoc,
+  ensureSellerProfile,
+  isBootstrappedAdminEmail,
+  loadCompanySettingsDoc,
+  sanitizeDocId,
+  saveCompanySettingsDoc,
+  saveCustomerDoc,
+  saveCustomProductDoc,
+  saveQuoteDoc,
+  subscribeBoletos,
+  subscribeCustomers,
+  subscribeCustomProducts,
+  subscribeQuotes,
+  subscribeSellers,
+  updateBoletoDoc,
+  updateSellerProfileDoc,
+} from './services/firestoreService';
 import {
   ActiveTab,
   BoletoEntry,
@@ -28,6 +57,8 @@ import {
   QuoteCustomer,
   QuoteItem,
   QuoteStatus,
+  SellerProfile,
+  SellerRole,
   ToastMessage,
 } from './types';
 import {
@@ -54,11 +85,7 @@ import {
   loadProducts,
   loadQuotes,
   loadSettings,
-  saveBoletos,
-  saveCustomers,
   saveDraftQuote,
-  saveProducts,
-  saveQuotes,
   saveSettings,
 } from './utils/storage';
 
@@ -69,22 +96,39 @@ const TAB_BREADCRUMB: Record<ActiveTab, string> = {
   customers: 'Clientes',
   finance: 'Financeiro',
   catalog: 'Catálogo e Preços',
+  sellers: 'Vendedores',
   settings: 'Empresa e Backup',
 };
 
+const BASE_CATALOG = getDefaultCatalogProducts();
+
 export default function App() {
+  // Authentication & Seller State
+  const [authReady, setAuthReady] = useState(false);
+  const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
+  const [profileLoading, setProfileLoading] = useState(false);
+  const [currentSeller, setCurrentSeller] = useState<SellerProfile | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const pendingRegMetaRef = useRef<{ name: string; phone: string } | null>(null);
+
+  // Cloud-Synced Collections
   const [settings, setSettings] = useState<CompanySettings>(() => loadSettings());
-  const [products, setProducts] = useState<Product[]>(() => loadProducts());
-  const [customers, setCustomers] = useState<Customer[]>(() => loadCustomers());
-  const [boletos, setBoletos] = useState<BoletoEntry[]>(() => loadBoletos());
-  const [quotes, setQuotes] = useState<Quote[]>(() => loadQuotes());
+  const [sellers, setSellers] = useState<SellerProfile[]>([]);
+  const [cloudCustomProducts, setCloudCustomProducts] = useState<Product[]>([]);
+  const [customers, setCustomers] = useState<Customer[]>([]);
+  const [boletos, setBoletos] = useState<BoletoEntry[]>([]);
+  const [quotes, setQuotes] = useState<Quote[]>([]);
+  const [cloudLoaded, setCloudLoaded] = useState(false);
+
   const [activeQuote, setActiveQuote] = useState<Quote>(() => {
     const draft = loadDraftQuote();
     if (draft) return draft;
-    return createEmptyQuote(loadQuotes(), loadSettings());
+    return createEmptyQuote([], loadSettings());
   });
 
+  // UI Navigation & Modals
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
+  const [quoteSellerFilter, setQuoteSellerFilter] = useState<string>('all');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [productModalOpen, setProductModalOpen] = useState(false);
@@ -93,44 +137,184 @@ export default function App() {
   const [customerModalOpen, setCustomerModalOpen] = useState(false);
   const [editingCustomer, setEditingCustomer] = useState<Customer | null>(null);
 
+  const [migratingLocal, setMigratingLocal] = useState(false);
+  const [migrationDismissed, setMigrationDismissed] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
-
-  // Automatic localStorage persistence
-  useEffect(() => {
-    saveProducts(products);
-  }, [products]);
-
-  useEffect(() => {
-    saveCustomers(customers);
-  }, [customers]);
-
-  useEffect(() => {
-    saveBoletos(boletos);
-  }, [boletos]);
-
-  useEffect(() => {
-    saveQuotes(quotes);
-  }, [quotes]);
-
-  useEffect(() => {
-    saveDraftQuote(activeQuote);
-  }, [activeQuote]);
-
-  useEffect(() => {
-    saveSettings(settings);
-  }, [settings]);
 
   const pushToast = useCallback((text: string, tone: ToastMessage['tone'] = 'success') => {
     const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     setToasts((prev) => [...prev.slice(-2), { id, text, tone }]);
     window.setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 4200);
+    }, 4500);
   }, []);
 
   const dismissToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
+
+  // Merge base 781-item catalog with Firestore seller custom products & price overrides
+  const products = useMemo<Product[]>(() => {
+    const overridesById = new Map<string, Product>();
+    const customList: Product[] = [];
+
+    for (const item of cloudCustomProducts) {
+      if (item.source === 'catalog') {
+        overridesById.set(item.id, item);
+      } else {
+        customList.push(item);
+      }
+    }
+
+    const mergedBase = BASE_CATALOG.map((baseItem) => {
+      const override = overridesById.get(baseItem.id);
+      return override ? { ...baseItem, ...override, source: 'catalog' as const } : baseItem;
+    });
+
+    return [...customList, ...mergedBase];
+  }, [cloudCustomProducts]);
+
+  // Keep draft quote saved locally per browser session (no Firestore write on keystrokes)
+  useEffect(() => {
+    saveDraftQuote(activeQuote);
+  }, [activeQuote]);
+
+  // Listen to Firebase Auth state
+  const hydrateSellerProfile = useCallback(async (user: User) => {
+    setProfileLoading(true);
+    try {
+      const result = await ensureSellerProfile(user, pendingRegMetaRef.current || undefined);
+      pendingRegMetaRef.current = null;
+      setCurrentSeller(result.profile);
+      setIsAdmin(result.isAdmin);
+    } finally {
+      setProfileLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (user) => {
+      setFirebaseUser(user);
+      setAuthReady(true);
+
+      if (!user || !user.emailVerified) {
+        setCurrentSeller(null);
+        setIsAdmin(false);
+        setSellers([]);
+        setQuotes([]);
+        setCustomers([]);
+        setBoletos([]);
+        setCloudCustomProducts([]);
+        setCloudLoaded(false);
+        return;
+      }
+
+      void hydrateSellerProfile(user);
+    });
+    return unsub;
+  }, [hydrateSellerProfile]);
+
+  const handleEmailVerifiedRefresh = useCallback(async () => {
+    if (!auth.currentUser) return;
+    await auth.currentUser.reload();
+    await auth.currentUser.getIdToken(true);
+    const refreshed = auth.currentUser;
+    setFirebaseUser(refreshed);
+    if (refreshed.emailVerified) {
+      await hydrateSellerProfile(refreshed);
+    }
+  }, [hydrateSellerProfile]);
+
+  const uid = firebaseUser?.emailVerified ? currentSeller?.uid : undefined;
+  const sellerActive = Boolean(currentSeller?.active);
+
+  // Attach bounded Firestore live listeners once verified + active
+  useEffect(() => {
+    if (!authReady || !uid || !sellerActive) return;
+
+    const unsubSellers = subscribeSellers(uid, isAdmin, (list) => {
+      setSellers(list);
+      const mine = list.find((s) => s.uid === uid);
+      if (mine) {
+        setCurrentSeller(mine);
+      }
+    });
+
+    const unsubQuotes = subscribeQuotes(uid, isAdmin, (list) => {
+      setQuotes(list);
+      setCloudLoaded(true);
+    });
+
+    const unsubCustomers = subscribeCustomers(uid, isAdmin, setCustomers);
+    const unsubBoletos = subscribeBoletos(uid, isAdmin, setBoletos);
+    const unsubProducts = subscribeCustomProducts(uid, isAdmin, setCloudCustomProducts);
+
+    void loadCompanySettingsDoc()
+      .then((cloudSettings) => {
+        if (cloudSettings) {
+          setSettings((prev) => {
+            const merged = { ...prev, ...cloudSettings };
+            saveSettings(merged);
+            return merged;
+          });
+        }
+      })
+      .catch(() => {
+        // Fallback cleanly to default G-leds settings
+      });
+
+    return () => {
+      unsubSellers();
+      unsubQuotes();
+      unsubCustomers();
+      unsubBoletos();
+      unsubProducts();
+    };
+  }, [authReady, uid, isAdmin, sellerActive]);
+
+  // Detect pre-login localStorage data for optional one-time migration
+  const localMigrationCount = useMemo(() => {
+    if (!cloudLoaded || migrationDismissed || quotes.length > 0 || customers.length > 0) return 0;
+    const localQ = loadQuotes();
+    const localC = loadCustomers();
+    const localB = loadBoletos();
+    const localCustomP = loadProducts().filter((p) => p.source === 'custom');
+    return localQ.length + localC.length + localB.length + localCustomP.length;
+  }, [cloudLoaded, migrationDismissed, quotes.length, customers.length]);
+
+  const handleMigrateLocalData = useCallback(async () => {
+    if (!currentSeller) return;
+    setMigratingLocal(true);
+    try {
+      const localQ = loadQuotes();
+      const localC = loadCustomers();
+      const localB = loadBoletos();
+      const localCustomP = loadProducts().filter((p) => p.source === 'custom');
+
+      for (const c of localC) {
+        await saveCustomerDoc(c, currentSeller, false);
+      }
+      for (const p of localCustomP) {
+        await saveCustomProductDoc(p, currentSeller, false);
+      }
+      for (const q of localQ) {
+        await saveQuoteDoc(q, currentSeller, false);
+      }
+      for (const b of localB) {
+        await createBoletoDoc(b, currentSeller);
+      }
+
+      setMigrationDismissed(true);
+      pushToast(
+        `Dados locais importados para o banco de dados (${localQ.length} orçamentos, ${localC.length} clientes, ${localB.length} boletos).`,
+        'success'
+      );
+    } catch {
+      pushToast('Não foi possível importar todos os dados locais. Tente novamente.', 'warning');
+    } finally {
+      setMigratingLocal(false);
+    }
+  }, [currentSeller, pushToast]);
 
   const customProductsCount = useMemo(
     () => products.filter((p) => p.source === 'custom').length,
@@ -166,9 +350,15 @@ export default function App() {
 
   const suggestedCode = useMemo(() => generateNextCustomCode(products), [products]);
 
-  // Auto-register or sync customer as soon as typed in QuoteBuilder or on save/confirm
+  const handleSignOut = useCallback(async () => {
+    await signOut(auth);
+    setActiveTab('dashboard');
+  }, []);
+
+  // Auto-register or sync customer to Firestore
   const handleAutoSaveCustomer = useCallback(
     (customerData: QuoteCustomer, options?: { silent?: boolean }): Customer | null => {
+      if (!currentSeller) return null;
       const trimmedName = customerData.name.trim();
       if (trimmedName.length < 2) return null;
 
@@ -206,12 +396,14 @@ export default function App() {
           city: nextCity,
           updatedAt: now,
         };
-        setCustomers((prev) => prev.map((c) => (c.id === existing.id ? updated : c)));
+        void saveCustomerDoc(updated, currentSeller, true);
         return updated;
       }
 
       const created: Customer = {
-        id: `cust-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        id: sanitizeDocId(`cust-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, 'cust'),
+        sellerId: currentSeller.uid,
+        sellerName: currentSeller.name,
         name: trimmedName,
         document: cleanDoc,
         phone: customerData.phone.trim(),
@@ -223,16 +415,15 @@ export default function App() {
         createdAt: todayISODate(),
         updatedAt: now,
       };
-      setCustomers((prev) => [created, ...prev]);
+      void saveCustomerDoc(created, currentSeller, false);
       if (!options?.silent) {
-        pushToast(`Cliente cadastrado automaticamente: ${created.name}`, 'success');
+        pushToast(`Cliente salvo no banco: ${created.name}`, 'success');
       }
       return created;
     },
-    [customers, settings.defaultPaymentTerms, pushToast]
+    [currentSeller, customers, settings.defaultPaymentTerms, pushToast]
   );
 
-  // Manual create/edit via CustomerModal
   const handleSaveCustomerModal = useCallback(
     (data: {
       id?: string;
@@ -245,12 +436,13 @@ export default function App() {
       defaultPaymentTerms: string;
       notes: string;
     }) => {
+      if (!currentSeller) return;
       const now = new Date().toISOString();
       if (data.id) {
-        setCustomers((prev) =>
-          prev.map((c) => (c.id === data.id ? { ...c, ...data, updatedAt: now } : c))
-        );
-        // Also reflect updated name/doc/phone/city if active quote uses this customer
+        const existing = customers.find((c) => c.id === data.id);
+        if (!existing) return;
+        const updated: Customer = { ...existing, ...data, updatedAt: now };
+        void saveCustomerDoc(updated, currentSeller, true);
         setActiveQuote((prev) =>
           prev.customer.customerId === data.id
             ? {
@@ -270,7 +462,9 @@ export default function App() {
       }
 
       const created: Customer = {
-        id: `cust-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        id: sanitizeDocId(`cust-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, 'cust'),
+        sellerId: currentSeller.uid,
+        sellerName: currentSeller.name,
         name: data.name,
         document: data.document,
         phone: data.phone,
@@ -282,16 +476,16 @@ export default function App() {
         createdAt: todayISODate(),
         updatedAt: now,
       };
-      setCustomers((prev) => [created, ...prev]);
-      pushToast(`Cliente cadastrado: ${created.name}`, 'success');
+      void saveCustomerDoc(created, currentSeller, false);
+      pushToast(`Cliente cadastrado no banco: ${created.name}`, 'success');
     },
-    [pushToast]
+    [currentSeller, customers, pushToast]
   );
 
   const handleDeleteCustomer = useCallback(
     (customerId: string) => {
       const target = customers.find((c) => c.id === customerId);
-      setCustomers((prev) => prev.filter((c) => c.id !== customerId));
+      void deleteCustomerDoc(customerId);
       if (target) {
         pushToast(`Cliente removido: ${target.name}`, 'warning');
       }
@@ -307,6 +501,9 @@ export default function App() {
         : fresh.installmentDays;
       const filled: Quote = {
         ...fresh,
+        sellerId: currentSeller?.uid,
+        sellerName: currentSeller?.name,
+        sellerEmail: currentSeller?.email,
         customer: {
           customerId: customer.id,
           name: customer.name,
@@ -321,10 +518,10 @@ export default function App() {
       setActiveTab('builder');
       pushToast(`Novo orçamento iniciado para ${customer.name}.`, 'info');
     },
-    [quotes, settings, pushToast]
+    [quotes, settings, currentSeller, pushToast]
   );
 
-  // Auto-save new product or price update directly from QuoteBuilder
+  // Auto-save new product or price update to Firestore
   const handleAutoSaveProduct = useCallback(
     (payload: {
       existingProductId?: string;
@@ -335,7 +532,6 @@ export default function App() {
       multiple: string;
     }): Product => {
       const now = new Date().toISOString();
-
       const existing =
         (payload.existingProductId
           ? products.find((p) => p.id === payload.existingProductId)
@@ -348,7 +544,10 @@ export default function App() {
           price: payload.price,
           updatedAt: now,
         };
-        setProducts((prev) => prev.map((p) => (p.id === existing.id ? updated : p)));
+        if (currentSeller) {
+          const existsInCloud = cloudCustomProducts.some((p) => p.id === updated.id);
+          void saveCustomProductDoc(updated, currentSeller, existsInCloud);
+        }
         pushToast(
           `Preço atualizado no catálogo: ${updated.name} — ${formatBRL(updated.price)}`,
           'info'
@@ -357,7 +556,8 @@ export default function App() {
       }
 
       const newProduct: Product = {
-        id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        id: sanitizeDocId(`custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, 'custom'),
+        sellerId: currentSeller?.uid,
         code: payload.code.trim() || generateNextCustomCode(products),
         name: payload.name.trim().toUpperCase(),
         brand: payload.brand.trim() || 'Próprio',
@@ -367,14 +567,16 @@ export default function App() {
         updatedAt: now,
       };
 
-      setProducts((prev) => [newProduct, ...prev]);
+      if (currentSeller) {
+        void saveCustomProductDoc(newProduct, currentSeller, false);
+      }
       pushToast(
-        `Novo produto salvo no catálogo: ${newProduct.name} (${formatBRL(newProduct.price)})`,
+        `Novo produto salvo no banco: ${newProduct.name} (${formatBRL(newProduct.price)})`,
         'success'
       );
       return newProduct;
     },
-    [products, pushToast]
+    [products, cloudCustomProducts, currentSeller, pushToast]
   );
 
   const handleSaveProductModal = useCallback(
@@ -386,29 +588,30 @@ export default function App() {
       price: number;
       multiple: string;
     }) => {
+      if (!currentSeller) return;
       const now = new Date().toISOString();
       if (data.id) {
-        setProducts((prev) =>
-          prev.map((p) =>
-            p.id === data.id
-              ? {
-                  ...p,
-                  code: data.code,
-                  name: data.name,
-                  brand: data.brand,
-                  price: data.price,
-                  multiple: data.multiple,
-                  updatedAt: now,
-                }
-              : p
-          )
-        );
+        const existing = products.find((p) => p.id === data.id);
+        const updated: Product = {
+          id: data.id,
+          code: data.code,
+          name: data.name,
+          brand: data.brand,
+          price: data.price,
+          multiple: data.multiple,
+          source: existing?.source || 'custom',
+          sellerId: existing?.sellerId || currentSeller.uid,
+          updatedAt: now,
+        };
+        const existsInCloud = cloudCustomProducts.some((p) => p.id === data.id);
+        void saveCustomProductDoc(updated, currentSeller, existsInCloud);
         pushToast(`Produto atualizado: ${data.name} (${formatBRL(data.price)})`);
         return;
       }
 
       const created: Product = {
-        id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        id: sanitizeDocId(`custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, 'custom'),
+        sellerId: currentSeller.uid,
         code: data.code,
         name: data.name,
         brand: data.brand,
@@ -417,35 +620,40 @@ export default function App() {
         source: 'custom',
         updatedAt: now,
       };
-      setProducts((prev) => [created, ...prev]);
+      void saveCustomProductDoc(created, currentSeller, false);
       pushToast(`Produto incluído no catálogo: ${created.name} (${formatBRL(created.price)})`);
     },
-    [pushToast]
+    [currentSeller, products, cloudCustomProducts, pushToast]
   );
 
   const handleQuickUpdatePrice = useCallback(
     (productId: string, newPrice: number) => {
+      if (!currentSeller) return;
       const target = products.find((p) => p.id === productId);
       if (!target) return;
-      setProducts((prev) =>
-        prev.map((p) =>
-          p.id === productId ? { ...p, price: newPrice, updatedAt: new Date().toISOString() } : p
-        )
-      );
+      const updated: Product = {
+        ...target,
+        price: newPrice,
+        updatedAt: new Date().toISOString(),
+      };
+      const existsInCloud = cloudCustomProducts.some((p) => p.id === productId);
+      void saveCustomProductDoc(updated, currentSeller, existsInCloud);
       pushToast(`Preço de ${target.code} atualizado para ${formatBRL(newPrice)}`, 'info');
     },
-    [products, pushToast]
+    [currentSeller, products, cloudCustomProducts, pushToast]
   );
 
   const handleDeleteProduct = useCallback(
     (productId: string) => {
-      const target = products.find((p) => p.id === productId);
-      setProducts((prev) => prev.filter((p) => p.id !== productId));
-      if (target) {
-        pushToast(`Produto removido do catálogo: ${target.name}`, 'warning');
+      const target = cloudCustomProducts.find((p) => p.id === productId);
+      if (!target) {
+        pushToast('Itens da tabela base não podem ser removidos; edite o preço se precisar.', 'info');
+        return;
       }
+      void deleteCustomProductDoc(productId);
+      pushToast(`Produto removido do catálogo: ${target.name}`, 'warning');
     },
-    [products, pushToast]
+    [cloudCustomProducts, pushToast]
   );
 
   const handleAddCatalogProductToQuote = useCallback(
@@ -467,7 +675,7 @@ export default function App() {
         }
 
         const nextItem: QuoteItem = {
-          id: `item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          id: sanitizeDocId(`item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, 'item'),
           productId: product.id,
           code: product.code,
           name: product.name,
@@ -490,67 +698,74 @@ export default function App() {
   );
 
   const handleSaveQuote = useCallback(() => {
+    if (!currentSeller) return;
     if (activeQuote.items.length === 0) {
       pushToast('Inclua ao menos um item antes de salvar o orçamento.', 'warning');
+      return;
+    }
+
+    const existingCloud = quotes.find((q) => q.id === activeQuote.id);
+    if (existingCloud && existingCloud.status === 'aprovado' && !isAdmin) {
+      pushToast(
+        'Pedidos já aprovados só podem ser alterados por um administrador. Use "Duplicar" para criar um novo orçamento.',
+        'warning'
+      );
       return;
     }
 
     const savedCust = handleAutoSaveCustomer(activeQuote.customer, { silent: true });
     const updatedQuote: Quote = {
       ...activeQuote,
+      id: sanitizeDocId(activeQuote.id, 'quote'),
+      sellerId: existingCloud?.sellerId || currentSeller.uid,
+      sellerName: existingCloud?.sellerName || currentSeller.name,
+      sellerEmail: existingCloud?.sellerEmail || currentSeller.email,
       customer: savedCust
         ? { ...activeQuote.customer, customerId: savedCust.id }
         : activeQuote.customer,
       updatedAt: new Date().toISOString(),
     };
 
-    setQuotes((prev) => {
-      const exists = prev.some((q) => q.id === updatedQuote.id);
-      if (exists) {
-        return prev.map((q) => (q.id === updatedQuote.id ? updatedQuote : q));
-      }
+    if (!existingCloud) {
       bumpQuoteSequence(updatedQuote.number);
-      return [updatedQuote, ...prev];
-    });
+    }
     setActiveQuote(updatedQuote);
-    pushToast(`Orçamento ${updatedQuote.number} salvo com sucesso.`, 'success');
-  }, [activeQuote, handleAutoSaveCustomer, pushToast]);
+    void saveQuoteDoc(updatedQuote, currentSeller, Boolean(existingCloud)).then(() => {
+      pushToast(`Orçamento ${updatedQuote.number} salvo no banco de dados.`, 'success');
+    });
+  }, [activeQuote, currentSeller, quotes, isAdmin, handleAutoSaveCustomer, pushToast]);
 
-  // Confirm order ("Efetuar Pedido") -> marks approved, saves customer & quote, launches boleto due dates in Financeiro
   const handleConfirmOrder = useCallback(
     (targetQuote?: Quote, regenerate = false) => {
+      if (!currentSeller) return;
       const source = targetQuote || activeQuote;
       if (source.items.length === 0) {
         pushToast('Adicione itens antes de efetuar o pedido.', 'warning');
         return;
       }
 
+      const existingCloud = quotes.find((q) => q.id === source.id);
+      if (existingCloud && existingCloud.status === 'aprovado' && !isAdmin && regenerate) {
+        pushToast('Somente administradores podem regerar boletos de um pedido já aprovado.', 'warning');
+        return;
+      }
+
       const savedCust = handleAutoSaveCustomer(source.customer, { silent: true });
       const orderDate = source.orderDate || todayISODate();
+      const safeQuoteId = sanitizeDocId(source.id, 'quote');
       const confirmedQuote: Quote = {
         ...source,
+        id: safeQuoteId,
+        sellerId: existingCloud?.sellerId || currentSeller.uid,
+        sellerName: existingCloud?.sellerName || currentSeller.name,
+        sellerEmail: existingCloud?.sellerEmail || currentSeller.email,
         status: 'aprovado',
         orderDate,
         customer: savedCust ? { ...source.customer, customerId: savedCust.id } : source.customer,
         updatedAt: new Date().toISOString(),
       };
 
-      // Upsert quote in saved history
-      setQuotes((prev) => {
-        const exists = prev.some((q) => q.id === confirmedQuote.id);
-        if (exists) {
-          return prev.map((q) => (q.id === confirmedQuote.id ? confirmedQuote : q));
-        }
-        bumpQuoteSequence(confirmedQuote.number);
-        return [confirmedQuote, ...prev];
-      });
-
-      if (activeQuote.id === confirmedQuote.id) {
-        setActiveQuote(confirmedQuote);
-      }
-
-      // Launch boletos if not yet launched (or replace if regenerate === true)
-      const existingForQuote = boletos.filter((b) => b.quoteId === confirmedQuote.id);
+      const existingForQuote = boletos.filter((b) => b.quoteId === safeQuoteId);
       if (existingForQuote.length > 0 && !regenerate) {
         pushToast(
           `Pedido ${confirmedQuote.number} já possui ${existingForQuote.length} boletos no Financeiro.`,
@@ -559,31 +774,51 @@ export default function App() {
         return;
       }
 
-      const newBoletos = buildBoletosForQuote(confirmedQuote, settings, orderDate);
-      setBoletos((prev) => {
-        const withoutOld = regenerate
-          ? prev.filter((b) => b.quoteId !== confirmedQuote.id)
-          : prev;
-        return [...newBoletos, ...withoutOld];
-      });
+      const newBoletos = buildBoletosForQuote(confirmedQuote, settings, orderDate).map((b) => ({
+        ...b,
+        id: sanitizeDocId(b.id, 'bol'),
+        sellerId: currentSeller.uid,
+        sellerName: currentSeller.name,
+      }));
+      const oldIdsToDelete = regenerate ? existingForQuote.map((b) => b.id) : [];
 
-      const datesSummary = newBoletos.map((b) => formatDateBR(b.dueDate)).join(', ');
-      pushToast(
-        `Pedido ${confirmedQuote.number} efetuado! ${newBoletos.length} ${
-          newBoletos.length === 1 ? 'boleto lançado' : 'boletos lançados'
-        } no Financeiro (${datesSummary}).`,
-        'success'
-      );
+      if (!existingCloud) {
+        bumpQuoteSequence(confirmedQuote.number);
+      }
+      if (activeQuote.id === source.id) {
+        setActiveQuote(confirmedQuote);
+      }
+
+      void confirmOrderAtomicBatch(
+        confirmedQuote,
+        newBoletos,
+        oldIdsToDelete,
+        currentSeller,
+        Boolean(existingCloud)
+      ).then(() => {
+        const datesSummary = newBoletos.map((b) => formatDateBR(b.dueDate)).join(', ');
+        pushToast(
+          `Pedido ${confirmedQuote.number} efetuado e salvo no banco! ${newBoletos.length} ${
+            newBoletos.length === 1 ? 'boleto lançado' : 'boletos lançados'
+          } (${datesSummary}).`,
+          'success'
+        );
+      });
     },
-    [activeQuote, boletos, handleAutoSaveCustomer, settings, pushToast]
+    [activeQuote, boletos, currentSeller, isAdmin, quotes, handleAutoSaveCustomer, settings, pushToast]
   );
 
   const handleNewQuote = useCallback(() => {
     const fresh = createEmptyQuote(quotes, settings);
-    setActiveQuote(fresh);
+    setActiveQuote({
+      ...fresh,
+      sellerId: currentSeller?.uid,
+      sellerName: currentSeller?.name,
+      sellerEmail: currentSeller?.email,
+    });
     setActiveTab('builder');
     pushToast(`Novo orçamento iniciado (${fresh.number}).`, 'info');
-  }, [quotes, settings, pushToast]);
+  }, [quotes, settings, currentSeller, pushToast]);
 
   const handleExportPDF = useCallback(
     async (quoteToExport: Quote) => {
@@ -592,21 +827,25 @@ export default function App() {
         return;
       }
       const savedCust = handleAutoSaveCustomer(quoteToExport.customer, { silent: true });
-      if (!quotes.some((q) => q.id === quoteToExport.id)) {
+      if (currentSeller && !quotes.some((q) => q.id === quoteToExport.id)) {
         const toStore: Quote = {
           ...quoteToExport,
+          id: sanitizeDocId(quoteToExport.id, 'quote'),
+          sellerId: currentSeller.uid,
+          sellerName: currentSeller.name,
+          sellerEmail: currentSeller.email,
           customer: savedCust
             ? { ...quoteToExport.customer, customerId: savedCust.id }
             : quoteToExport.customer,
           updatedAt: new Date().toISOString(),
         };
         bumpQuoteSequence(toStore.number);
-        setQuotes((prev) => [toStore, ...prev]);
+        void saveQuoteDoc(toStore, currentSeller, false);
       }
       await generateQuotePDF(quoteToExport, settings);
       pushToast(`PDF gerado para o orçamento ${quoteToExport.number}.`, 'success');
     },
-    [quotes, settings, handleAutoSaveCustomer, pushToast]
+    [currentSeller, quotes, settings, handleAutoSaveCustomer, pushToast]
   );
 
   const handleCopyWhatsApp = useCallback(async () => {
@@ -641,11 +880,15 @@ export default function App() {
 
   const handleDuplicateQuote = useCallback(
     (quote: Quote) => {
+      if (!currentSeller) return;
       const nextNum = getNextQuoteNumber(quotes);
       const copy: Quote = {
         ...quote,
-        id: `quote-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        id: sanitizeDocId(`quote-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, 'quote'),
         number: nextNum,
+        sellerId: currentSeller.uid,
+        sellerName: currentSeller.name,
+        sellerEmail: currentSeller.email,
         createdAt: todayISODate(),
         updatedAt: new Date().toISOString(),
         validUntil: addDaysISODate(7),
@@ -653,46 +896,52 @@ export default function App() {
         status: 'rascunho',
         items: quote.items.map((it) => ({
           ...it,
-          id: `item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          id: sanitizeDocId(`item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, 'item'),
         })),
       };
       bumpQuoteSequence(nextNum);
-      setQuotes((prev) => [copy, ...prev]);
+      void saveQuoteDoc(copy, currentSeller, false);
       setActiveQuote(copy);
       setActiveTab('builder');
       pushToast(`Orçamento duplicado como ${nextNum}.`, 'success');
     },
-    [quotes, pushToast]
+    [currentSeller, quotes, pushToast]
   );
 
   const handleDeleteQuote = useCallback(
     (quoteId: string) => {
       const target = quotes.find((q) => q.id === quoteId);
-      setQuotes((prev) => prev.filter((q) => q.id !== quoteId));
-      if (target) {
-        pushToast(`Orçamento ${target.number} excluído.`, 'warning');
+      if (!target) return;
+      if (target.status === 'aprovado' && !isAdmin) {
+        pushToast('Somente administradores podem excluir pedidos aprovados.', 'warning');
+        return;
       }
+      void deleteQuoteDoc(quoteId);
+      pushToast(`Orçamento ${target.number} excluído.`, 'warning');
     },
-    [quotes, pushToast]
+    [quotes, isAdmin, pushToast]
   );
 
   const handleChangeQuoteStatus = useCallback(
     (quoteId: string, status: QuoteStatus) => {
+      if (!currentSeller) return;
       const target = quotes.find((q) => q.id === quoteId);
-      if (status === 'aprovado' && target && !boletos.some((b) => b.quoteId === quoteId)) {
+      if (!target) return;
+      if (target.status === 'aprovado' && !isAdmin) {
+        pushToast('Somente administradores podem alterar status de pedidos aprovados.', 'warning');
+        return;
+      }
+      if (status === 'aprovado' && !boletos.some((b) => b.quoteId === quoteId)) {
         handleConfirmOrder({ ...target, status: 'aprovado' }, false);
         return;
       }
-      setQuotes((prev) =>
-        prev.map((q) =>
-          q.id === quoteId ? { ...q, status, updatedAt: new Date().toISOString() } : q
-        )
-      );
+      const updated: Quote = { ...target, status, updatedAt: new Date().toISOString() };
+      void saveQuoteDoc(updated, currentSeller, true);
       if (activeQuote.id === quoteId) {
-        setActiveQuote((prev) => ({ ...prev, status, updatedAt: new Date().toISOString() }));
+        setActiveQuote(updated);
       }
     },
-    [quotes, boletos, activeQuote.id, handleConfirmOrder]
+    [currentSeller, quotes, boletos, isAdmin, activeQuote.id, handleConfirmOrder, pushToast]
   );
 
   // Finance handlers
@@ -700,18 +949,15 @@ export default function App() {
     (boletoId: string) => {
       const target = boletos.find((b) => b.id === boletoId);
       if (!target) return;
+      if (target.status === 'pago' && !isAdmin) {
+        pushToast('Somente administradores podem reabrir um boleto já baixado como pago.', 'warning');
+        return;
+      }
       const nextStatus = target.status === 'pago' ? 'em_aberto' : 'pago';
-      setBoletos((prev) =>
-        prev.map((b) =>
-          b.id === boletoId
-            ? {
-                ...b,
-                status: nextStatus,
-                paidAt: nextStatus === 'pago' ? todayISODate() : undefined,
-              }
-            : b
-        )
-      );
+      void updateBoletoDoc(boletoId, {
+        status: nextStatus,
+        paidAt: nextStatus === 'pago' ? todayISODate() : '',
+      });
       pushToast(
         nextStatus === 'pago'
           ? `Baixa registrada: ${target.customerName} (${formatBRL(target.amount)}).`
@@ -719,19 +965,32 @@ export default function App() {
         nextStatus === 'pago' ? 'success' : 'info'
       );
     },
-    [boletos, pushToast]
+    [boletos, isAdmin, pushToast]
   );
 
-  const handleUpdateBoleto = useCallback((boletoId: string, patch: Partial<BoletoEntry>) => {
-    setBoletos((prev) => prev.map((b) => (b.id === boletoId ? { ...b, ...patch } : b)));
-  }, []);
+  const handleUpdateBoleto = useCallback(
+    (boletoId: string, patch: Partial<BoletoEntry>) => {
+      const target = boletos.find((b) => b.id === boletoId);
+      if (target?.status === 'pago' && !isAdmin) {
+        pushToast('Somente administradores podem editar boletos já pagos.', 'warning');
+        return;
+      }
+      void updateBoletoDoc(boletoId, patch);
+    },
+    [boletos, isAdmin, pushToast]
+  );
 
   const handleDeleteBoleto = useCallback(
     (boletoId: string) => {
-      setBoletos((prev) => prev.filter((b) => b.id !== boletoId));
+      const target = boletos.find((b) => b.id === boletoId);
+      if (target?.status === 'pago' && !isAdmin) {
+        pushToast('Somente administradores podem excluir boletos já pagos.', 'warning');
+        return;
+      }
+      void deleteBoletoDoc(boletoId);
       pushToast('Boleto removido do Financeiro.', 'warning');
     },
-    [pushToast]
+    [boletos, isAdmin, pushToast]
   );
 
   const handleAddManualBoleto = useCallback(
@@ -742,12 +1001,15 @@ export default function App() {
       amount: number;
       notes: string;
     }) => {
+      if (!currentSeller) return;
       const savedCust = handleAutoSaveCustomer(
         { name: payload.customerName, document: '', phone: '', city: '' },
         { silent: true }
       );
       const entry: BoletoEntry = {
-        id: `bol-manual-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        id: sanitizeDocId(`bol-manual-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, 'bol'),
+        sellerId: currentSeller.uid,
+        sellerName: currentSeller.name,
         quoteNumber: payload.quoteNumber,
         customerId: savedCust?.id,
         customerName: payload.customerName,
@@ -762,67 +1024,176 @@ export default function App() {
         status: 'em_aberto',
         notes: payload.notes || undefined,
       };
-      setBoletos((prev) => [entry, ...prev]);
+      void createBoletoDoc(entry, currentSeller);
       pushToast(
         `Boleto lançado para ${entry.customerName} · Venc. ${formatDateBR(entry.dueDate)} (${formatBRL(entry.amount)}).`,
         'success'
       );
     },
-    [handleAutoSaveCustomer, pushToast]
+    [currentSeller, handleAutoSaveCustomer, pushToast]
+  );
+
+  // Seller profile & team management handler
+  const handleUpdateSeller = useCallback(
+    async (
+      target: SellerProfile,
+      patch: { name?: string; phone?: string; role?: SellerRole; active?: boolean }
+    ) => {
+      await updateSellerProfileDoc(target, patch, {
+        isAdminActor: isAdmin,
+        isBootstrappedAdminActor: isBootstrappedAdminEmail(firebaseUser?.email),
+      });
+      pushToast(`Cadastro de vendedor atualizado: ${patch.name || target.name}`, 'success');
+    },
+    [isAdmin, firebaseUser?.email, pushToast]
   );
 
   const handleSaveSettings = useCallback(
     (next: CompanySettings) => {
       setSettings(next);
-      pushToast('Configurações da empresa salvas.', 'success');
+      saveSettings(next);
+      if (isAdmin) {
+        void saveCompanySettingsDoc(next);
+        pushToast('Configurações da empresa salvas no banco de dados.', 'success');
+      } else {
+        pushToast(
+          'Configurações atualizadas para sua sessão. Apenas administradores alteram o padrão global da empresa.',
+          'info'
+        );
+      }
     },
-    [pushToast]
+    [isAdmin, pushToast]
   );
 
   const handleImportBackup = useCallback(
     (payload: BackupPayload) => {
-      setProducts(payload.products);
-      setQuotes(payload.quotes);
-      if (Array.isArray(payload.customers)) setCustomers(payload.customers);
-      if (Array.isArray(payload.boletos)) setBoletos(payload.boletos);
-      if (payload.settings) {
-        setSettings((prev) => ({ ...prev, ...payload.settings }));
-      }
-      pushToast(
-        `Backup restaurado: ${payload.products.length} produtos, ${payload.customers?.length ?? 0} clientes, ${payload.quotes.length} orçamentos e ${payload.boletos?.length ?? 0} boletos.`,
-        'success'
-      );
+      if (!currentSeller) return;
+      void (async () => {
+        const customProds = payload.products.filter((p) => p.source === 'custom');
+        for (const p of customProds) {
+          await saveCustomProductDoc(p, currentSeller, cloudCustomProducts.some((x) => x.id === p.id));
+        }
+        if (Array.isArray(payload.customers)) {
+          for (const c of payload.customers) {
+            await saveCustomerDoc(c, currentSeller, customers.some((x) => x.id === c.id));
+          }
+        }
+        for (const q of payload.quotes) {
+          await saveQuoteDoc(q, currentSeller, quotes.some((x) => x.id === q.id));
+        }
+        if (Array.isArray(payload.boletos)) {
+          for (const b of payload.boletos) {
+            if (!boletos.some((x) => x.id === b.id)) {
+              await createBoletoDoc(b, currentSeller);
+            }
+          }
+        }
+        if (payload.settings && isAdmin) {
+          const merged = { ...settings, ...payload.settings };
+          setSettings(merged);
+          await saveCompanySettingsDoc(merged);
+        }
+        pushToast(
+          `Backup importado para o banco de dados: ${payload.quotes.length} orçamentos e ${payload.customers?.length ?? 0} clientes.`,
+          'success'
+        );
+      })();
     },
-    [pushToast]
+    [currentSeller, cloudCustomProducts, customers, quotes, boletos, isAdmin, settings, pushToast]
   );
 
   const handleRestorePaliferCatalog = useCallback(() => {
-    const customItems = products.filter((p) => p.source === 'custom');
-    const originalCatalog = getDefaultCatalogProducts();
-    setProducts([...customItems, ...originalCatalog]);
+    const catalogOverrides = cloudCustomProducts.filter((p) => p.source === 'catalog');
+    for (const ov of catalogOverrides) {
+      void deleteCustomProductDoc(ov.id);
+    }
     pushToast(
-      `Tabela Palifer 2026 restaurada (${originalCatalog.length} itens). Seus ${customItems.length} produtos próprios foram mantidos.`,
+      `Tabela base 2026 restaurada (${BASE_CATALOG.length} itens). Seus produtos próprios foram mantidos.`,
       'info'
     );
-  }, [products, pushToast]);
+  }, [cloudCustomProducts, pushToast]);
 
+  // =========================================================================
+  // Auth Gate
+  // =========================================================================
+  if (!authReady || profileLoading) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center gap-4 p-6">
+        <BrandLogo size="lg" />
+        <div className="flex items-center gap-2 text-sm font-medium text-slate-600">
+          <Loader2 className="w-4 h-4 animate-spin text-[#162C42]" />
+          Carregando sistema G-leds...
+        </div>
+      </div>
+    );
+  }
+
+  if (!firebaseUser) {
+    return (
+      <AuthScreen
+        pendingVerificationUser={null}
+        inactiveSellerEmail={null}
+        onEmailVerifiedRefresh={handleEmailVerifiedRefresh}
+        onPendingRegistrationMeta={(meta) => {
+          pendingRegMetaRef.current = meta;
+        }}
+      />
+    );
+  }
+
+  if (!firebaseUser.emailVerified) {
+    return (
+      <AuthScreen
+        pendingVerificationUser={firebaseUser}
+        inactiveSellerEmail={null}
+        onEmailVerifiedRefresh={handleEmailVerifiedRefresh}
+        onPendingRegistrationMeta={(meta) => {
+          pendingRegMetaRef.current = meta;
+        }}
+      />
+    );
+  }
+
+  if (!currentSeller || !currentSeller.active) {
+    return (
+      <AuthScreen
+        pendingVerificationUser={null}
+        inactiveSellerEmail={currentSeller?.email || firebaseUser.email || 'sua conta'}
+        onEmailVerifiedRefresh={handleEmailVerifiedRefresh}
+        onPendingRegistrationMeta={(meta) => {
+          pendingRegMetaRef.current = meta;
+        }}
+      />
+    );
+  }
+
+  // =========================================================================
+  // Authenticated Application Shell
+  // =========================================================================
   return (
     <div className="min-h-screen flex bg-slate-50 text-slate-900">
       <Sidebar
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={(tab) => {
+          if (tab !== 'quotes') setQuoteSellerFilter('all');
+          setActiveTab(tab);
+        }}
         quotesCount={quotes.length}
         customersCount={customers.length}
         openBoletosCount={openBoletosCount}
         productsCount={products.length}
         customProductsCount={customProductsCount}
+        sellersCount={sellers.length}
+        currentSeller={currentSeller}
+        isAdmin={isAdmin}
+        onSignOut={() => void handleSignOut()}
         settings={settings}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
       />
 
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Top Bar Contract: Breadcrumb on left, 1-2 single-line primary actions on right */}
+        {/* Top Bar */}
         <header className="sticky top-0 z-20 h-15 bg-white border-b border-slate-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
@@ -844,7 +1215,7 @@ export default function App() {
                 /
               </span>
               <span className="font-display font-bold text-slate-900 truncate">
-                {TAB_BREADCRUMB[activeTab]}
+                {activeTab === 'sellers' && !isAdmin ? 'Meu Perfil' : TAB_BREADCRUMB[activeTab]}
               </span>
             </nav>
           </div>
@@ -930,6 +1301,12 @@ export default function App() {
           {activeTab === 'dashboard' && (
             <DashboardView
               settings={settings}
+              currentSeller={currentSeller}
+              isAdmin={isAdmin}
+              sellersCount={sellers.length}
+              localMigrationCount={localMigrationCount}
+              migratingLocal={migratingLocal}
+              onMigrateLocalData={() => void handleMigrateLocalData()}
               activeQuote={activeQuote}
               quotes={quotes}
               customers={customers}
@@ -978,6 +1355,9 @@ export default function App() {
           {activeTab === 'quotes' && (
             <SavedQuotes
               quotes={quotes}
+              sellers={sellers}
+              isAdmin={isAdmin}
+              initialSellerFilter={quoteSellerFilter}
               activeQuoteId={activeQuote.id}
               boletosCountByQuoteId={boletosCountByQuoteId}
               onOpenQuote={handleOpenSavedQuote}
@@ -1035,6 +1415,22 @@ export default function App() {
               }}
               onQuickUpdatePrice={handleQuickUpdatePrice}
               onDeleteProduct={handleDeleteProduct}
+            />
+          )}
+
+          {activeTab === 'sellers' && (
+            <SellersView
+              currentSeller={currentSeller}
+              isAdmin={isAdmin}
+              isBootstrappedAdmin={isBootstrappedAdminEmail(firebaseUser.email)}
+              sellers={sellers}
+              quotes={quotes}
+              customers={customers}
+              onUpdateSeller={handleUpdateSeller}
+              onFilterQuotesBySeller={(sellerId) => {
+                setQuoteSellerFilter(sellerId);
+                setActiveTab('quotes');
+              }}
             />
           )}
 

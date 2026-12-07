@@ -5,6 +5,7 @@ import {
   CalendarClock,
   CheckCircle2,
   Clock,
+  CloudUpload,
   FileDown,
   FilePlus2,
   FileSpreadsheet,
@@ -13,6 +14,7 @@ import {
   Package,
   Plus,
   Settings,
+  UserCheck,
   Users,
   Wallet,
 } from 'lucide-react';
@@ -24,6 +26,7 @@ import {
   Product,
   Quote,
   QuoteStatus,
+  SellerProfile,
 } from '../types';
 import {
   calculateQuoteTotals,
@@ -35,6 +38,12 @@ import { BrandLogo } from './BrandLogo';
 
 interface DashboardViewProps {
   settings: CompanySettings;
+  currentSeller: SellerProfile;
+  isAdmin: boolean;
+  sellersCount: number;
+  localMigrationCount: number;
+  migratingLocal: boolean;
+  onMigrateLocalData: () => void;
   activeQuote: Quote;
   quotes: Quote[];
   customers: Customer[];
@@ -63,6 +72,12 @@ const STATUS_TEXT_CLASS: Record<QuoteStatus, string> = {
 
 export function DashboardView({
   settings,
+  currentSeller,
+  isAdmin,
+  sellersCount,
+  localMigrationCount,
+  migratingLocal,
+  onMigrateLocalData,
   activeQuote,
   quotes,
   customers,
@@ -190,7 +205,9 @@ export function DashboardView({
     {
       id: 'quotes',
       title: 'Orçamentos Salvos',
-      description: 'Consultar histórico, duplicar pedidos, aprovar e baixar PDFs',
+      description: isAdmin
+        ? 'Consultar histórico de todos os vendedores, aprovar e baixar PDFs'
+        : 'Consultar seus orçamentos salvos na nuvem, duplicar e baixar PDFs',
       metric: `${quotes.length} ${quotes.length === 1 ? 'salvo' : 'salvos'}`,
       icon: FolderClock,
     },
@@ -218,25 +235,57 @@ export function DashboardView({
       metric: `${products.length} itens`,
       icon: Package,
     },
-    {
-      id: 'settings',
-      title: 'Empresa e Backup',
-      description: 'Personalizar dados da G-leds para PDF e exportar/importar backup',
-      metric: settings.whatsapp || 'Configurar',
-      icon: Settings,
-    },
+    isAdmin
+      ? {
+          id: 'sellers',
+          title: 'Vendedores',
+          description: 'Gerenciar vendedores cadastrados, permissões e volume por vendedor',
+          metric: `${sellersCount} ${sellersCount === 1 ? 'vendedor' : 'vendedores'}`,
+          icon: UserCheck,
+        }
+      : {
+          id: 'settings',
+          title: 'Empresa e Backup',
+          description: 'Consultar dados da G-leds para PDF e exportar backup em JSON',
+          metric: settings.whatsapp || 'Configurar',
+          icon: Settings,
+        },
   ];
 
   return (
     <div className="space-y-6">
+      {/* Optional One-Click Local Data Migration Banner */}
+      {localMigrationCount > 0 && (
+        <section className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 text-xs text-amber-950">
+            <CloudUpload className="w-4 h-4 text-amber-700 shrink-0" />
+            <span>
+              Encontramos <strong>{localMigrationCount} registro(s)</strong> salvos localmente neste
+              navegador antes do login. Deseja enviar para a sua conta no banco de dados?
+            </span>
+          </div>
+          <button
+            type="button"
+            disabled={migratingLocal}
+            onClick={onMigrateLocalData}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#162C42] hover:bg-[#1E3A57] disabled:opacity-50 rounded-lg transition-colors whitespace-nowrap"
+          >
+            <CloudUpload className="w-3.5 h-3.5" />
+            {migratingLocal ? 'Enviando...' : 'Importar para a Nuvem'}
+          </button>
+        </section>
+      )}
+
       {/* Executive Welcome & Primary Action */}
       <section className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="flex items-center gap-4 min-w-0">
           <BrandLogo size="lg" />
           <div className="min-w-0">
-            <div className="text-xs font-medium text-slate-500">{todayLabel}</div>
+            <div className="text-xs font-medium text-slate-500">
+              {todayLabel} · {isAdmin ? 'Visão da Equipe (Admin)' : `Vendedor: ${currentSeller.name}`}
+            </div>
             <h1 className="font-display text-2xl font-bold text-slate-900 tracking-tight mt-0.5 truncate">
-              {settings.companyName || 'G-leds'} — Painel de Gestão
+              Olá, {currentSeller.name.split(' ')[0]} — {settings.companyName || 'G-leds'}
             </h1>
             <p className="text-xs text-slate-500 mt-1">
               {settings.subtitle}
@@ -386,7 +435,7 @@ export function DashboardView({
         </div>
       </section>
 
-      {/* 2-Column Live Operational Panels: Upcoming Boletos & Recent Quotes */}
+      {/* 2-Column Live Operational Panels */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
         {/* Left: Upcoming Boleto Due Dates */}
         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col">
@@ -502,7 +551,7 @@ export function DashboardView({
                 Orçamentos Recentes
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Últimos orçamentos e pedidos salvos no sistema
+                Últimos orçamentos e pedidos salvos no banco de dados
               </p>
             </div>
             <button
@@ -553,6 +602,16 @@ export function DashboardView({
                         <span className="font-mono font-semibold text-[#162C42]">
                           {q.number}
                         </span>
+                        {isAdmin && q.sellerName && (
+                          <>
+                            <span aria-hidden="true" className="text-slate-300">
+                              ·
+                            </span>
+                            <span className="text-slate-600 truncate max-w-[120px]">
+                              {q.sellerName}
+                            </span>
+                          </>
+                        )}
                         <span aria-hidden="true" className="text-slate-300">
                           ·
                         </span>

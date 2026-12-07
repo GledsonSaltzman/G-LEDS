@@ -1,5 +1,18 @@
 export type ProductSource = 'catalog' | 'custom';
 
+export type SellerRole = 'vendedor' | 'admin';
+
+export interface SellerProfile {
+  uid: string;
+  name: string;
+  email: string;
+  phone: string;
+  role: SellerRole;
+  active: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 export interface Product {
   id: string;
   code: string;
@@ -8,11 +21,14 @@ export interface Product {
   price: number;
   multiple: string;
   source: ProductSource;
+  sellerId?: string;
   updatedAt?: string;
 }
 
 export interface Customer {
   id: string;
+  sellerId?: string;
+  sellerName?: string;
   name: string;
   document: string;
   phone: string;
@@ -50,6 +66,9 @@ export interface QuoteCustomer {
 export interface Quote {
   id: string;
   number: string;
+  sellerId?: string;
+  sellerName?: string;
+  sellerEmail?: string;
   createdAt: string;
   updatedAt: string;
   validUntil: string;
@@ -69,6 +88,8 @@ export type BoletoStatus = 'em_aberto' | 'pago';
 
 export interface BoletoEntry {
   id: string;
+  sellerId?: string;
+  sellerName?: string;
   quoteId?: string;
   quoteNumber: string;
   customerId?: string;
@@ -106,6 +127,7 @@ export type ActiveTab =
   | 'customers'
   | 'finance'
   | 'catalog'
+  | 'sellers'
   | 'settings';
 
 export interface ToastMessage {

@@ -1,0 +1,469 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // Global Hardened Primitives
+    // =========================================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidOptionalId(id) {
+      return id is string && id.size() <= 128 && (id.size() == 0 || id.matches('^[a-zA-Z0-9_\\-]+$'));
+    }
+
+    function isOwner(uid) {
+      return isVerified() && request.auth.uid == uid;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'rodrigo.flavio57@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() ||
+        (isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isActiveSeller(uid) {
+      return exists(/databases/$(database)/documents/sellers/$(uid)) &&
+        get(/databases/$(database)/documents/sellers/$(uid)).data.active == true;
+    }
+
+    // =========================================================================
+    // Validation Blueprints (Anti-Update-Gap)
+    // =========================================================================
+    function isValidSeller(data, sellerId) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'phone', 'role', 'active', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'name', 'email', 'phone', 'role', 'active', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == sellerId &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.phone is string && data.phone.size() <= 40 &&
+        data.role in ['vendedor', 'admin'] &&
+        data.active is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data, adminId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.uid == adminId &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidQuoteCustomer(c) {
+      return c is map &&
+        c.keys().hasAll(['customerId', 'name', 'document', 'phone', 'city']) &&
+        c.keys().hasOnly(['customerId', 'name', 'document', 'phone', 'city']) &&
+        isValidOptionalId(c.customerId) &&
+        c.name is string && c.name.size() <= 160 &&
+        c.document is string && c.document.size() <= 40 &&
+        c.phone is string && c.phone.size() <= 40 &&
+        c.city is string && c.city.size() <= 120;
+    }
+
+    function isValidQuote(data, quoteId) {
+      return data.keys().hasAll([
+          'id', 'number', 'sellerId', 'sellerName', 'sellerEmail',
+          'createdAtISO', 'updatedAtISO', 'validUntil', 'orderDate', 'status',
+          'customer', 'items', 'discountPercent', 'freightType', 'freightValue',
+          'paymentTerms', 'installmentDays', 'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'number', 'sellerId', 'sellerName', 'sellerEmail',
+          'createdAtISO', 'updatedAtISO', 'validUntil', 'orderDate', 'status',
+          'customer', 'items', 'discountPercent', 'freightType', 'freightValue',
+          'paymentTerms', 'installmentDays', 'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == quoteId &&
+        data.number is string && data.number.size() >= 1 && data.number.size() <= 40 &&
+        isValidId(data.sellerId) &&
+        data.sellerName is string && data.sellerName.size() >= 1 && data.sellerName.size() <= 120 &&
+        data.sellerEmail is string && data.sellerEmail.size() >= 3 && data.sellerEmail.size() <= 160 &&
+        data.createdAtISO is string && data.createdAtISO.size() >= 1 && data.createdAtISO.size() <= 40 &&
+        data.updatedAtISO is string && data.updatedAtISO.size() >= 1 && data.updatedAtISO.size() <= 40 &&
+        data.validUntil is string && data.validUntil.size() <= 20 &&
+        data.orderDate is string && data.orderDate.size() <= 20 &&
+        data.status in ['rascunho', 'enviado', 'aprovado'] &&
+        isValidQuoteCustomer(data.customer) &&
+        data.items is list && data.items.size() <= 120 && (data.items.size() == 0 || data.items[0] is map) &&
+        data.discountPercent is number && data.discountPercent >= 0 && data.discountPercent <= 100 &&
+        data.freightType in ['CIF', 'FOB'] &&
+        data.freightValue is number && data.freightValue >= 0 && data.freightValue <= 10000000 &&
+        data.paymentTerms is string && data.paymentTerms.size() <= 200 &&
+        data.installmentDays is list && data.installmentDays.size() <= 24 && (data.installmentDays.size() == 0 || data.installmentDays[0] is number) &&
+        data.notes is string && data.notes.size() <= 2000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCustomer(data, customerId) {
+      return data.keys().hasAll([
+          'id', 'sellerId', 'sellerName', 'name', 'document', 'phone', 'email',
+          'city', 'address', 'defaultPaymentTerms', 'notes',
+          'createdAtISO', 'updatedAtISO', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'sellerId', 'sellerName', 'name', 'document', 'phone', 'email',
+          'city', 'address', 'defaultPaymentTerms', 'notes',
+          'createdAtISO', 'updatedAtISO', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == customerId &&
+        isValidId(data.sellerId) &&
+        data.sellerName is string && data.sellerName.size() >= 1 && data.sellerName.size() <= 120 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 160 &&
+        data.document is string && data.document.size() <= 40 &&
+        data.phone is string && data.phone.size() <= 40 &&
+        data.email is string && data.email.size() <= 160 &&
+        data.city is string && data.city.size() <= 120 &&
+        data.address is string && data.address.size() <= 240 &&
+        data.defaultPaymentTerms is string && data.defaultPaymentTerms.size() <= 200 &&
+        data.notes is string && data.notes.size() <= 1000 &&
+        data.createdAtISO is string && data.createdAtISO.size() >= 1 && data.createdAtISO.size() <= 40 &&
+        data.updatedAtISO is string && data.updatedAtISO.size() >= 1 && data.updatedAtISO.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBoleto(data, boletoId) {
+      return data.keys().hasAll([
+          'id', 'sellerId', 'sellerName', 'quoteId', 'quoteNumber', 'customerId',
+          'customerName', 'customerDocument', 'customerPhone',
+          'installmentNumber', 'installmentTotal', 'termDays',
+          'issueDate', 'dueDate', 'amount', 'status', 'paidAt', 'notes',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'sellerId', 'sellerName', 'quoteId', 'quoteNumber', 'customerId',
+          'customerName', 'customerDocument', 'customerPhone',
+          'installmentNumber', 'installmentTotal', 'termDays',
+          'issueDate', 'dueDate', 'amount', 'status', 'paidAt', 'notes',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == boletoId &&
+        isValidId(data.sellerId) &&
+        data.sellerName is string && data.sellerName.size() >= 1 && data.sellerName.size() <= 120 &&
+        isValidOptionalId(data.quoteId) &&
+        data.quoteNumber is string && data.quoteNumber.size() <= 40 &&
+        isValidOptionalId(data.customerId) &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 160 &&
+        data.customerDocument is string && data.customerDocument.size() <= 40 &&
+        data.customerPhone is string && data.customerPhone.size() <= 40 &&
+        data.installmentNumber is number && data.installmentNumber >= 1 && data.installmentNumber <= 24 &&
+        data.installmentTotal is number && data.installmentTotal >= 1 && data.installmentTotal <= 24 &&
+        data.termDays is number && data.termDays >= 0 && data.termDays <= 3650 &&
+        data.issueDate is string && data.issueDate.size() >= 1 && data.issueDate.size() <= 20 &&
+        data.dueDate is string && data.dueDate.size() >= 1 && data.dueDate.size() <= 20 &&
+        data.amount is number && data.amount >= 0 && data.amount <= 100000000 &&
+        data.status in ['em_aberto', 'pago'] &&
+        data.paidAt is string && data.paidAt.size() <= 20 &&
+        data.notes is string && data.notes.size() <= 1000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCustomProduct(data, productId) {
+      return data.keys().hasAll([
+          'id', 'sellerId', 'code', 'name', 'brand', 'price', 'multiple',
+          'source', 'updatedAtISO', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'sellerId', 'code', 'name', 'brand', 'price', 'multiple',
+          'source', 'updatedAtISO', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == productId &&
+        isValidId(data.sellerId) &&
+        data.code is string && data.code.size() <= 40 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 240 &&
+        data.brand is string && data.brand.size() <= 80 &&
+        data.price is number && data.price >= 0 && data.price <= 100000000 &&
+        data.multiple is string && data.multiple.size() <= 30 &&
+        data.source in ['catalog', 'custom'] &&
+        data.updatedAtISO is string && data.updatedAtISO.size() >= 1 && data.updatedAtISO.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCompanySettings(data) {
+      return data.keys().hasAll([
+          'companyName', 'subtitle', 'campaignLabel', 'whatsapp', 'email',
+          'minOrderValue', 'minBoletoValue', 'defaultFreight',
+          'defaultPaymentTerms', 'defaultNotes', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'companyName', 'subtitle', 'campaignLabel', 'whatsapp', 'email',
+          'minOrderValue', 'minBoletoValue', 'defaultFreight',
+          'defaultPaymentTerms', 'defaultNotes', 'updatedAt'
+        ]) &&
+        data.companyName is string && data.companyName.size() >= 1 && data.companyName.size() <= 120 &&
+        data.subtitle is string && data.subtitle.size() <= 160 &&
+        data.campaignLabel is string && data.campaignLabel.size() <= 120 &&
+        data.whatsapp is string && data.whatsapp.size() <= 40 &&
+        data.email is string && data.email.size() <= 160 &&
+        data.minOrderValue is number && data.minOrderValue >= 0 && data.minOrderValue <= 10000000 &&
+        data.minBoletoValue is number && data.minBoletoValue >= 0 && data.minBoletoValue <= 10000000 &&
+        data.defaultFreight in ['CIF', 'FOB'] &&
+        data.defaultPaymentTerms is string && data.defaultPaymentTerms.size() <= 200 &&
+        data.defaultNotes is string && data.defaultNotes.size() <= 2000 &&
+        data.updatedAt is timestamp;
+    }
+
+    // =========================================================================
+    // Collection Rules
+    // =========================================================================
+
+    // 1. Registered Sellers (PII isolated to owner or admin)
+    match /sellers/{sellerId} {
+      allow get: if isVerified() && isValidId(sellerId) && (isOwner(sellerId) || isAdmin());
+      allow list: if isVerified() && (existing().uid == request.auth.uid || isAdmin());
+
+      allow create: if isVerified() &&
+        isValidId(sellerId) &&
+        isValidSeller(incoming(), sellerId) &&
+        incoming().uid == request.auth.uid &&
+        incoming().email == request.auth.token.email &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        incoming().active == true &&
+        (incoming().role == 'vendedor' || isBootstrappedAdmin());
+
+      allow update: if isVerified() &&
+        isValidId(sellerId) &&
+        isValidSeller(incoming(), sellerId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'phone', 'role', 'active', 'updatedAt'])) ||
+          (isOwner(sellerId) && incoming().role == existing().role && incoming().active == existing().active && incoming().email == existing().email && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'phone', 'updatedAt']))
+        );
+
+      allow delete: if isVerified() && isValidId(sellerId) && isAdmin() && sellerId != request.auth.uid;
+    }
+
+    // 2. Trusted Admins Table
+    match /admins/{adminId} {
+      allow get: if isVerified() && isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isVerified() && isAdmin();
+      allow create: if isBootstrappedAdmin() &&
+        isValidId(adminId) &&
+        isValidAdminRecord(incoming(), adminId) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isBootstrappedAdmin() && isValidId(adminId) && adminId != request.auth.uid;
+    }
+
+    // 3. Commercial Quotes
+    match /quotes/{quoteId} {
+      allow get: if isVerified() && isValidId(quoteId) && (existing().sellerId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (existing().sellerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerified() &&
+        isValidId(quoteId) &&
+        isValidQuote(incoming(), quoteId) &&
+        incoming().sellerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (isActiveSeller(incoming().sellerId) || isAdmin());
+
+      allow update: if isVerified() &&
+        isValidId(quoteId) &&
+        isValidQuote(incoming(), quoteId) &&
+        incoming().id == existing().id &&
+        incoming().sellerId == existing().sellerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'number', 'sellerName', 'sellerEmail', 'updatedAtISO', 'validUntil',
+            'orderDate', 'status', 'customer', 'items', 'discountPercent',
+            'freightType', 'freightValue', 'paymentTerms', 'installmentDays', 'notes', 'updatedAt'
+          ])) ||
+          (existing().sellerId == request.auth.uid &&
+            existing().status != 'aprovado' &&
+            isActiveSeller(request.auth.uid) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'number', 'updatedAtISO', 'validUntil', 'orderDate', 'status',
+              'customer', 'items', 'discountPercent', 'freightType', 'freightValue',
+              'paymentTerms', 'installmentDays', 'notes', 'updatedAt'
+            ]))
+        );
+
+      allow delete: if isVerified() && isValidId(quoteId) && (
+        isAdmin() ||
+        (existing().sellerId == request.auth.uid && existing().status != 'aprovado' && isActiveSeller(request.auth.uid))
+      );
+    }
+
+    // 4. Customers
+    match /customers/{customerId} {
+      allow get: if isVerified() && isValidId(customerId) && (existing().sellerId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (existing().sellerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerified() &&
+        isValidId(customerId) &&
+        isValidCustomer(incoming(), customerId) &&
+        incoming().sellerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (isActiveSeller(incoming().sellerId) || isAdmin());
+
+      allow update: if isVerified() &&
+        isValidId(customerId) &&
+        isValidCustomer(incoming(), customerId) &&
+        incoming().id == existing().id &&
+        incoming().sellerId == existing().sellerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'document', 'phone', 'email', 'city', 'address',
+            'defaultPaymentTerms', 'notes', 'updatedAtISO', 'updatedAt'
+          ])) ||
+          (existing().sellerId == request.auth.uid &&
+            isActiveSeller(request.auth.uid) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'document', 'phone', 'email', 'city', 'address',
+              'defaultPaymentTerms', 'notes', 'updatedAtISO', 'updatedAt'
+            ]))
+        );
+
+      allow delete: if isVerified() && isValidId(customerId) && (
+        isAdmin() ||
+        (existing().sellerId == request.auth.uid && isActiveSeller(request.auth.uid))
+      );
+    }
+
+    // 5. Financial Boletos
+    match /boletos/{boletoId} {
+      allow get: if isVerified() && isValidId(boletoId) && (existing().sellerId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (existing().sellerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerified() &&
+        isValidId(boletoId) &&
+        isValidBoleto(incoming(), boletoId) &&
+        incoming().sellerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (isActiveSeller(incoming().sellerId) || isAdmin()) &&
+        (incoming().quoteId == '' || existsAfter(/databases/$(database)/documents/quotes/$(incoming().quoteId)));
+
+      allow update: if isVerified() &&
+        isValidId(boletoId) &&
+        isValidBoleto(incoming(), boletoId) &&
+        incoming().id == existing().id &&
+        incoming().sellerId == existing().sellerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'dueDate', 'amount', 'status', 'paidAt', 'notes', 'updatedAt'
+          ])) ||
+          (existing().sellerId == request.auth.uid &&
+            existing().status != 'pago' &&
+            isActiveSeller(request.auth.uid) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'dueDate', 'amount', 'status', 'paidAt', 'notes', 'updatedAt'
+            ]))
+        );
+
+      allow delete: if isVerified() && isValidId(boletoId) && (
+        isAdmin() ||
+        (existing().sellerId == request.auth.uid && existing().status != 'pago' && isActiveSeller(request.auth.uid))
+      );
+    }
+
+    // 6. Seller Custom Products / Price Overrides
+    match /customProducts/{productId} {
+      allow get: if isVerified() && isValidId(productId) && (existing().sellerId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (existing().sellerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerified() &&
+        isValidId(productId) &&
+        isValidCustomProduct(incoming(), productId) &&
+        incoming().sellerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (isActiveSeller(incoming().sellerId) || isAdmin());
+
+      allow update: if isVerified() &&
+        isValidId(productId) &&
+        isValidCustomProduct(incoming(), productId) &&
+        incoming().id == existing().id &&
+        incoming().sellerId == existing().sellerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'code', 'name', 'brand', 'price', 'multiple', 'updatedAtISO', 'updatedAt'
+          ])) ||
+          (existing().sellerId == request.auth.uid &&
+            isActiveSeller(request.auth.uid) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'code', 'name', 'brand', 'price', 'multiple', 'updatedAtISO', 'updatedAt'
+            ]))
+        );
+
+      allow delete: if isVerified() && isValidId(productId) && (
+        isAdmin() ||
+        (existing().sellerId == request.auth.uid && isActiveSeller(request.auth.uid))
+      );
+    }
+
+    // 7. Shared Company Settings (read by verified sellers, write by admin only)
+    match /companySettings/{docId} {
+      allow get: if isVerified() && isValidId(docId) && docId == 'default';
+      allow list: if false;
+
+      allow create: if isAdmin() &&
+        isValidId(docId) &&
+        docId == 'default' &&
+        isValidCompanySettings(incoming()) &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isAdmin() &&
+        isValidId(docId) &&
+        docId == 'default' &&
+        isValidCompanySettings(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'companyName', 'subtitle', 'campaignLabel', 'whatsapp', 'email',
+          'minOrderValue', 'minBoletoValue', 'defaultFreight',
+          'defaultPaymentTerms', 'defaultNotes', 'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+  }
+}
