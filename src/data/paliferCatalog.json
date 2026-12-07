@@ -1,0 +1,7031 @@
+[
+  {
+    "id": "palifer-465",
+    "code": "465",
+    "name": "FITA DUPLA FACE FIXA FORTE TRANSP 19MMX2M 3M",
+    "brand": "3M",
+    "price": 15.19,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2816",
+    "code": "2816",
+    "name": "FITA DUPLA FACE FIXAFORTE EXTREME 24MMX2M 3M",
+    "brand": "3M",
+    "price": 28.42,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-466",
+    "code": "466",
+    "name": "FITA DUPLA FACE VHB 4910 12MMX20M TRANSP 3M",
+    "brand": "3M",
+    "price": 60.11,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2815",
+    "code": "2815",
+    "name": "FITA DUPLA FACE VHB 4910 12MMX5M INTERNO 3M",
+    "brand": "3M",
+    "price": 19.85,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-467",
+    "code": "467",
+    "name": "FITA DUPLA FACE VHB 4910 19MMX20M TRANSP 3M",
+    "brand": "3M",
+    "price": 88.95,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-472",
+    "code": "472",
+    "name": "FITA ISOLANTE 33+ 19MMX10M 3M",
+    "brand": "3M",
+    "price": 16.35,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-473",
+    "code": "473",
+    "name": "FITA ISOLANTE 33+ 19MMX20M 3M (EMB. 12 RL)",
+    "brand": "3M",
+    "price": 26.5,
+    "multiple": "60",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1793",
+    "code": "1793",
+    "name": "FITA ISOLANTE IMPERIAL 18MMX10M AMARELO 3M (EMB.10 RL)",
+    "brand": "3M",
+    "price": 5.14,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1794",
+    "code": "1794",
+    "name": "FITA ISOLANTE IMPERIAL 18MMX10M AZUL 3M (EMB.10 RL)",
+    "brand": "3M",
+    "price": 5.0,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-476",
+    "code": "476",
+    "name": "FITA ISOLANTE IMPERIAL SLIM 18MMX20M 3M (EMB.10 RL)",
+    "brand": "3M",
+    "price": 7.2,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-478",
+    "code": "478",
+    "name": "LUBRIFICANTE P/PUXA FIO/CABOS 500ML 3M",
+    "brand": "3M",
+    "price": 25.15,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2272",
+    "code": "2272",
+    "name": "AQUECEDOR VERSATIL 127V 5500W",
+    "brand": "Lorenzetti",
+    "price": 295.58,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2273",
+    "code": "2273",
+    "name": "AQUECEDOR VERSATIL 220V 5500W",
+    "brand": "Lorenzetti",
+    "price": 295.58,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2274",
+    "code": "2274",
+    "name": "CANO BRANCO P/CHUVEIRO MONOCANO",
+    "brand": "Lorenzetti",
+    "price": 31.27,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2295",
+    "code": "2295",
+    "name": "CHUVEIRO TRADICAO 127V 5500W",
+    "brand": "Lorenzetti",
+    "price": 244.52,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2296",
+    "code": "2296",
+    "name": "CHUVEIRO TRADICAO 220V 6800W",
+    "brand": "Lorenzetti",
+    "price": 244.52,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1335",
+    "code": "1335",
+    "name": "DUCHA ADVANCED 5500W 127V LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 174.31,
+    "multiple": "5",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1336",
+    "code": "1336",
+    "name": "DUCHA ADVANCED 7500W 220V LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 174.31,
+    "multiple": "5",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2275",
+    "code": "2275",
+    "name": "DUCHA ADVANCED ELET 5500W 127V LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 217.28,
+    "multiple": "5",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2276",
+    "code": "2276",
+    "name": "DUCHA ADVANCED ELET 7500W 220V LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 217.28,
+    "multiple": "5",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2363",
+    "code": "2363",
+    "name": "DUCHA ADVANCED TURBO 5500W 127V LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 297.36,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2364",
+    "code": "2364",
+    "name": "DUCHA ADVANCED TURBO 5500W 220V LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 297.36,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1337",
+    "code": "1337",
+    "name": "DUCHA BELLADUCHA 5500W 127V 4T LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 76.27,
+    "multiple": "22",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1338",
+    "code": "1338",
+    "name": "DUCHA BELLADUCHA 6800W 220V 4T LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 76.27,
+    "multiple": "22",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2297",
+    "code": "2297",
+    "name": "DUCHA FUTURA ELET 127V 5500W",
+    "brand": "Lorenzetti",
+    "price": 169.32,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2298",
+    "code": "2298",
+    "name": "DUCHA FUTURA ELET 220V 7500W",
+    "brand": "Lorenzetti",
+    "price": 169.32,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2277",
+    "code": "2277",
+    "name": "DUCHA FUTURA MULTI 127V 5500W",
+    "brand": "Lorenzetti",
+    "price": 139.74,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2278",
+    "code": "2278",
+    "name": "DUCHA FUTURA MULTI 220V 7500W",
+    "brand": "Lorenzetti",
+    "price": 139.74,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2279",
+    "code": "2279",
+    "name": "DUCHA LOREN BELLO BC CAN 127V 5500W",
+    "brand": "Lorenzetti",
+    "price": 90.88,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2280",
+    "code": "2280",
+    "name": "DUCHA LOREN BELLO BC CAN 220V 5500W",
+    "brand": "Lorenzetti",
+    "price": 90.88,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3116",
+    "code": "3116",
+    "name": "DUCHA LOREN COMFORT ELET 127V 5500W",
+    "brand": "Lorenzetti",
+    "price": 125.04,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3117",
+    "code": "3117",
+    "name": "DUCHA LOREN COMFORT ELET 220V 7500W",
+    "brand": "Lorenzetti",
+    "price": 125.04,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3113",
+    "code": "3113",
+    "name": "DUCHA LOREN COMFORT MULTI 127V 5500W",
+    "brand": "Lorenzetti",
+    "price": 113.91,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3114",
+    "code": "3114",
+    "name": "DUCHA LOREN COMFORT MULTI 220V 5500W",
+    "brand": "Lorenzetti",
+    "price": 113.91,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3115",
+    "code": "3115",
+    "name": "DUCHA LOREN COMFORT MULTI 220V 7500W",
+    "brand": "Lorenzetti",
+    "price": 113.91,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1872",
+    "code": "1872",
+    "name": "DUCHA LOREN SHOWER ELETRONICA 5500W 127V LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 129.51,
+    "multiple": "5",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1873",
+    "code": "1873",
+    "name": "DUCHA LOREN SHOWER ELETRONICA 7500W 220V LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 129.51,
+    "multiple": "5",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1882",
+    "code": "1882",
+    "name": "DUCHA LOREN SHOWER MULTI 127V 5500W LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 117.98,
+    "multiple": "5",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1998",
+    "code": "1998",
+    "name": "DUCHA LOREN SHOWER MULTI 220V 6800W LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 117.98,
+    "multiple": "5",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-491",
+    "code": "491",
+    "name": "DUCHA MAXIDUCHA 5500W 127V LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 76.28,
+    "multiple": "21",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-492",
+    "code": "492",
+    "name": "DUCHA MAXIDUCHA 5500W 220V LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 76.28,
+    "multiple": "21",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3118",
+    "code": "3118",
+    "name": "DUCHA TOP JET ELET 127V 5500W BLACK",
+    "brand": "Lorenzetti",
+    "price": 186.3,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2299",
+    "code": "2299",
+    "name": "DUCHA TOP JET ELET 127V 5500W LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 183.8,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3119",
+    "code": "3119",
+    "name": "DUCHA TOP JET ELET 220V 7500W BLACK",
+    "brand": "Lorenzetti",
+    "price": 186.3,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2300",
+    "code": "2300",
+    "name": "DUCHA TOP JET ELET 220V 7500W LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 183.8,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1339",
+    "code": "1339",
+    "name": "DUCHA TOP JET MULTI 5500W 127V LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 139.74,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1340",
+    "code": "1340",
+    "name": "DUCHA TOP JET MULTI 7500W 220V LORENZETTI",
+    "brand": "Lorenzetti",
+    "price": 139.74,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2281",
+    "code": "2281",
+    "name": "PUR TOR ACQUABELLA BC NÃO ELET",
+    "brand": "Lorenzetti",
+    "price": 111.29,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2282",
+    "code": "2282",
+    "name": "PUR TOR ACQUABELLA ME BC NÃO ELET",
+    "brand": "Lorenzetti",
+    "price": 111.29,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2287",
+    "code": "2287",
+    "name": "REFIL P/ACQUA BELLA/VITA 1686",
+    "brand": "Lorenzetti",
+    "price": 39.31,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3120",
+    "code": "3120",
+    "name": "RESIST ACQUA ULTRA 127 5500W 3065",
+    "brand": "Lorenzetti",
+    "price": 78.52,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2791",
+    "code": "2791",
+    "name": "RESIST ACQUA ULTRA 220V 7800W 3065B",
+    "brand": "Lorenzetti",
+    "price": 79.52,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1781",
+    "code": "1781",
+    "name": "RESIST ADVANCED/TOP JET 127V LORENZETTI 3055Q",
+    "brand": "Lorenzetti",
+    "price": 45.51,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1782",
+    "code": "1782",
+    "name": "RESIST ADVANCED/TOP JET 220V LORENZETTI 3055O",
+    "brand": "Lorenzetti",
+    "price": 45.51,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1878",
+    "code": "1878",
+    "name": "RESIST ADVANCED/TOP JET ELET 127V LORENZETTI 3056E",
+    "brand": "Lorenzetti",
+    "price": 49.95,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2290",
+    "code": "2290",
+    "name": "RESIST ADVANCED/TOP JET ELET 220V LORENZETTI 3056F",
+    "brand": "Lorenzetti",
+    "price": 49.95,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2293",
+    "code": "2293",
+    "name": "RESIST AQUECEDOR VERSATIL 127V 5500W 755E",
+    "brand": "Lorenzetti",
+    "price": 49.04,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2294",
+    "code": "2294",
+    "name": "RESIST AQUECEDOR VERSATIL 220V 5500W 755G",
+    "brand": "Lorenzetti",
+    "price": 49.04,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1787",
+    "code": "1787",
+    "name": "RESIST BELLA DUCHA ULTRA 4T 5500W 127V LORENZETTI 3065F",
+    "brand": "Lorenzetti",
+    "price": 42.29,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1788",
+    "code": "1788",
+    "name": "RESIST BELLA DUCHA ULTRA 4T 6800W 220V LORENZETTI 3065E",
+    "brand": "Lorenzetti",
+    "price": 42.29,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1783",
+    "code": "1783",
+    "name": "RESIST BELLA/FASHION 5500W 127V LORENZETTI 3056B",
+    "brand": "Lorenzetti",
+    "price": 45.77,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1784",
+    "code": "1784",
+    "name": "RESIST BELLA/FASHION 6800W 220V LORENZETTI 3056A",
+    "brand": "Lorenzetti",
+    "price": 45.77,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2291",
+    "code": "2291",
+    "name": "RESIST DUO SHOWER/FUTURA 127V 5500W 3060A",
+    "brand": "Lorenzetti",
+    "price": 45.77,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2292",
+    "code": "2292",
+    "name": "RESIST DUO SHOWER/FUTURA 220V 7500W 3060C",
+    "brand": "Lorenzetti",
+    "price": 45.77,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2288",
+    "code": "2288",
+    "name": "RESIST LOREN EASY 127V 4800W 3056-P1",
+    "brand": "Lorenzetti",
+    "price": 40.49,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2289",
+    "code": "2289",
+    "name": "RESIST LOREN EASY 220V 5500W 3056-P2",
+    "brand": "Lorenzetti",
+    "price": 40.49,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1879",
+    "code": "1879",
+    "name": "RESIST LOREN SHOWER ULT 127V 5500W 3065I LORENZETTI 3065I",
+    "brand": "Lorenzetti",
+    "price": 42.49,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1880",
+    "code": "1880",
+    "name": "RESIST LOREN SHOWER ULT 220V 7500W 3065M LORENZETTI 3065M",
+    "brand": "Lorenzetti",
+    "price": 42.49,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1785",
+    "code": "1785",
+    "name": "RESIST LOREN ULTRA 5500W 127V LORENZETTI 065J",
+    "brand": "Lorenzetti",
+    "price": 28.28,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1786",
+    "code": "1786",
+    "name": "RESIST LOREN ULTRA 5500W 220V LORENZETTI 065A",
+    "brand": "Lorenzetti",
+    "price": 28.28,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1779",
+    "code": "1779",
+    "name": "RESIST MAXI/BELO/RELAX 5500W 127V LORENZETTI 055J",
+    "brand": "Lorenzetti",
+    "price": 25.62,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1780",
+    "code": "1780",
+    "name": "RESIST MAXI/BELO/RELAX 5500W 220V LORENZETTI 055A",
+    "brand": "Lorenzetti",
+    "price": 25.62,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2283",
+    "code": "2283",
+    "name": "TORN ELET LOREN EASY 127V 4800W BC",
+    "brand": "Lorenzetti",
+    "price": 156.29,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3111",
+    "code": "3111",
+    "name": "TORN ELET LOREN EASY 127V 4800W BICA RETA",
+    "brand": "Lorenzetti",
+    "price": 130.61,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2284",
+    "code": "2284",
+    "name": "TORN ELET LOREN EASY 220V 5500W BC",
+    "brand": "Lorenzetti",
+    "price": 156.29,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3112",
+    "code": "3112",
+    "name": "TORN ELET LOREN EASY 220V 5500W BICA RETA",
+    "brand": "Lorenzetti",
+    "price": 130.61,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2285",
+    "code": "2285",
+    "name": "TORN ELET LOREN EASY ME 127V 4800W",
+    "brand": "Lorenzetti",
+    "price": 171.89,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2286",
+    "code": "2286",
+    "name": "TORN ELET LOREN EASY ME 220V 5500W",
+    "brand": "Lorenzetti",
+    "price": 171.89,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1806",
+    "code": "1806",
+    "name": "BENJAMIM ADAPTADOR FEMEA 2-34 BRANCO 2P+T 14754",
+    "brand": "MarGirius",
+    "price": 8.03,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1805",
+    "code": "1805",
+    "name": "BENJAMIM ADAPTADOR FEMEA 2-34 CINZA 2P+T 14753",
+    "brand": "MarGirius",
+    "price": 8.03,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1807",
+    "code": "1807",
+    "name": "BENJAMIM ADAPTADOR FEMEA 2-34 PRETO 2P+T 14752",
+    "brand": "MarGirius",
+    "price": 8.03,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1290",
+    "code": "1290",
+    "name": "BS2 TOMADA RELE SUPORTE PLASTICO 15A 127V/10A 250V 15297",
+    "brand": "MarGirius",
+    "price": 9.77,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-333",
+    "code": "333",
+    "name": "CAIXA SOBREPOR 75X75 1POSTO C/ SUPORTE BR SLEEK 18643",
+    "brand": "MarGirius",
+    "price": 5.54,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-334",
+    "code": "334",
+    "name": "CAIXA SOBREPOR 75X75 2POSTOS C/ SUPORTE BR SLEEK 18644",
+    "brand": "MarGirius",
+    "price": 5.54,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-286",
+    "code": "286",
+    "name": "CAIXA SOBREPOR 95X75 2POSTOS SEP C/ SUPORTE BR SLEEK 18645",
+    "brand": "MarGirius",
+    "price": 6.01,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-336",
+    "code": "336",
+    "name": "CAIXA SOBREPOR 95X75 3POSTOS C/ SUPORTE BR SLEEK 18646",
+    "brand": "MarGirius",
+    "price": 6.01,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2258",
+    "code": "2258",
+    "name": "CAIXA SOBREPPOR 75X75 2POSTOS C/SUPORTE EBONY SLEEK 21208",
+    "brand": "MarGirius",
+    "price": 6.09,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1291",
+    "code": "1291",
+    "name": "CAIXA TOMADA SLIM C/1 TOM 20A S/DISJUNTOR CP2-01 15686 MARGIRIUS",
+    "brand": "MarGirius",
+    "price": 16.69,
+    "multiple": "11",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1292",
+    "code": "1292",
+    "name": "CAIXA VERSATIL SLIM BRANCO CORTE P/ DISJUNTOR CP2-00 15687 MARGIRIUS",
+    "brand": "MarGirius",
+    "price": 8.83,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-337",
+    "code": "337",
+    "name": "CAMPAINHA ELETRONICA 2 TONS BIVOLT BR SLEEK 17047",
+    "brand": "MarGirius",
+    "price": 54.51,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1580",
+    "code": "1580",
+    "name": "CANALETA 20X10X2000 BR DUPLA FACE C/DIV MAR-GIRIUS 21816",
+    "brand": "MarGirius",
+    "price": 4.57,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1818",
+    "code": "1818",
+    "name": "CANALETA 20X10X2000 PRETA DUPLA FACE C/DIV MAR-GIRIUS 21887",
+    "brand": "MarGirius",
+    "price": 5.02,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1581",
+    "code": "1581",
+    "name": "CANALETA 40X16X2000 BR DUPLA FACE C/DIV MAR-GIRIUS 21817",
+    "brand": "MarGirius",
+    "price": 17.42,
+    "multiple": "15",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2198",
+    "code": "2198",
+    "name": "CB-2002 CHAVE BOIA UNIP 15A 2M 8404",
+    "brand": "MarGirius",
+    "price": 40.01,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2197",
+    "code": "2197",
+    "name": "CB-2012 CHAVE BOIA UNIP 15A 1,2M 2615",
+    "brand": "MarGirius",
+    "price": 37.65,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2199",
+    "code": "2199",
+    "name": "CB-3012 CHAVE BOIA UNIP 25A 1,2M 17343",
+    "brand": "MarGirius",
+    "price": 37.48,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-287",
+    "code": "287",
+    "name": "CIGARRA 127V BR B3 19393",
+    "brand": "MarGirius",
+    "price": 20.54,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2443",
+    "code": "2443",
+    "name": "CONEXAO CRUZETA BR 20X10 EMB C/ 2UN 21820",
+    "brand": "MarGirius",
+    "price": 5.38,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2442",
+    "code": "2442",
+    "name": "CONEXAO TIPO T BR 20X10 EMB C/ 2UN 21819",
+    "brand": "MarGirius",
+    "price": 4.03,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-324",
+    "code": "324",
+    "name": "CONJ 1 INT PARALELO 6A-250V 4X2 BR RENOVA 21407",
+    "brand": "MarGirius",
+    "price": 7.91,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-325",
+    "code": "325",
+    "name": "CONJ 1 INT SIMPLES 6A-250V 4X2 BR RENOVA 21408",
+    "brand": "MarGirius",
+    "price": 7.59,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-326",
+    "code": "326",
+    "name": "CONJ 1 TOM PAD BRAS 2P+T 10A-250V 4X2 BR RENOVA 21362",
+    "brand": "MarGirius",
+    "price": 7.0,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-327",
+    "code": "327",
+    "name": "CONJ 1 TOM PAD BRAS 2P+T 20A-250V 4X2 BR RENOVA 21363",
+    "brand": "MarGirius",
+    "price": 7.07,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-328",
+    "code": "328",
+    "name": "CONJ 1INT SIM 6A + 1 TOM 2P+T 10A-250V 4X2 BR RENOVA 21404",
+    "brand": "MarGirius",
+    "price": 10.74,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-329",
+    "code": "329",
+    "name": "CONJ 2 INT PARAL 6A-250V 4X2 BR RENOVA 21374",
+    "brand": "MarGirius",
+    "price": 13.01,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-330",
+    "code": "330",
+    "name": "CONJ 2 INT SIMPLES 6A-250V 4X2 BR RENOVA 21375",
+    "brand": "MarGirius",
+    "price": 11.43,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-331",
+    "code": "331",
+    "name": "CONJ 2 TOM PAD BRAS 2P+T 10A-250V 4X2 BR RENOVA 21376",
+    "brand": "MarGirius",
+    "price": 9.85,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-332",
+    "code": "332",
+    "name": "CONJ 2 TOM PAD BRAS 2P+T 20A-250V 4X2 BR RENOVA 21377",
+    "brand": "MarGirius",
+    "price": 9.95,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-288",
+    "code": "288",
+    "name": "CONJ CONTROLE DE VENTILADOR BIVOLT BR B3 19459",
+    "brand": "MarGirius",
+    "price": 46.98,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-338",
+    "code": "338",
+    "name": "CONJ CONTROLE DE VENTILADOR BIVOLT BR SLEEK 19326",
+    "brand": "MarGirius",
+    "price": 55.62,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2154",
+    "code": "2154",
+    "name": "CONJ PLACA 4X2 1 POSTO HORIZ BR COM SUPORTE B3 19430",
+    "brand": "MarGirius",
+    "price": 3.78,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2152",
+    "code": "2152",
+    "name": "CONJ PLACA 4X2 1 POSTO HORIZ BR COM SUPORTE SLEEK 16026",
+    "brand": "MarGirius",
+    "price": 5.2,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2155",
+    "code": "2155",
+    "name": "CONJ PLACA 4X2 2 POSTOS HORIZ BR COM SUPORTE B3 19431",
+    "brand": "MarGirius",
+    "price": 3.77,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2151",
+    "code": "2151",
+    "name": "CONJ PLACA 4X2 2 POSTOS HORIZ SEP BR COM SUPORTE SLEEK 16024",
+    "brand": "MarGirius",
+    "price": 5.19,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2158",
+    "code": "2158",
+    "name": "CONJ PLACA 4X2 3 POSTOS HORIZ BR COM SUPORTE B3 19434",
+    "brand": "MarGirius",
+    "price": 4.38,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2150",
+    "code": "2150",
+    "name": "CONJ PLACA 4X2 3 POSTOS HORIZ BR COM SUPORTE SLEEK 16023",
+    "brand": "MarGirius",
+    "price": 6.04,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2156",
+    "code": "2156",
+    "name": "CONJ PLACA 4X2 CEGA BR COM SUPORTE B3 19432",
+    "brand": "MarGirius",
+    "price": 4.63,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2153",
+    "code": "2153",
+    "name": "CONJ PLACA 4X2 CEGA BR COM SUPORTE SLEEK 16027",
+    "brand": "MarGirius",
+    "price": 6.35,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2159",
+    "code": "2159",
+    "name": "CONJ PLACA 4X4 2 POSTOS HORIZ BR COM SUPORTE B3 19435",
+    "brand": "MarGirius",
+    "price": 6.53,
+    "multiple": "20",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2148",
+    "code": "2148",
+    "name": "CONJ PLACA 4X4 2 POSTOS HORIZ BR COM SUPORTE SLEEK 16021",
+    "brand": "MarGirius",
+    "price": 8.99,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2160",
+    "code": "2160",
+    "name": "CONJ PLACA 4X4 4 POSTOS HORIZ BR COM SUPORTE B3 19436",
+    "brand": "MarGirius",
+    "price": 6.47,
+    "multiple": "20",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2146",
+    "code": "2146",
+    "name": "CONJ PLACA 4X4 4 POSTOS HORIZ SEP BR COM SUPORTE SLEEK 16019",
+    "brand": "MarGirius",
+    "price": 8.9,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2161",
+    "code": "2161",
+    "name": "CONJ PLACA 4X4 6 POSTOS HORIZ BR COM SUP B3 19437",
+    "brand": "MarGirius",
+    "price": 6.3,
+    "multiple": "20",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2147",
+    "code": "2147",
+    "name": "CONJ PLACA 4X4 6 POSTOS HORIZ BR COM SUP SLEEK 16018",
+    "brand": "MarGirius",
+    "price": 8.68,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2157",
+    "code": "2157",
+    "name": "CONJ PLACA 4X4 CEGA BR COM SUPORTE B3 19433",
+    "brand": "MarGirius",
+    "price": 6.72,
+    "multiple": "20",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2149",
+    "code": "2149",
+    "name": "CONJ PLACA 4X4 CEGA BR COM SUPORTE SLEEK 16022",
+    "brand": "MarGirius",
+    "price": 9.27,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1862",
+    "code": "1862",
+    "name": "CONJUNTO PLACA C/SUPORTE P/MOVEL BR SLEEK 15787",
+    "brand": "MarGirius",
+    "price": 3.26,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1861",
+    "code": "1861",
+    "name": "CONJUNTO PLACA C/SUPORTE P/MOVEL EBONY SLEEK 15750",
+    "brand": "MarGirius",
+    "price": 3.26,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2444",
+    "code": "2444",
+    "name": "COTOVELO 90G BR 20X10 EMB C/ 2UN 21821",
+    "brand": "MarGirius",
+    "price": 3.57,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2445",
+    "code": "2445",
+    "name": "COTOVELO EXTERN BR 20X10 EMB C/ 2UN21822",
+    "brand": "MarGirius",
+    "price": 3.52,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2446",
+    "code": "2446",
+    "name": "COTOVELO INTERN BR 20X10 EMB C/ 2UN 21823",
+    "brand": "MarGirius",
+    "price": 3.41,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2451",
+    "code": "2451",
+    "name": "CR-830 CHAVE REVERSORA 30A PA016268",
+    "brand": "MarGirius",
+    "price": 169.72,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3166",
+    "code": "3166",
+    "name": "CS-102 C1A1FETP INTERRUPTOR DE TECLA BIP 30A PA003057",
+    "brand": "MarGirius",
+    "price": 46.81,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2449",
+    "code": "2449",
+    "name": "CS-102 C1A1FETP INTERRUPTOR DE TECLA TRIP 30A PA003052",
+    "brand": "MarGirius",
+    "price": 46.81,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2430",
+    "code": "2430",
+    "name": "CS-301 TS/SS INTERRUTPR ALAVANCA TRIPOLAR 20A PA000020",
+    "brand": "MarGirius",
+    "price": 70.31,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2431",
+    "code": "2431",
+    "name": "CS-301A S/SS INTERRUTPR ALAVANCA BIPOLAR 20A PA000048",
+    "brand": "MarGirius",
+    "price": 56.43,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2432",
+    "code": "2432",
+    "name": "CS-301B S/SS INTERRUTPR ALAVANCA BIPOLAR 15A PA000073",
+    "brand": "MarGirius",
+    "price": 53.25,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2433",
+    "code": "2433",
+    "name": "CS-301C MB1S/SS INTERRUTPR ALAVANCA BIPOLAR 10A PA000098",
+    "brand": "MarGirius",
+    "price": 52.7,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2448",
+    "code": "2448",
+    "name": "CS-301D AFB2FP1 INTERRUPTOR ALAVANCA UNIP. 6A -PA000126",
+    "brand": "MarGirius",
+    "price": 16.13,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2434",
+    "code": "2434",
+    "name": "CS-301D MB1P1 INTERRUPTOR ALAVANCA METALICA UNIP. 6A -PA000122",
+    "brand": "MarGirius",
+    "price": 28.39,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2450",
+    "code": "2450",
+    "name": "CS-800 CHAVE LIGA DESL 30A PA016259",
+    "brand": "MarGirius",
+    "price": 142.28,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1888",
+    "code": "1888",
+    "name": "DRIVER P/PAINEL LED 8-25A 300MA 18330 MARGIRIUS",
+    "brand": "MarGirius",
+    "price": 25.43,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2169",
+    "code": "2169",
+    "name": "FITA ISOLANTE AUTO FUSAO 19MMX10M 22410 MARGIRIUS",
+    "brand": "MarGirius",
+    "price": 23.93,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-289",
+    "code": "289",
+    "name": "INT PARALELO COM GRAVACAO LAMPADA 10A-250V BR B3 19395",
+    "brand": "MarGirius",
+    "price": 6.19,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-339",
+    "code": "339",
+    "name": "INT PARALELO COM GRAVACAO LAMPADA 10A-250V BR SLEEK 17156",
+    "brand": "MarGirius",
+    "price": 9.37,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-290",
+    "code": "290",
+    "name": "INT PARALELO COM GRAVACAO REVERSOR 10A-250V BR B319396",
+    "brand": "MarGirius",
+    "price": 6.19,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-340",
+    "code": "340",
+    "name": "INT PARALELO COM GRAVACAO REVERSOR 10A-250V BR SLEEK 17159",
+    "brand": "MarGirius",
+    "price": 9.37,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2437",
+    "code": "2437",
+    "name": "INTERRUPTOR ALAVANCA METALICA UNIP. 15A LIGA/DESL/LIGA 14103 PA000894",
+    "brand": "MarGirius",
+    "price": 49.71,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2438",
+    "code": "2438",
+    "name": "INTERRUPTOR ALAVANCA METALICA UNIP. 15A LIGA/DESL14123 PA001918",
+    "brand": "MarGirius",
+    "price": 39.65,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2440",
+    "code": "2440",
+    "name": "INTERRUPTOR ALAVANCA METALICO BIP. 15A LIGA/DES 14223 PA000996",
+    "brand": "MarGirius",
+    "price": 54.65,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2439",
+    "code": "2439",
+    "name": "INTERRUPTOR ALAVANCA METALICO BIP. 15A LIGA/DESL/LIGA 14203 PA000951",
+    "brand": "MarGirius",
+    "price": 74.47,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-291",
+    "code": "291",
+    "name": "INTERRUPTOR BIPOLAR PARALELO 10A-250V BR B3 19403",
+    "brand": "MarGirius",
+    "price": 11.44,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-341",
+    "code": "341",
+    "name": "INTERRUPTOR BIPOLAR PARALELO 10A-250V BR SLEEK 16055",
+    "brand": "MarGirius",
+    "price": 14.47,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1708",
+    "code": "1708",
+    "name": "INTERRUPTOR BIPOLAR PARALELO 10A-250V CLEAN 16516",
+    "brand": "MarGirius",
+    "price": 16.64,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-208",
+    "code": "208",
+    "name": "INTERRUPTOR BIPOLAR PARALELO 10A-250V EBONY SLEEK 16529",
+    "brand": "MarGirius",
+    "price": 16.7,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-292",
+    "code": "292",
+    "name": "INTERRUPTOR BIPOLAR SIMPLES 10A-250V BR B3 19401",
+    "brand": "MarGirius",
+    "price": 8.89,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-342",
+    "code": "342",
+    "name": "INTERRUPTOR BIPOLAR SIMPLES 10A-250V BR SLEEK 16056",
+    "brand": "MarGirius",
+    "price": 11.81,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1709",
+    "code": "1709",
+    "name": "INTERRUPTOR BIPOLAR SIMPLES 10A-250V CLEAN 16517",
+    "brand": "MarGirius",
+    "price": 13.64,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1723",
+    "code": "1723",
+    "name": "INTERRUPTOR BIPOLAR SIMPLES 10A-250V EBONY SLEEK SLEEK 16528",
+    "brand": "MarGirius",
+    "price": 13.56,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-293",
+    "code": "293",
+    "name": "INTERRUPTOR BIPOLAR SIMPLES 25A-250V BR B3 19400",
+    "brand": "MarGirius",
+    "price": 18.0,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-343",
+    "code": "343",
+    "name": "INTERRUPTOR BIPOLAR SIMPLES 25A-250V BR SLEEK 15755",
+    "brand": "MarGirius",
+    "price": 21.31,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2170",
+    "code": "2170",
+    "name": "INTERRUPTOR BIPOLAR SIMPLES 25A-250V EBONY SLEEK 16549",
+    "brand": "MarGirius",
+    "price": 24.46,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2259",
+    "code": "2259",
+    "name": "INTERRUPTOR CENTRO DE CORDAO BRANCO 10A-250V 19608",
+    "brand": "MarGirius",
+    "price": 7.97,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2260",
+    "code": "2260",
+    "name": "INTERRUPTOR CENTRO DE CORDAO PRETO 10A-250V 19609",
+    "brand": "MarGirius",
+    "price": 7.97,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1334",
+    "code": "1334",
+    "name": "INTERRUPTOR DE TECLA 16123 MOLDURA M2 UNIP 6A 007063",
+    "brand": "MarGirius",
+    "price": 10.79,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-344",
+    "code": "344",
+    "name": "INTERRUPTOR DUPLO PARALELO 10A-250V BR SLEEK 17840",
+    "brand": "MarGirius",
+    "price": 16.03,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1722",
+    "code": "1722",
+    "name": "INTERRUPTOR DUPLO PARALELO 10A-250V CLEAN 21810",
+    "brand": "MarGirius",
+    "price": 18.41,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2070",
+    "code": "2070",
+    "name": "INTERRUPTOR DUPLO PARALELO 10A-250V EBONY SLEEK 17842",
+    "brand": "MarGirius",
+    "price": 18.41,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-345",
+    "code": "345",
+    "name": "INTERRUPTOR DUPLO SIMPLES 10A-250V BR SLEEK 17837",
+    "brand": "MarGirius",
+    "price": 13.92,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1721",
+    "code": "1721",
+    "name": "INTERRUPTOR DUPLO SIMPLES 10A-250V CLEAN 21792",
+    "brand": "MarGirius",
+    "price": 16.09,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1865",
+    "code": "1865",
+    "name": "INTERRUPTOR DUPLO SIMPLES 10A-250V EBONY SLEEK 17839",
+    "brand": "MarGirius",
+    "price": 16.07,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-294",
+    "code": "294",
+    "name": "INTERRUPTOR INTERMEDIARIO 10A-250V BR B3 19402",
+    "brand": "MarGirius",
+    "price": 14.89,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2120",
+    "code": "2120",
+    "name": "INTERRUPTOR INTERMEDIARIO 10A-250V BR CLEAN 14257",
+    "brand": "MarGirius",
+    "price": 18.0,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-346",
+    "code": "346",
+    "name": "INTERRUPTOR INTERMEDIARIO 10A-250V BR SLEEK 16057",
+    "brand": "MarGirius",
+    "price": 18.04,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1710",
+    "code": "1710",
+    "name": "INTERRUPTOR INTERMEDIARIO 10A-250V CLEAN 16808",
+    "brand": "MarGirius",
+    "price": 20.66,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1305",
+    "code": "1305",
+    "name": "INTERRUPTOR INTERMEDIARIO 10A-250V EBONY SLEEK 16527",
+    "brand": "MarGirius",
+    "price": 20.67,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-295",
+    "code": "295",
+    "name": "INTERRUPTOR PARALELO 10A-250V BR B3 19404",
+    "brand": "MarGirius",
+    "price": 5.84,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2119",
+    "code": "2119",
+    "name": "INTERRUPTOR PARALELO 10A-250V BR CLEAN 14254",
+    "brand": "MarGirius",
+    "price": 8.28,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-347",
+    "code": "347",
+    "name": "INTERRUPTOR PARALELO 10A-250V BR SLEEK 16060",
+    "brand": "MarGirius",
+    "price": 8.15,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1711",
+    "code": "1711",
+    "name": "INTERRUPTOR PARALELO 10A-250V CLEAN 16809",
+    "brand": "MarGirius",
+    "price": 9.51,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1312",
+    "code": "1312",
+    "name": "INTERRUPTOR PARALELO 10A-250V EBONY SLEEK 16812",
+    "brand": "MarGirius",
+    "price": 9.48,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2109",
+    "code": "2109",
+    "name": "INTERRUPTOR PARALELO COM GRAVAÇÃO (LÂMPADA) 10A 250V EBONY SLEEK 17158",
+    "brand": "MarGirius",
+    "price": 10.76,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2108",
+    "code": "2108",
+    "name": "INTERRUPTOR PARALELO COM GRAVAÇÃO (REVERSOR) 10A 250V EBONY SLEEK 17161",
+    "brand": "MarGirius",
+    "price": 10.76,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-296",
+    "code": "296",
+    "name": "INTERRUPTOR PULSADOR CAMPAINHA 10A-250V BR B3 19398",
+    "brand": "MarGirius",
+    "price": 5.92,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-348",
+    "code": "348",
+    "name": "INTERRUPTOR PULSADOR CAMPAINHA 10A-250V BR SLEEK 16053",
+    "brand": "MarGirius",
+    "price": 7.75,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1707",
+    "code": "1707",
+    "name": "INTERRUPTOR PULSADOR CAMPAINHA 10A-250V CLEAN 16514",
+    "brand": "MarGirius",
+    "price": 8.93,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1306",
+    "code": "1306",
+    "name": "INTERRUPTOR PULSADOR CAMPAINHA 10A-250V EBONY SLEEK 16531",
+    "brand": "MarGirius",
+    "price": 7.91,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3090",
+    "code": "3090",
+    "name": "INTERRUPTOR PULSADOR MINUTEIRA 10A-250V BR SLEEK 16051",
+    "brand": "MarGirius",
+    "price": 7.75,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3152",
+    "code": "3152",
+    "name": "INTERRUPTOR PULSADOR MINUTEIRA COM LUZ 10A-250V BR SLEEK 16050",
+    "brand": "MarGirius",
+    "price": 13.9,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-297",
+    "code": "297",
+    "name": "INTERRUPTOR PULSADOR S/ GRAVACAO 10A-250V BR B3 19397",
+    "brand": "MarGirius",
+    "price": 5.72,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-349",
+    "code": "349",
+    "name": "INTERRUPTOR PULSADOR S/ GRAVACAO 10A-250V BR SLEEK 15758",
+    "brand": "MarGirius",
+    "price": 7.48,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1702",
+    "code": "1702",
+    "name": "INTERRUPTOR PULSADOR S/ GRAVACAO 10A-250V CLEAN 16497",
+    "brand": "MarGirius",
+    "price": 8.56,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2143",
+    "code": "2143",
+    "name": "INTERRUPTOR PULSADOR S/ GRAVACAO 10A-250V EBONY SLEEK 16548",
+    "brand": "MarGirius",
+    "price": 8.58,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-298",
+    "code": "298",
+    "name": "INTERRUPTOR SIMPLES 10A-250V BR B3 19405",
+    "brand": "MarGirius",
+    "price": 5.09,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2118",
+    "code": "2118",
+    "name": "INTERRUPTOR SIMPLES 10A-250V BR CLEAN 14252",
+    "brand": "MarGirius",
+    "price": 7.0,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-350",
+    "code": "350",
+    "name": "INTERRUPTOR SIMPLES 10A-250V BR SLEEK 16062",
+    "brand": "MarGirius",
+    "price": 7.0,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1712",
+    "code": "1712",
+    "name": "INTERRUPTOR SIMPLES 10A-250V CLEAN 16810",
+    "brand": "MarGirius",
+    "price": 8.06,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1311",
+    "code": "1311",
+    "name": "INTERRUPTOR SIMPLES 10A-250V EBONY SLEEK 16811",
+    "brand": "MarGirius",
+    "price": 8.06,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2441",
+    "code": "2441",
+    "name": "LUVA BR 20X10 EMB C/ 2UN 21818",
+    "brand": "MarGirius",
+    "price": 2.12,
+    "multiple": "20",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1286",
+    "code": "1286",
+    "name": "MG-3001 FILTRO CABO 1M PRETO BIVOLT 13793",
+    "brand": "MarGirius",
+    "price": 30.64,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1704",
+    "code": "1704",
+    "name": "MOD CIGARRA 127V CLEAN 16502",
+    "brand": "MarGirius",
+    "price": 27.58,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-299",
+    "code": "299",
+    "name": "MOD VARIADOR DE LUMINOSIDADE / VELOCIDADE BIV BR B3 19419",
+    "brand": "MarGirius",
+    "price": 33.28,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1726",
+    "code": "1726",
+    "name": "MOD VARIADOR DE LUMINOSIDADE / VELOCIDADE BIV BR SLEEK 19323",
+    "brand": "MarGirius",
+    "price": 34.28,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1720",
+    "code": "1720",
+    "name": "MOD VARIADOR DE LUMINOSIDADE/VELOCIDADE BIV CLEAN 21729",
+    "brand": "MarGirius",
+    "price": 39.67,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2145",
+    "code": "2145",
+    "name": "MOD VARIADOR DE LUMINOSIDADE/VELOCIDADE BIV EBONY SLEEK 21731",
+    "brand": "MarGirius",
+    "price": 39.79,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-300",
+    "code": "300",
+    "name": "MODULO CEGO 2 UNIDADES BR B3 19408",
+    "brand": "MarGirius",
+    "price": 1.07,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2306",
+    "code": "2306",
+    "name": "MODULO CEGO 2 UNIDADES BR CLEAN 14271",
+    "brand": "MarGirius",
+    "price": 1.3,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-354",
+    "code": "354",
+    "name": "MODULO CEGO 2 UNIDADES BR SLEEK 16043",
+    "brand": "MarGirius",
+    "price": 1.46,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1706",
+    "code": "1706",
+    "name": "MODULO CEGO 2 UNIDADES CLEAN 16504",
+    "brand": "MarGirius",
+    "price": 1.49,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1309",
+    "code": "1309",
+    "name": "MODULO CEGO 2 UNIDADES EBONY SLEEK 16541",
+    "brand": "MarGirius",
+    "price": 1.67,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1792",
+    "code": "1792",
+    "name": "MODULO CIGARRA 127V CLEAN/SLEEK 16040 MARGIRIUS",
+    "brand": "MarGirius",
+    "price": 23.98,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1791",
+    "code": "1791",
+    "name": "MODULO LUZ DE EMERGENCIA BIV 3 LEDS STANDARD CLEAN/SLEEK 16619 MARGIRIUS",
+    "brand": "MarGirius",
+    "price": 51.62,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-301",
+    "code": "301",
+    "name": "MODULO SAIDA DE FIO 2 UNIDADES BR B3 19406",
+    "brand": "MarGirius",
+    "price": 1.13,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2121",
+    "code": "2121",
+    "name": "MODULO SAIDA DE FIO 2 UNIDADES BR CLEAN 14272",
+    "brand": "MarGirius",
+    "price": 1.58,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-355",
+    "code": "355",
+    "name": "MODULO SAIDA DE FIO 2 UNIDADES BR SLEEK 16042",
+    "brand": "MarGirius",
+    "price": 1.58,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1705",
+    "code": "1705",
+    "name": "MODULO SAIDA DE FIO 2 UNIDADES CLEAN 16503",
+    "brand": "MarGirius",
+    "price": 1.82,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1310",
+    "code": "1310",
+    "name": "MODULO SAIDA DE FIO 2 UNIDADES EBONY SLEEK 16542",
+    "brand": "MarGirius",
+    "price": 1.82,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-302",
+    "code": "302",
+    "name": "MODULO TOMADA CARREGADOR USB 1A-BIVOLT BR B3 19410",
+    "brand": "MarGirius",
+    "price": 50.51,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-356",
+    "code": "356",
+    "name": "MODULO TOMADA CARREGADOR USB 1A-BIVOLT BR SLEEK 16066",
+    "brand": "MarGirius",
+    "price": 61.37,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1713",
+    "code": "1713",
+    "name": "MODULO TOMADA CARREGADOR USB 1A-BIVOLT CLEAN 16813",
+    "brand": "MarGirius",
+    "price": 67.01,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2144",
+    "code": "2144",
+    "name": "MODULO TOMADA CARREGADOR USB 1A-BIVOLT EBONY SLEEK 16814",
+    "brand": "MarGirius",
+    "price": 65.49,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-303",
+    "code": "303",
+    "name": "MODULO TOMADA CARREGADOR USB 2A-BIVOLT BR B3 19411",
+    "brand": "MarGirius",
+    "price": 94.41,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-304",
+    "code": "304",
+    "name": "MODULO TOMADA CARREGADOR USB 2A-BIVOLT BR SLEEK 17261",
+    "brand": "MarGirius",
+    "price": 103.08,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1719",
+    "code": "1719",
+    "name": "MODULO TOMADA CARREGADOR USB 2A-BIVOLT CLEAN 17274",
+    "brand": "MarGirius",
+    "price": 118.17,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2187",
+    "code": "2187",
+    "name": "MODULO TOMADA CARREGADOR USB 2A-BIVOLT EBONY SLEEK 17263",
+    "brand": "MarGirius",
+    "price": 118.54,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-305",
+    "code": "305",
+    "name": "PLACA 4X2 1 POSTO HORIZ BR B3 19420",
+    "brand": "MarGirius",
+    "price": 1.79,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2122",
+    "code": "2122",
+    "name": "PLACA 4X2 1 POSTO HORIZ BR CLEAN 14276",
+    "brand": "MarGirius",
+    "price": 2.52,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-358",
+    "code": "358",
+    "name": "PLACA 4X2 1 POSTO HORIZ BR SLEEK 16038",
+    "brand": "MarGirius",
+    "price": 2.46,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1695",
+    "code": "1695",
+    "name": "PLACA 4X2 1 POSTO HORIZ CLEAN 14448",
+    "brand": "MarGirius",
+    "price": 2.89,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1303",
+    "code": "1303",
+    "name": "PLACA 4X2 1 POSTO HORIZ EBONY SLEEK 15916",
+    "brand": "MarGirius",
+    "price": 2.83,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-306",
+    "code": "306",
+    "name": "PLACA 4X2 2 POSTOS HORIZ BR B3 19421",
+    "brand": "MarGirius",
+    "price": 1.67,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2303",
+    "code": "2303",
+    "name": "PLACA 4X2 2 POSTOS HORIZ BR CLEAN 14278",
+    "brand": "MarGirius",
+    "price": 2.34,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-359",
+    "code": "359",
+    "name": "PLACA 4X2 2 POSTOS HORIZ SEPARADOS BR SLEEK 16036",
+    "brand": "MarGirius",
+    "price": 2.32,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1696",
+    "code": "1696",
+    "name": "PLACA 4X2 2 POSTOS HORIZ SEPARADOS CLEAN 14450",
+    "brand": "MarGirius",
+    "price": 2.67,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1302",
+    "code": "1302",
+    "name": "PLACA 4X2 2 POSTOS HORIZ SEPARADOS EBONY SLEEK 15914",
+    "brand": "MarGirius",
+    "price": 2.69,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-307",
+    "code": "307",
+    "name": "PLACA 4X2 3 POSTOS HORIZ BR B3 19422",
+    "brand": "MarGirius",
+    "price": 1.67,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3091",
+    "code": "3091",
+    "name": "PLACA 4X2 3 POSTOS HORIZ BR CLEAN 14279",
+    "brand": "MarGirius",
+    "price": 2.34,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-360",
+    "code": "360",
+    "name": "PLACA 4X2 3 POSTOS HORIZ BR SLEEK 16035",
+    "brand": "MarGirius",
+    "price": 2.28,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1697",
+    "code": "1697",
+    "name": "PLACA 4X2 3 POSTOS HORIZ CLEAN 14451",
+    "brand": "MarGirius",
+    "price": 2.64,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1301",
+    "code": "1301",
+    "name": "PLACA 4X2 3 POSTOS HORIZ EBONY SLEEK 15913",
+    "brand": "MarGirius",
+    "price": 2.64,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-308",
+    "code": "308",
+    "name": "PLACA 4X2 CEGA BR B3 19423",
+    "brand": "MarGirius",
+    "price": 1.89,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2302",
+    "code": "2302",
+    "name": "PLACA 4X2 CEGA BR CLEAN 14275",
+    "brand": "MarGirius",
+    "price": 2.61,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-361",
+    "code": "361",
+    "name": "PLACA 4X2 CEGA BR SLEEK 16039",
+    "brand": "MarGirius",
+    "price": 2.59,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1694",
+    "code": "1694",
+    "name": "PLACA 4X2 CEGA CLEAN 14447",
+    "brand": "MarGirius",
+    "price": 3.0,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1304",
+    "code": "1304",
+    "name": "PLACA 4X2 CEGA EBONY SLEEK 15917",
+    "brand": "MarGirius",
+    "price": 3.0,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-309",
+    "code": "309",
+    "name": "PLACA 4X4 2 POSTOS HORIZ BR B3 19424",
+    "brand": "MarGirius",
+    "price": 2.79,
+    "multiple": "20",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-362",
+    "code": "362",
+    "name": "PLACA 4X4 2 POSTOS HORIZ BR SLEEK 16033",
+    "brand": "MarGirius",
+    "price": 3.93,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1699",
+    "code": "1699",
+    "name": "PLACA 4X4 2 POSTOS HORIZ CLEAN 14453",
+    "brand": "MarGirius",
+    "price": 4.65,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1299",
+    "code": "1299",
+    "name": "PLACA 4X4 2 POSTOS HORIZ EBONY SLEEK 15911",
+    "brand": "MarGirius",
+    "price": 4.52,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2304",
+    "code": "2304",
+    "name": "PLACA 4X4 2 POSTOS HORIZ SEPARADOS BR CLEAN 14281",
+    "brand": "MarGirius",
+    "price": 4.06,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-310",
+    "code": "310",
+    "name": "PLACA 4X4 4 POSTOS HORIZ BR B3 19425",
+    "brand": "MarGirius",
+    "price": 2.74,
+    "multiple": "20",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2124",
+    "code": "2124",
+    "name": "PLACA 4X4 4 POSTOS HORIZ SEPARADOS BR CLEAN 14283",
+    "brand": "MarGirius",
+    "price": 3.76,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-363",
+    "code": "363",
+    "name": "PLACA 4X4 4 POSTOS HORIZ SEPARADOS BR SLEEK 16031",
+    "brand": "MarGirius",
+    "price": 3.8,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1700",
+    "code": "1700",
+    "name": "PLACA 4X4 4 POSTOS HORIZ SEPARADOS CLEAN 14455",
+    "brand": "MarGirius",
+    "price": 4.31,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1298",
+    "code": "1298",
+    "name": "PLACA 4X4 4 POSTOS HORIZ SEPARADOS EBONY SLEEK 15909",
+    "brand": "MarGirius",
+    "price": 4.37,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-311",
+    "code": "311",
+    "name": "PLACA 4X4 6 POSTOS HORIZ BR B3 19426",
+    "brand": "MarGirius",
+    "price": 2.56,
+    "multiple": "20",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-364",
+    "code": "364",
+    "name": "PLACA 4X4 6 POSTOS HORIZ BR SLEEK 16030",
+    "brand": "MarGirius",
+    "price": 3.55,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1701",
+    "code": "1701",
+    "name": "PLACA 4X4 6 POSTOS HORIZ CLEAN 14456",
+    "brand": "MarGirius",
+    "price": 4.2,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1297",
+    "code": "1297",
+    "name": "PLACA 4X4 6 POSTOS HORIZ EBONY SLEEK 15908",
+    "brand": "MarGirius",
+    "price": 4.07,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2305",
+    "code": "2305",
+    "name": "PLACA 4X4 6 POSTOS HORIZ SEPARADOS BR CLEAN 14284",
+    "brand": "MarGirius",
+    "price": 3.67,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-312",
+    "code": "312",
+    "name": "PLACA 4X4 CEGA BR B3 19427",
+    "brand": "MarGirius",
+    "price": 3.01,
+    "multiple": "20",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2123",
+    "code": "2123",
+    "name": "PLACA 4X4 CEGA BR CLEAN 14280",
+    "brand": "MarGirius",
+    "price": 4.61,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-365",
+    "code": "365",
+    "name": "PLACA 4X4 CEGA BR SLEEK 16034",
+    "brand": "MarGirius",
+    "price": 4.14,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1698",
+    "code": "1698",
+    "name": "PLACA 4X4 CEGA CLEAN 14452",
+    "brand": "MarGirius",
+    "price": 5.29,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1300",
+    "code": "1300",
+    "name": "PLACA 4X4 CEGA EBONY SLEEK 15912",
+    "brand": "MarGirius",
+    "price": 4.77,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-366",
+    "code": "366",
+    "name": "PLACA P/ CONDULETE 1P HORIZ C/ SUPORTE SLEEK BRANCO 21843",
+    "brand": "MarGirius",
+    "price": 5.01,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-367",
+    "code": "367",
+    "name": "PLACA P/ CONDULETE 3P HORIZ C/ SUPORTE SLEEK BRANCO 21844",
+    "brand": "MarGirius",
+    "price": 4.37,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1327",
+    "code": "1327",
+    "name": "PLACA REDONDA 3\" BR SLEEK 16029",
+    "brand": "MarGirius",
+    "price": 6.11,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1328",
+    "code": "1328",
+    "name": "PLACA REDONDA 4\" BR SLEEK 16028",
+    "brand": "MarGirius",
+    "price": 5.83,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1585",
+    "code": "1585",
+    "name": "PLD1-2 BRANCO (F) PLUGUE 2P 10A 180G 11983 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 2.78,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1586",
+    "code": "1586",
+    "name": "PLD1-2 CINZA (F) PLUGUE 2P 10A 180G 11984 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 2.77,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1267",
+    "code": "1267",
+    "name": "PLD1-2 PRETO (F) PLUGUE 2P 10A 180G 11986 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 2.79,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1587",
+    "code": "1587",
+    "name": "PLD1-3 BRANCO (F) PLUGUE 2P+T 10A 180G 12683 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 3.9,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1588",
+    "code": "1588",
+    "name": "PLD1-3 CINZA (F) PLUGUE 2P+T 10A 180G 12684 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 3.9,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1268",
+    "code": "1268",
+    "name": "PLD1-3 PRETO (F) PLUGUE 2P+T 10A 180G 12686 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 3.9,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1596",
+    "code": "1596",
+    "name": "PLD10-2 BRANCO-PLUGUE 2P 10A 90G C/ PRENSA CABO 17712 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 6.73,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1597",
+    "code": "1597",
+    "name": "PLD10-2 CINZA-PLUGUE 2P 10A 90G C/ PRENSA CABO 17714 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 6.73,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1296",
+    "code": "1296",
+    "name": "PLD10-2 PRETO-PLUGUE 2P 10A 90G C/ PRENSA CABO 17710(EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 6.73,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1598",
+    "code": "1598",
+    "name": "PLD10-3 BRANCO-PLUGUE 2P+T 10A 90G C/ PRENSA CABO 17718 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 8.0,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1599",
+    "code": "1599",
+    "name": "PLD10-3 CINZA-PLUGUE 2P+T 10A 90G C/ PRENSA CABO 17720(EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 8.0,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1281",
+    "code": "1281",
+    "name": "PLD10-3 PRETO-PLUGUE 2P+T 10A 90G C/ PRENSA CABO 17716 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 8.0,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1600",
+    "code": "1600",
+    "name": "PLD11-2 BRANCO-PLUGUE 2P 10A 180G C/ PRENSA CABO 17724 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 4.46,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1601",
+    "code": "1601",
+    "name": "PLD11-2 CINZA-PLUGUE 2P 10A 180G C/ PRENSA CABO 17726 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 4.46,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1282",
+    "code": "1282",
+    "name": "PLD11-2 PRETO-PLUGUE 2P 10A 180G C/ PRENSA CABO 17722 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 4.46,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1602",
+    "code": "1602",
+    "name": "PLD11-3 BRANCO-PLUGUE 2P+T 10A 180G C/ PRENSA CABO 17730 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 5.42,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1603",
+    "code": "1603",
+    "name": "PLD11-3 CINZA-PLUGUE 2P+T 10A 180G C/ PRENSA CABO 17732 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 5.42,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1329",
+    "code": "1329",
+    "name": "PLD11-3 PRETO-PLUGUE 2P+T 10A 180G C/ PRENSA CABO 17728 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 5.43,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1589",
+    "code": "1589",
+    "name": "PLD2-2 BRANCO -PLUG 2P 20A 180G C/ PRENSA CABO 14996 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 4.61,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1590",
+    "code": "1590",
+    "name": "PLD2-2 CINZA -PLUG 2P 20A 180G C/ PRENSA CABO 14997 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 4.6,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1287",
+    "code": "1287",
+    "name": "PLD2-2 PRETO-PLUG 2P 20A 180G C/ PRENSA CABO 15001 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 4.6,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1591",
+    "code": "1591",
+    "name": "PLD2-3 BRANCO-PLUG 2P+T 20A 180G C/ PRENSA CABO 15008 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 5.62,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1592",
+    "code": "1592",
+    "name": "PLD2-3 CINZA-PLUG 2P+T 20A 180G C/ PRENSA CABO 15009 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 5.62,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1288",
+    "code": "1288",
+    "name": "PLD2-3 PRETO-PLUG 2P+T 20A 180G C/ PRENSA CABO 15013 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 5.62,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1852",
+    "code": "1852",
+    "name": "PLD6-2 BRANCO (B) PLUGUE 2P 10A 90G 13041 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 4.73,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1853",
+    "code": "1853",
+    "name": "PLD6-2 PRETO (F) PLUGUE 2P 10A 90G 13045 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 4.73,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1293",
+    "code": "1293",
+    "name": "PLD8-2 PRETO-PLUGUE 2P 20A 90G C/ PRENSA CABO 16589 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 7.02,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1594",
+    "code": "1594",
+    "name": "PLD8-3 BRANCO-PLUGUE 2P+T 20A 90G C/ PRENSA CABO 16594 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 8.33,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1595",
+    "code": "1595",
+    "name": "PLD8-3 CINZA-PLUGUE 2P+T 20A 90G C/ PRENSA CABO 16598 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 8.33,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1294",
+    "code": "1294",
+    "name": "PLD8-3 PRETO-PLUGUE 2P+T 20A 90G C/ PRENSA CABO 16590 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 8.33,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1802",
+    "code": "1802",
+    "name": "PLUGUE IDENTIFICADOR DE TENSAO CHAVEIRO MG 15661",
+    "brand": "MarGirius",
+    "price": 10.37,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1265",
+    "code": "1265",
+    "name": "RFE-10 RELE FOTOELETRONIC 500W BIVOLT 008852",
+    "brand": "MarGirius",
+    "price": 22.85,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1724",
+    "code": "1724",
+    "name": "RFE-11 RELE FOTOELETRONIC 1000W BIVOLT 11900",
+    "brand": "MarGirius",
+    "price": 30.17,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2039",
+    "code": "2039",
+    "name": "RFE-131 6P0P RELE 1000W BIV. 13626",
+    "brand": "MarGirius",
+    "price": 22.49,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1330",
+    "code": "1330",
+    "name": "RFE-80 6POP RELE 1000W BIV. 21253",
+    "brand": "MarGirius",
+    "price": 17.38,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1295",
+    "code": "1295",
+    "name": "RFE-91 6P0P RELE 1000W BIV. NF 17034",
+    "brand": "MarGirius",
+    "price": 21.18,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1728",
+    "code": "1728",
+    "name": "SENSOR PRESENÇA EXTERNO BRANCO C/FOTOCELULA MPX-40F 11901 MARGIRIUS",
+    "brand": "MarGirius",
+    "price": 35.71,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1889",
+    "code": "1889",
+    "name": "SENSOR PRESENÇA EXTERNO PRETO C/TOFOCELULA MPX-40F 16417 MARGIRIUS",
+    "brand": "MarGirius",
+    "price": 35.2,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1727",
+    "code": "1727",
+    "name": "SENSOR PRESENCA PAREDE EMBUTIR MPE-20 2758 MARGIRIUS",
+    "brand": "MarGirius",
+    "price": 37.76,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1612",
+    "code": "1612",
+    "name": "SENSOR PRESENÇA PAREDE SOBR BR C/FOTOCELULA MPS-40F 11243 MARGIRIUS",
+    "brand": "MarGirius",
+    "price": 35.27,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1725",
+    "code": "1725",
+    "name": "SENSOR PRESENÇA SOQUETE E27 COM FOTOCELULA COM AJUSTES MPQ-40F 17085 MARGIRIUS",
+    "brand": "MarGirius",
+    "price": 48.59,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1729",
+    "code": "1729",
+    "name": "SENSOR PRESENÇA TETO EMBUTIR/SOBREPOR BRANCO MPT-40ESF 17283 MARGIRIUS",
+    "brand": "MarGirius",
+    "price": 40.66,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1613",
+    "code": "1613",
+    "name": "SENSOR PRESENÇA TETO SOBR BR C/FOTOCELULA MPT-40SF 13437 MARGIRIUS",
+    "brand": "MarGirius",
+    "price": 36.83,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-313",
+    "code": "313",
+    "name": "SUPORTE 4X2 B3 19428",
+    "brand": "MarGirius",
+    "price": 2.07,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-368",
+    "code": "368",
+    "name": "SUPORTE 4X2 CLEAN/SLEEK 14287",
+    "brand": "MarGirius",
+    "price": 2.67,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-314",
+    "code": "314",
+    "name": "SUPORTE 4X4 B3 19429",
+    "brand": "MarGirius",
+    "price": 3.46,
+    "multiple": "20",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-369",
+    "code": "369",
+    "name": "SUPORTE 4X4 CLEAN/SLEEK 14288",
+    "brand": "MarGirius",
+    "price": 3.99,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1999",
+    "code": "1999",
+    "name": "TMD1-2 BRANCO (B) TOMADA DESMONTAVEL 2P 10A 11975 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 3.22,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2171",
+    "code": "2171",
+    "name": "TMD1-2 CINZA (LM) TOMADA DESMONTAVEL 2P 10A 11976 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 3.22,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1266",
+    "code": "1266",
+    "name": "TMD1-2 PRETO (F) TOMADA DESMONTAVEL 2P 10A 011978 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 3.22,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1583",
+    "code": "1583",
+    "name": "TMD1-3 BRANCO (F) TOMADA DESMONTAVEL 2P+T 10A 12709 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 3.77,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1584",
+    "code": "1584",
+    "name": "TMD1-3 CINZA (F) TOMADA DESMONTAVEL 2P+T 10A 12710 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 3.76,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1269",
+    "code": "1269",
+    "name": "TMD1-3 PRETO (F) TOMADA DESMONTAVEL 2P+T 10A 12711 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 3.76,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2000",
+    "code": "2000",
+    "name": "TMD11-3 BRANCA TOMADA 2P+T 10A C/ PRENSA CABO 18321 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 7.25,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2001",
+    "code": "2001",
+    "name": "TMD11-3 CINZA TOMADA 2P+T 10A C/ PRENSA CABO 18322 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 7.25,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1809",
+    "code": "1809",
+    "name": "TMD11-3 PRETA TOMADA 2P+T 10A C/ PRENSA CABO 18320 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 7.25,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1593",
+    "code": "1593",
+    "name": "TMD2-3 BRANCO (F) TOMADA 2P+T 20A 15030 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 7.87,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1690",
+    "code": "1690",
+    "name": "TMD2-3 CINZA (LM) TOMADA 2P+T 20A 15031 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 7.87,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1289",
+    "code": "1289",
+    "name": "TMD2-3 PRETO (F) TOMADA 2P+T 20A 15035 (EMB. 50 UN)",
+    "brand": "MarGirius",
+    "price": 7.7,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1283",
+    "code": "1283",
+    "name": "TMU2-320 PRETO 2P+T TOMADA MULTIPLA CB - 20A 17761",
+    "brand": "MarGirius",
+    "price": 12.97,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1284",
+    "code": "1284",
+    "name": "TMU3-320 PRETO 2P+T TOMADA MULTIPLA CB - 20A 17767",
+    "brand": "MarGirius",
+    "price": 15.42,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1285",
+    "code": "1285",
+    "name": "TMU5-320 PRETO 2P+T TOMADA MULTIPLA CB - 20A 17773",
+    "brand": "MarGirius",
+    "price": 23.38,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-315",
+    "code": "315",
+    "name": "TOMADA INFORMATICA RJ45 CAT5E BR B3 19412",
+    "brand": "MarGirius",
+    "price": 12.35,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-370",
+    "code": "370",
+    "name": "TOMADA INFORMATICA RJ45 CAT5E BR SLEEK 16045",
+    "brand": "MarGirius",
+    "price": 14.42,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1714",
+    "code": "1714",
+    "name": "TOMADA INFORMATICA RJ45 CAT5E CLEAN 16815",
+    "brand": "MarGirius",
+    "price": 16.27,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1308",
+    "code": "1308",
+    "name": "TOMADA INFORMATICA RJ45 CAT5E EBONY SLEEK 16539",
+    "brand": "MarGirius",
+    "price": 13.62,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-316",
+    "code": "316",
+    "name": "TOMADA INFORMATICA RJ45 CAT6 BR B3 19413",
+    "brand": "MarGirius",
+    "price": 30.56,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-371",
+    "code": "371",
+    "name": "TOMADA INFORMATICA RJ45 CAT6 BR SLEEK 15760",
+    "brand": "MarGirius",
+    "price": 37.46,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1703",
+    "code": "1703",
+    "name": "TOMADA INFORMATICA RJ45 CAT6 CLEAN 16498",
+    "brand": "MarGirius",
+    "price": 42.93,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2142",
+    "code": "2142",
+    "name": "TOMADA INFORMATICA RJ45 CAT6 EBONY SLEEK 16547",
+    "brand": "MarGirius",
+    "price": 43.07,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-317",
+    "code": "317",
+    "name": "TOMADA PADRAO BRASILEIRO 2P+T 10A-250V BR B3 19416",
+    "brand": "MarGirius",
+    "price": 3.87,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1226",
+    "code": "1226",
+    "name": "TOMADA PADRAO BRASILEIRO 2P+T 10A-250V BR CLEAN 14265",
+    "brand": "MarGirius",
+    "price": 5.59,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-372",
+    "code": "372",
+    "name": "TOMADA PADRAO BRASILEIRO 2P+T 10A-250V BR SLEEK 16049",
+    "brand": "MarGirius",
+    "price": 5.53,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1716",
+    "code": "1716",
+    "name": "TOMADA PADRAO BRASILEIRO 2P+T 10A-250V CLEAN 16817",
+    "brand": "MarGirius",
+    "price": 6.43,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1313",
+    "code": "1313",
+    "name": "TOMADA PADRAO BRASILEIRO 2P+T 10A-250V EBONY SLEEK 16818",
+    "brand": "MarGirius",
+    "price": 6.39,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-319",
+    "code": "319",
+    "name": "TOMADA PADRAO BRASILEIRO 2P+T 10A-250V VERMELHO B3 19487",
+    "brand": "MarGirius",
+    "price": 4.82,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2116",
+    "code": "2116",
+    "name": "TOMADA PADRAO BRASILEIRO 2P+T 10A-250V VERMELHO CLEAN 14406",
+    "brand": "MarGirius",
+    "price": 5.47,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-373",
+    "code": "373",
+    "name": "TOMADA PADRAO BRASILEIRO 2P+T 10A-250V VERMELHO SLEEK 15919",
+    "brand": "MarGirius",
+    "price": 6.65,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-320",
+    "code": "320",
+    "name": "TOMADA PADRAO BRASILEIRO 2P+T 20A-250V BR B3 19417",
+    "brand": "MarGirius",
+    "price": 4.09,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2301",
+    "code": "2301",
+    "name": "TOMADA PADRAO BRASILEIRO 2P+T 20A-250V BR CLEAN 14266",
+    "brand": "MarGirius",
+    "price": 5.61,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-374",
+    "code": "374",
+    "name": "TOMADA PADRAO BRASILEIRO 2P+T 20A-250V BR SLEEK 16048",
+    "brand": "MarGirius",
+    "price": 5.65,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1717",
+    "code": "1717",
+    "name": "TOMADA PADRAO BRASILEIRO 2P+T 20A-250V CLEAN 16819",
+    "brand": "MarGirius",
+    "price": 6.44,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1314",
+    "code": "1314",
+    "name": "TOMADA PADRAO BRASILEIRO 2P+T 20A-250V EBONY SLEEK 16820",
+    "brand": "MarGirius",
+    "price": 6.5,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-321",
+    "code": "321",
+    "name": "TOMADA PADRAO BRASILEIRO 2P+T 20A-250V VERMELHO B3 19488",
+    "brand": "MarGirius",
+    "price": 4.82,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1693",
+    "code": "1693",
+    "name": "TOMADA PADRAO BRASILEIRO 2P+T 20A-250V VERMELHO CLEAN 14407",
+    "brand": "MarGirius",
+    "price": 6.65,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-375",
+    "code": "375",
+    "name": "TOMADA PADRAO BRASILEIRO 2P+T 20A-250V VERMELHO SLEEK 15918",
+    "brand": "MarGirius",
+    "price": 6.64,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-322",
+    "code": "322",
+    "name": "TOMADA TELEFONE RJ11 4FIOS BR B3 19414",
+    "brand": "MarGirius",
+    "price": 6.25,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-376",
+    "code": "376",
+    "name": "TOMADA TELEFONE RJ11 4FIOS BR SLEEK 16046",
+    "brand": "MarGirius",
+    "price": 7.59,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1715",
+    "code": "1715",
+    "name": "TOMADA TELEFONE RJ11 4FIOS CLEAN 16816",
+    "brand": "MarGirius",
+    "price": 8.8,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1307",
+    "code": "1307",
+    "name": "TOMADA TELEFONE RJ11 4FIOS EBONY SLEEK 16538",
+    "brand": "MarGirius",
+    "price": 7.38,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-323",
+    "code": "323",
+    "name": "TOMADA TV COAXIAL 75 OHMS BR B3 19415",
+    "brand": "MarGirius",
+    "price": 3.84,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-377",
+    "code": "377",
+    "name": "TOMADA TV COAXIAL 75 OHMS BR SLEEK 16044",
+    "brand": "MarGirius",
+    "price": 4.67,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1718",
+    "code": "1718",
+    "name": "TOMADA TV COAXIAL 75 OHMS CLEAN 17065",
+    "brand": "MarGirius",
+    "price": 5.39,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2141",
+    "code": "2141",
+    "name": "TOMADA TV COAXIAL 75 OHMS EBONY SLEEK 16540",
+    "brand": "MarGirius",
+    "price": 5.41,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2383",
+    "code": "2383",
+    "name": "TPA2-3 E6F 10A TOMADA APARELHO INTERNO CABO 150MM 14102",
+    "brand": "MarGirius",
+    "price": 11.79,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2409",
+    "code": "2409",
+    "name": "TPA2-3 E6F 20A TOMADA APARELHO INTERNO CABO 150MM 14940",
+    "brand": "MarGirius",
+    "price": 13.91,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1899",
+    "code": "1899",
+    "name": "DISCO DIAM PRO CONTINUO 110X20 NORTON",
+    "brand": "Norton",
+    "price": 12.85,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1900",
+    "code": "1900",
+    "name": "DISCO DIAM PRO CONTINUO 180X22.23 NORTON",
+    "brand": "Norton",
+    "price": 46.08,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1904",
+    "code": "1904",
+    "name": "DISCO DIAM PRO SEGMENTADO 110X20 NORTON",
+    "brand": "Norton",
+    "price": 14.28,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1901",
+    "code": "1901",
+    "name": "DISCO DIAM PRO TURBO 110X20 NORTON",
+    "brand": "Norton",
+    "price": 14.28,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1902",
+    "code": "1902",
+    "name": "DISCO DIAM PRO TURBO 180X22.23 NORTON",
+    "brand": "Norton",
+    "price": 58.19,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1903",
+    "code": "1903",
+    "name": "DISCO DIAM PRO TURBO 180X25.4 NORTON",
+    "brand": "Norton",
+    "price": 23.32,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2061",
+    "code": "2061",
+    "name": "DISCO LIXA PLUMA A275 127X0X5 P0100 NORTON",
+    "brand": "Norton",
+    "price": 2.53,
+    "multiple": "Consulte",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1944",
+    "code": "1944",
+    "name": "DISCO LIXA PLUMA A275 127X0X5 P0150 NORTON",
+    "brand": "Norton",
+    "price": 2.15,
+    "multiple": "Consulte",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1945",
+    "code": "1945",
+    "name": "DISCO LIXA PLUMA A275 127X0X5 P0180 NORTON",
+    "brand": "Norton",
+    "price": 2.53,
+    "multiple": "Consulte",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1947",
+    "code": "1947",
+    "name": "DISCO LIXA PLUMA A275 127X0X5 P0280 NORTON",
+    "brand": "Norton",
+    "price": 2.53,
+    "multiple": "Consulte",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1948",
+    "code": "1948",
+    "name": "DISCO LIXA PLUMA A275 127X0X5 P0320 NORTON",
+    "brand": "Norton",
+    "price": 2.53,
+    "multiple": "Consulte",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2010",
+    "code": "2010",
+    "name": "DISCO LIXA PLUMA A275 127X0X5 P0400 NORTON",
+    "brand": "Norton",
+    "price": 2.53,
+    "multiple": "Consulte",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1941",
+    "code": "1941",
+    "name": "DISCO LIXA PLUMA A275 127X0X5 P0500 NORTON",
+    "brand": "Norton",
+    "price": 2.53,
+    "multiple": "Consulte",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1942",
+    "code": "1942",
+    "name": "DISCO LIXA PLUMA A275 127X0X5 P0600 NORTON",
+    "brand": "Norton",
+    "price": 2.53,
+    "multiple": "Consulte",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1949",
+    "code": "1949",
+    "name": "DISCO LIXA PLUMA A275 127X0X5 P0800 NORTON",
+    "brand": "Norton",
+    "price": 2.53,
+    "multiple": "Consulte",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2018",
+    "code": "2018",
+    "name": "DISCO LIXA PLUMA A275 152X1X6 P0280 NORTON",
+    "brand": "Norton",
+    "price": 2.69,
+    "multiple": "Consulte",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2009",
+    "code": "2009",
+    "name": "DISCO LIXA PLUMA A275 152X1X6 P0400 NORTON",
+    "brand": "Norton",
+    "price": 2.69,
+    "multiple": "Consulte",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2016",
+    "code": "2016",
+    "name": "FITA VEDA ROSCA 12X10M NORTON",
+    "brand": "Norton",
+    "price": 0.74,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1894",
+    "code": "1894",
+    "name": "FITA VEDA ROSCA 18X50M NORTON",
+    "brand": "Norton",
+    "price": 4.47,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2067",
+    "code": "2067",
+    "name": "LIXA AGUA T223 225X275 C0080 PT50 NORTON",
+    "brand": "Norton",
+    "price": 1.17,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1918",
+    "code": "1918",
+    "name": "LIXA AGUA T223 225X275 C0100 PT50 NORTON",
+    "brand": "Norton",
+    "price": 1.22,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1919",
+    "code": "1919",
+    "name": "LIXA AGUA T223 225X275 C0150 PT50 NORTON",
+    "brand": "Norton",
+    "price": 1.22,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2022",
+    "code": "2022",
+    "name": "LIXA AGUA T223 225X275 C0240 NORTON",
+    "brand": "Norton",
+    "price": 0.94,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1920",
+    "code": "1920",
+    "name": "LIXA AGUA T223 225X275 C0280 PT50 NORTON",
+    "brand": "Norton",
+    "price": 0.94,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2011",
+    "code": "2011",
+    "name": "LIXA AGUA T223 225X275 C0320 NORTON",
+    "brand": "Norton",
+    "price": 0.94,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1921",
+    "code": "1921",
+    "name": "LIXA AGUA T223 225X275 C0360 PT50 NORTON",
+    "brand": "Norton",
+    "price": 1.02,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1922",
+    "code": "1922",
+    "name": "LIXA AGUA T223 225X275 C0400 PT50 NORTON",
+    "brand": "Norton",
+    "price": 1.02,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1923",
+    "code": "1923",
+    "name": "LIXA AGUA T223 225X275 C0500 PT50 NORTON",
+    "brand": "Norton",
+    "price": 1.22,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2065",
+    "code": "2065",
+    "name": "LIXA AGUA T223 225X275 C0600 PT50 NORTON",
+    "brand": "Norton",
+    "price": 1.22,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1934",
+    "code": "1934",
+    "name": "LIXA ASSOALHO (TACO) S411 305X750 P0016 PT40 NORTON",
+    "brand": "Norton",
+    "price": 35.1,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1935",
+    "code": "1935",
+    "name": "LIXA ASSOALHO (TACO) S411 305X750 P0020 PT40 NORTON",
+    "brand": "Norton",
+    "price": 35.1,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1936",
+    "code": "1936",
+    "name": "LIXA ASSOALHO (TACO) S411 305X750 P0024 PT40 NORTON",
+    "brand": "Norton",
+    "price": 29.92,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1937",
+    "code": "1937",
+    "name": "LIXA ASSOALHO (TACO) S411 305X750 P0036 PT40 NORTON",
+    "brand": "Norton",
+    "price": 29.3,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1938",
+    "code": "1938",
+    "name": "LIXA ASSOALHO (TACO) S422 305X750 P0040 PT40 NORTON",
+    "brand": "Norton",
+    "price": 29.3,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1939",
+    "code": "1939",
+    "name": "LIXA ASSOALHO (TACO) S422 305X750 P0050 PT40 NORTON",
+    "brand": "Norton",
+    "price": 29.3,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1940",
+    "code": "1940",
+    "name": "LIXA ASSOALHO (TACO) S422 305X750 P0060 PT40 NORTON",
+    "brand": "Norton",
+    "price": 26.87,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1898",
+    "code": "1898",
+    "name": "LIXA ASSOALHO (TACO) S422 305X750 P0080 NORTON",
+    "brand": "Norton",
+    "price": 26.87,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1906",
+    "code": "1906",
+    "name": "LIXA FERRO K246 225X275 C0036 PT25 NORTON",
+    "brand": "Norton",
+    "price": 2.41,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2031",
+    "code": "2031",
+    "name": "LIXA FERRO K246 225X275 C0040 NORTON",
+    "brand": "Norton",
+    "price": 2.41,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1907",
+    "code": "1907",
+    "name": "LIXA FERRO K246 225X275 C0050 PT25 NORTON",
+    "brand": "Norton",
+    "price": 2.0,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1908",
+    "code": "1908",
+    "name": "LIXA FERRO K246 225X275 C0060 PT25 NORTON",
+    "brand": "Norton",
+    "price": 2.0,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1915",
+    "code": "1915",
+    "name": "LIXA FERRO K246 225X275 C0240 PT25 NORTON",
+    "brand": "Norton",
+    "price": 1.85,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1916",
+    "code": "1916",
+    "name": "LIXA FERRO K246 225X275 C0280 PT25 NORTON",
+    "brand": "Norton",
+    "price": 1.85,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1917",
+    "code": "1917",
+    "name": "LIXA FERRO K246 225X275 C0320 PT25 NORTON",
+    "brand": "Norton",
+    "price": 1.85,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2025",
+    "code": "2025",
+    "name": "LIXA NO FIL MADEIRA A219 225X275 C0100 NORTON",
+    "brand": "Norton",
+    "price": 1.06,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1924",
+    "code": "1924",
+    "name": "LIXA NO FIL MADEIRA A219 225X275 C0120 PT50 NORTON",
+    "brand": "Norton",
+    "price": 1.06,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2012",
+    "code": "2012",
+    "name": "LIXA NO FIL MADEIRA A219 225X275 C0150 NORTON",
+    "brand": "Norton",
+    "price": 0.95,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2013",
+    "code": "2013",
+    "name": "LIXA NO FIL MADEIRA A219 225X275 C0180 NORTON",
+    "brand": "Norton",
+    "price": 0.95,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1925",
+    "code": "1925",
+    "name": "LIXA NO FIL MADEIRA A219 225X275 C0220 PT50 NORTON",
+    "brand": "Norton",
+    "price": 0.95,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1926",
+    "code": "1926",
+    "name": "LIXA NO FIL MADEIRA A219 225X275 C0240 PT50 NORTON",
+    "brand": "Norton",
+    "price": 0.95,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2014",
+    "code": "2014",
+    "name": "LIXA NO FIL MADEIRA A219 225X275 C0280 NORTON",
+    "brand": "Norton",
+    "price": 0.95,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2015",
+    "code": "2015",
+    "name": "LIXA NO FIL MADEIRA A219 225X275 C0320 NORTON",
+    "brand": "Norton",
+    "price": 0.95,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1927",
+    "code": "1927",
+    "name": "LIXA NO FIL MADEIRA A219 225X275 C0360 PT50 NORTON",
+    "brand": "Norton",
+    "price": 0.95,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1928",
+    "code": "1928",
+    "name": "LIXA NO FIL MADEIRA A219 225X275 C0400 PT50 NORTON",
+    "brand": "Norton",
+    "price": 0.95,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2026",
+    "code": "2026",
+    "name": "LIXA NO FIL SECO A275 230X280 P0240 NORTON",
+    "brand": "Norton",
+    "price": 2.31,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1961",
+    "code": "1961",
+    "name": "LIXA NO FIL SECO A275 230X280 P0500 PT50 IMP NORTON",
+    "brand": "Norton",
+    "price": 2.31,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1964",
+    "code": "1964",
+    "name": "LIXA NO FIL SECO A275 230X280 P1000 PT50 IMP NORTON",
+    "brand": "Norton",
+    "price": 3.15,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-479",
+    "code": "479",
+    "name": "CADEADO LT-20MM PADO CX 10 UN",
+    "brand": "Pado",
+    "price": 12.47,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-480",
+    "code": "480",
+    "name": "CADEADO LT-25MM PADO CX 10 UN",
+    "brand": "Pado",
+    "price": 14.5,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-482",
+    "code": "482",
+    "name": "CADEADO LT-35MM PADO CX 5 UN",
+    "brand": "Pado",
+    "price": 22.63,
+    "multiple": "5",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-483",
+    "code": "483",
+    "name": "CADEADO LT-40MM PADO CX 5 UN",
+    "brand": "Pado",
+    "price": 25.67,
+    "multiple": "5",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-484",
+    "code": "484",
+    "name": "CADEADO LT-45MM PADO CX 5 UN",
+    "brand": "Pado",
+    "price": 31.24,
+    "multiple": "5",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-485",
+    "code": "485",
+    "name": "CADEADO LT-50MM PADO CX 5 UN",
+    "brand": "Pado",
+    "price": 36.99,
+    "multiple": "5",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-486",
+    "code": "486",
+    "name": "CADEADO LT-60MM PADO CX 5 UN",
+    "brand": "Pado",
+    "price": 61.81,
+    "multiple": "5",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2826",
+    "code": "2826",
+    "name": "CADEADO SM LT-30/50MM HASTE LONGA PADO",
+    "brand": "Pado",
+    "price": 24.12,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2827",
+    "code": "2827",
+    "name": "CADEADO SM LT-30/75MM HASTE LONGA PADO",
+    "brand": "Pado",
+    "price": 25.15,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2828",
+    "code": "2828",
+    "name": "CADEADO SM LT-35/50MM HASTE LONGA PADO",
+    "brand": "Pado",
+    "price": 31.73,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2829",
+    "code": "2829",
+    "name": "CADEADO SM LT-35/75MM HASTE LONGA PADO",
+    "brand": "Pado",
+    "price": 32.99,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2830",
+    "code": "2830",
+    "name": "CADEADO SM LT-45/50MM HASTE LONGA PADO",
+    "brand": "Pado",
+    "price": 44.0,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2831",
+    "code": "2831",
+    "name": "CADEADO SM LT-45/75MM HASTE LONGA PADO",
+    "brand": "Pado",
+    "price": 45.5,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2832",
+    "code": "2832",
+    "name": "CADEADO SM LT-T 40MM TETRA PADO",
+    "brand": "Pado",
+    "price": 98.33,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2833",
+    "code": "2833",
+    "name": "CADEADO SM LT-T 50MM TETRA PADO",
+    "brand": "Pado",
+    "price": 127.72,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2834",
+    "code": "2834",
+    "name": "CADEADO SM LT-T 60MM TETRA PADO",
+    "brand": "Pado",
+    "price": 148.06,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1967",
+    "code": "1967",
+    "name": "PISTOLA SUCÇÃO AR DIRETO 1,2MM 600ML PRO-515 PDR",
+    "brand": "PDR",
+    "price": 39.04,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3144",
+    "code": "3144",
+    "name": "CABO FLEX SILNAX 0,6/1 KV HEPR 90C 2X1,50 PRETO 100M",
+    "brand": "Cabos SIL",
+    "price": 338.35,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3145",
+    "code": "3145",
+    "name": "CABO FLEX SILNAX 0,6/1 KV HEPR 90C 2X2,50 PRETO 100M",
+    "brand": "Cabos SIL",
+    "price": 561.98,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3146",
+    "code": "3146",
+    "name": "CABO FLEX SILNAX 0,6/1 KV HEPR 90C 3X1,50 PRETO 100M",
+    "brand": "Cabos SIL",
+    "price": 507.58,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3147",
+    "code": "3147",
+    "name": "CABO FLEX SILNAX 0,6/1 KV HEPR 90C 3X2,50 PRETO 100M",
+    "brand": "Cabos SIL",
+    "price": 841.99,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3148",
+    "code": "3148",
+    "name": "CABO FLEX SILNAX 0,6/1 KV HEPR 90C 3X4,00 PRETO 100M",
+    "brand": "Cabos SIL",
+    "price": 1344.3,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3149",
+    "code": "3149",
+    "name": "CABO FLEX SILNAX 0,6/1 KV HEPR 90C 4X1,50 PRETO 100M",
+    "brand": "Cabos SIL",
+    "price": 676.77,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2583",
+    "code": "2583",
+    "name": "CABO FLEXSIL 750 V 1,50 AMARELO 100M",
+    "brand": "Cabos SIL",
+    "price": 155.81,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2580",
+    "code": "2580",
+    "name": "CABO FLEXSIL 750 V 1,50 AZUL 100M",
+    "brand": "Cabos SIL",
+    "price": 155.81,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2579",
+    "code": "2579",
+    "name": "CABO FLEXSIL 750 V 1,50 BRANCO 100M",
+    "brand": "Cabos SIL",
+    "price": 155.81,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2584",
+    "code": "2584",
+    "name": "CABO FLEXSIL 750 V 1,50 CINZA 100M",
+    "brand": "Cabos SIL",
+    "price": 155.81,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2578",
+    "code": "2578",
+    "name": "CABO FLEXSIL 750 V 1,50 PRETO 100M",
+    "brand": "Cabos SIL",
+    "price": 155.81,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2582",
+    "code": "2582",
+    "name": "CABO FLEXSIL 750 V 1,50 VERDE 100M",
+    "brand": "Cabos SIL",
+    "price": 155.81,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2581",
+    "code": "2581",
+    "name": "CABO FLEXSIL 750 V 1,50 VERMELHO 100M",
+    "brand": "Cabos SIL",
+    "price": 155.81,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2743",
+    "code": "2743",
+    "name": "CABO FLEXSIL 750 V 10,00 AZUL 100M",
+    "brand": "Cabos SIL",
+    "price": 1096.01,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2666",
+    "code": "2666",
+    "name": "CABO FLEXSIL 750 V 10,00 PRETO 100M",
+    "brand": "Cabos SIL",
+    "price": 1096.01,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2744",
+    "code": "2744",
+    "name": "CABO FLEXSIL 750 V 10,00 VERDE 100M",
+    "brand": "Cabos SIL",
+    "price": 1096.01,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2745",
+    "code": "2745",
+    "name": "CABO FLEXSIL 750 V 16,00 AZUL 100M",
+    "brand": "Cabos SIL",
+    "price": 1752.1,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2667",
+    "code": "2667",
+    "name": "CABO FLEXSIL 750 V 16,00 PRETO 100M",
+    "brand": "Cabos SIL",
+    "price": 1752.1,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2746",
+    "code": "2746",
+    "name": "CABO FLEXSIL 750 V 16,00 VERDE 100M",
+    "brand": "Cabos SIL",
+    "price": 1752.1,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2590",
+    "code": "2590",
+    "name": "CABO FLEXSIL 750 V 2,50 AMARELO 100M",
+    "brand": "Cabos SIL",
+    "price": 252.39,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2587",
+    "code": "2587",
+    "name": "CABO FLEXSIL 750 V 2,50 AZUL 100M",
+    "brand": "Cabos SIL",
+    "price": 252.39,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2586",
+    "code": "2586",
+    "name": "CABO FLEXSIL 750 V 2,50 BRANCO 100M",
+    "brand": "Cabos SIL",
+    "price": 252.39,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2585",
+    "code": "2585",
+    "name": "CABO FLEXSIL 750 V 2,50 PRETO 100M",
+    "brand": "Cabos SIL",
+    "price": 252.39,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2589",
+    "code": "2589",
+    "name": "CABO FLEXSIL 750 V 2,50 VERDE 100M",
+    "brand": "Cabos SIL",
+    "price": 252.39,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2588",
+    "code": "2588",
+    "name": "CABO FLEXSIL 750 V 2,50 VERMELHO 100M",
+    "brand": "Cabos SIL",
+    "price": 252.39,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2596",
+    "code": "2596",
+    "name": "CABO FLEXSIL 750 V 4,00 AMARELO 100M",
+    "brand": "Cabos SIL",
+    "price": 417.29,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2593",
+    "code": "2593",
+    "name": "CABO FLEXSIL 750 V 4,00 AZUL 100M",
+    "brand": "Cabos SIL",
+    "price": 417.29,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2592",
+    "code": "2592",
+    "name": "CABO FLEXSIL 750 V 4,00 BRANCO 100M",
+    "brand": "Cabos SIL",
+    "price": 417.29,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2591",
+    "code": "2591",
+    "name": "CABO FLEXSIL 750 V 4,00 PRETO 100M",
+    "brand": "Cabos SIL",
+    "price": 417.29,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2595",
+    "code": "2595",
+    "name": "CABO FLEXSIL 750 V 4,00 VERDE 100M",
+    "brand": "Cabos SIL",
+    "price": 417.29,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2594",
+    "code": "2594",
+    "name": "CABO FLEXSIL 750 V 4,00 VERMELHO 100M",
+    "brand": "Cabos SIL",
+    "price": 417.29,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2602",
+    "code": "2602",
+    "name": "CABO FLEXSIL 750 V 6,00 AMARELO 100M",
+    "brand": "Cabos SIL",
+    "price": 625.65,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2599",
+    "code": "2599",
+    "name": "CABO FLEXSIL 750 V 6,00 AZUL 100M",
+    "brand": "Cabos SIL",
+    "price": 625.65,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2598",
+    "code": "2598",
+    "name": "CABO FLEXSIL 750 V 6,00 BRANCO 100M",
+    "brand": "Cabos SIL",
+    "price": 625.65,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2597",
+    "code": "2597",
+    "name": "CABO FLEXSIL 750 V 6,00 PRETO 100M",
+    "brand": "Cabos SIL",
+    "price": 625.65,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2601",
+    "code": "2601",
+    "name": "CABO FLEXSIL 750 V 6,00 VERDE 100M",
+    "brand": "Cabos SIL",
+    "price": 625.65,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2600",
+    "code": "2600",
+    "name": "CABO FLEXSIL 750 V 6,00 VERMELHO 100M",
+    "brand": "Cabos SIL",
+    "price": 625.65,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2742",
+    "code": "2742",
+    "name": "CABO FLEXSIL750 V 2,50 BRASILEIRINHO 100M",
+    "brand": "Cabos SIL",
+    "price": 252.39,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2669",
+    "code": "2669",
+    "name": "CABO SILFLEX PP 500 V 4X2,50 PRETO 100M",
+    "brand": "Cabos SIL",
+    "price": 1362.16,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2727",
+    "code": "2727",
+    "name": "CORDAO FLEX PARALELO SIL 300 V 0,50 BRANCO 100M",
+    "brand": "Cabos SIL",
+    "price": 116.6,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2728",
+    "code": "2728",
+    "name": "CORDAO FLEX PARALELO SIL 300 V 0,75 BRANCO 100M",
+    "brand": "Cabos SIL",
+    "price": 194.8,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2729",
+    "code": "2729",
+    "name": "CORDAO FLEX PARALELO SIL 300 V 1,00 BRANCO 100M",
+    "brand": "Cabos SIL",
+    "price": 257.41,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2783",
+    "code": "2783",
+    "name": "CORDAO FLEX PARALELO SIL 300 V 2,50 MARROM",
+    "brand": "Cabos SIL",
+    "price": 576.19,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1441",
+    "code": "1441",
+    "name": "ACOP. ACP-4556-63A-3P+T-380\\415VCA-IP67-6H VERM",
+    "brand": "Soprano",
+    "price": 135.67,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1440",
+    "code": "1440",
+    "name": "ACOP. ACP-4559-63A-3P+T-220\\240VCA-IP67-9H AZUL",
+    "brand": "Soprano",
+    "price": 139.21,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1434",
+    "code": "1434",
+    "name": "ACOP. ACS-3056-16A-2P+T-220\\240VCA-IP44-6H AZUL",
+    "brand": "Soprano",
+    "price": 20.07,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2218",
+    "code": "2218",
+    "name": "ACOP. ACS-3059-16A-2P+T-380\\\\\\\\440VCA-IP44-9H VERM",
+    "brand": "Soprano",
+    "price": 17.1,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1438",
+    "code": "1438",
+    "name": "ACOP. ACS-3256-32A-2P+T-220\\240VCA-IP44-6H AZUL",
+    "brand": "Soprano",
+    "price": 29.27,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2220",
+    "code": "2220",
+    "name": "ACOP. ACS-3259-32A-2P+T-380\\\\\\\\440VCA-IP44-9H VERM",
+    "brand": "Soprano",
+    "price": 28.51,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2219",
+    "code": "2219",
+    "name": "ACOP. ACS-4056-16A-3P+T-380\\\\\\\\440VCA-IP44-6H VERM",
+    "brand": "Soprano",
+    "price": 18.8,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1437",
+    "code": "1437",
+    "name": "ACOP. ACS-4059-16A-3P+T-220\\240VCA-IP44-9H AZUL",
+    "brand": "Soprano",
+    "price": 20.64,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2221",
+    "code": "2221",
+    "name": "ACOP. ACS-4256-32A-3P+T-380\\\\\\\\440VCA-IP44-6H VERM",
+    "brand": "Soprano",
+    "price": 25.3,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1439",
+    "code": "1439",
+    "name": "ACOP. ACS-4259-32A-3P+T-220\\240VCA-IP44-9H AZUL",
+    "brand": "Soprano",
+    "price": 32.09,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-500",
+    "code": "500",
+    "name": "BARR. PENTE FASE 63A-54P-1M-BI",
+    "brand": "Soprano",
+    "price": 73.03,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-501",
+    "code": "501",
+    "name": "BARR. PENTE FASE 63A-54P-1M-TRI",
+    "brand": "Soprano",
+    "price": 109.49,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1886",
+    "code": "1886",
+    "name": "BARR. PENTE FASE 80A-54P-1M-BI",
+    "brand": "Soprano",
+    "price": 88.44,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1887",
+    "code": "1887",
+    "name": "BARR. PENTE FASE 80A-54P-1M-TRI",
+    "brand": "Soprano",
+    "price": 127.51,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-502",
+    "code": "502",
+    "name": "BARR. PENTE FASE-63A-12P-21CM-BI",
+    "brand": "Soprano",
+    "price": 17.58,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-503",
+    "code": "503",
+    "name": "BARR. PENTE FASE-63A-12P-21CM-MONO",
+    "brand": "Soprano",
+    "price": 9.83,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-504",
+    "code": "504",
+    "name": "BARR. PENTE FASE-63A-12P-21CM-TRI",
+    "brand": "Soprano",
+    "price": 24.52,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-505",
+    "code": "505",
+    "name": "BARRAMENTO NEUTRO 02 + 06 FUROS P/ FIXACAO EM TRILHO DIN (AZ",
+    "brand": "Soprano",
+    "price": 13.56,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-506",
+    "code": "506",
+    "name": "BARRAMENTO TERRA 02 + 06 FUROS P/ FIXACAO EM TRILHO DIN (VER",
+    "brand": "Soprano",
+    "price": 13.55,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2255",
+    "code": "2255",
+    "name": "BLOCO CONTATO FRONT AU-2T-11 - 1NA+1NF",
+    "brand": "Soprano",
+    "price": 14.27,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2256",
+    "code": "2256",
+    "name": "BLOCO CONTATO FRONT AU-4T-22 - 2NA+2NF",
+    "brand": "Soprano",
+    "price": 20.35,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2751",
+    "code": "2751",
+    "name": "BLOCO CONTATO MINI AU2M-11 (1NA+1NF)",
+    "brand": "Soprano",
+    "price": 16.26,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2752",
+    "code": "2752",
+    "name": "BLOCO CONTATO MINI AU4M-22 (2NA+2NF)",
+    "brand": "Soprano",
+    "price": 23.61,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2963",
+    "code": "2963",
+    "name": "BOTAO EMERGENCIA DESTYRAVA GIRANDO COG 40 NF 05141.0607.40 SOPRANO",
+    "brand": "Soprano",
+    "price": 13.43,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2958",
+    "code": "2958",
+    "name": "BOTAO PULSADOR AMARELO NA 05141.0500.02 SOPRANO",
+    "brand": "Soprano",
+    "price": 6.79,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2960",
+    "code": "2960",
+    "name": "BOTAO PULSADOR AZUL NA 05141.0500.04 SOPRANO",
+    "brand": "Soprano",
+    "price": 6.79,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2965",
+    "code": "2965",
+    "name": "BOTAO PULSADOR DUPLO C/LED 220VCA 05141.1106.11 SOPRANO",
+    "brand": "Soprano",
+    "price": 19.44,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2964",
+    "code": "2964",
+    "name": "BOTAO PULSADOR DUPLO S/LED NA-NF 05141.1100.11 SOPRANO",
+    "brand": "Soprano",
+    "price": 14.14,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2962",
+    "code": "2962",
+    "name": "BOTAO PULSADOR PRETO NA 05141.0500.06 SOPRANO",
+    "brand": "Soprano",
+    "price": 6.83,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2961",
+    "code": "2961",
+    "name": "BOTAO PULSADOR VERDE NA 05141.0500.05 SOPRANO",
+    "brand": "Soprano",
+    "price": 6.83,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2959",
+    "code": "2959",
+    "name": "BOTAO PULSADOR VERMELHO NF 05141.0500.03 SOPRANO",
+    "brand": "Soprano",
+    "price": 6.84,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2319",
+    "code": "2319",
+    "name": "CAIXA MULTIUSO 104X104X54 SOPRANO 0538.2001.01",
+    "brand": "Soprano",
+    "price": 11.46,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2320",
+    "code": "2320",
+    "name": "CAIXA MULTIUSO 125X85X54 SOPRANO 0538.2002.01",
+    "brand": "Soprano",
+    "price": 12.15,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2321",
+    "code": "2321",
+    "name": "CAIXA MULTIUSO 152X109X67 SOPRANO 0538.2003.01",
+    "brand": "Soprano",
+    "price": 16.84,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2322",
+    "code": "2322",
+    "name": "CAIXA MULTIUSO 180X145X84 SOPRANO 0538.2004.01",
+    "brand": "Soprano",
+    "price": 25.57,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2323",
+    "code": "2323",
+    "name": "CAIXA MULTIUSO 240X180X90 SOPRANO 05038.2005.01",
+    "brand": "Soprano",
+    "price": 33.43,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2325",
+    "code": "2325",
+    "name": "CAIXA MULTIUSO TAMPA ALTA CINZA 240X190X156 SOPRANO 0538.2005.04",
+    "brand": "Soprano",
+    "price": 65.88,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2324",
+    "code": "2324",
+    "name": "CAIXA MULTIUSO TAMPA ALTA TRANSP 240X190X156 SOPRANO 0538.2005.03",
+    "brand": "Soprano",
+    "price": 39.93,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1816",
+    "code": "1816",
+    "name": "CHAVE MAG 1CV CPS - 09 (2,5-4,0) 220 VAC",
+    "brand": "Soprano",
+    "price": 114.72,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1454",
+    "code": "1454",
+    "name": "CHAVE MAG 2CV CPS - 09 (5,0-8,0) 220 VAC",
+    "brand": "Soprano",
+    "price": 117.3,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2117",
+    "code": "2117",
+    "name": "CHAVE MAG 3CV CPS - 12 (7,0-10,0) 220 VAC",
+    "brand": "Soprano",
+    "price": 123.93,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1453",
+    "code": "1453",
+    "name": "CHAVE MAG 4CV CPS - 12 (9,0-13,0) 220 VAC",
+    "brand": "Soprano",
+    "price": 123.93,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1455",
+    "code": "1455",
+    "name": "CHAVE MAG 5CV CPS - 18 (12,0-18,0) 220 VAC",
+    "brand": "Soprano",
+    "price": 156.37,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1456",
+    "code": "1456",
+    "name": "CHAVE MAG 7,5CV CPS - 22 (16,0-22,0) 220 VAC",
+    "brand": "Soprano",
+    "price": 193.37,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-507",
+    "code": "507",
+    "name": "CONECTOR GENERICO FRONTAL 25MM2",
+    "brand": "Soprano",
+    "price": 5.09,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1849",
+    "code": "1849",
+    "name": "CONECTOR GENERICO LATERAL 25MM2",
+    "brand": "Soprano",
+    "price": 4.94,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-509",
+    "code": "509",
+    "name": "CONTATOR CS(T)-009-10-220VCA-9A-(1NA)",
+    "brand": "Soprano",
+    "price": 39.76,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-510",
+    "code": "510",
+    "name": "CONTATOR CS(T)-012-10-220VCA-12A-(1NA)",
+    "brand": "Soprano",
+    "price": 41.29,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-511",
+    "code": "511",
+    "name": "CONTATOR CS(T)-018-10-220VCA-18A-(1NA)",
+    "brand": "Soprano",
+    "price": 48.07,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-512",
+    "code": "512",
+    "name": "CONTATOR CS(T)-025-10-220VCA-25A-(1NA)",
+    "brand": "Soprano",
+    "price": 64.69,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-513",
+    "code": "513",
+    "name": "CONTATOR CS(T)-032-10-220VCA-32A-(1NA)",
+    "brand": "Soprano",
+    "price": 82.52,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-514",
+    "code": "514",
+    "name": "CONTATOR CS(T)-040-11-220VCA-40A-(1NA+1NF)",
+    "brand": "Soprano",
+    "price": 143.1,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-515",
+    "code": "515",
+    "name": "CONTATOR CS(T)-050-11-220VCA-50A-(1NA+1NF)",
+    "brand": "Soprano",
+    "price": 185.18,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-516",
+    "code": "516",
+    "name": "CONTATOR CS(T)-065-11-220VCA-65A-(1NA+1NF)",
+    "brand": "Soprano",
+    "price": 202.41,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-517",
+    "code": "517",
+    "name": "CONTATOR CS(T)-080-11-220VCA-80A-(1NA+1NF)",
+    "brand": "Soprano",
+    "price": 242.74,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-518",
+    "code": "518",
+    "name": "CONTATOR CS(T)-095-11-220VCA-95A-(1NA+1NF)",
+    "brand": "Soprano",
+    "price": 323.3,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2845",
+    "code": "2845",
+    "name": "CONTATOR CST-115-220VCA-115A",
+    "brand": "Soprano",
+    "price": 649.32,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1866",
+    "code": "1866",
+    "name": "CONTATOR MINI CS(A) 006M-01-110 VAC-(1NF)",
+    "brand": "Soprano",
+    "price": 53.79,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1776",
+    "code": "1776",
+    "name": "CONTATOR MINI CS(A) 006M-01-220 VAC-(1NF)",
+    "brand": "Soprano",
+    "price": 53.79,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1867",
+    "code": "1867",
+    "name": "CONTATOR MINI CS(A) 009M-01-110 VAC-(1NF)",
+    "brand": "Soprano",
+    "price": 52.97,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1578",
+    "code": "1578",
+    "name": "CONTATOR MINI CS(A) 009M-01-220 VAC-(1NF)",
+    "brand": "Soprano",
+    "price": 53.83,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2757",
+    "code": "2757",
+    "name": "DIS.CX MOLDADA DSJN-3B 125A",
+    "brand": "Soprano",
+    "price": 294.23,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2758",
+    "code": "2758",
+    "name": "DIS.CX MOLDADA DSJN-3B 150A",
+    "brand": "Soprano",
+    "price": 294.23,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2759",
+    "code": "2759",
+    "name": "DIS.CX MOLDADA DSJN-3B 200A",
+    "brand": "Soprano",
+    "price": 295.91,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2760",
+    "code": "2760",
+    "name": "DIS.CX MOLDADA DSJN-3B 225A",
+    "brand": "Soprano",
+    "price": 294.25,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2647",
+    "code": "2647",
+    "name": "DISJ. CX MOLDADA DL063-X - 040A",
+    "brand": "Soprano",
+    "price": 92.6,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2648",
+    "code": "2648",
+    "name": "DISJ. CX MOLDADA DL063-X - 050A",
+    "brand": "Soprano",
+    "price": 92.6,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2649",
+    "code": "2649",
+    "name": "DISJ. CX MOLDADA DL063-X - 063A",
+    "brand": "Soprano",
+    "price": 133.6,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1341",
+    "code": "1341",
+    "name": "DISJ. CX MOLDADA DL100-X - 125A",
+    "brand": "Soprano",
+    "price": 214.02,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1279",
+    "code": "1279",
+    "name": "DISJ. CX MOLDADA DL100X - 100A",
+    "brand": "Soprano",
+    "price": 214.48,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1503",
+    "code": "1503",
+    "name": "DISJ. CX MOLDADA DL400-X - 300A",
+    "brand": "Soprano",
+    "price": 657.74,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1504",
+    "code": "1504",
+    "name": "DISJ. CX MOLDADA DL400-X - 400A",
+    "brand": "Soprano",
+    "price": 657.19,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2921",
+    "code": "2921",
+    "name": "DISJ. CX MOLDADA DL630-X - 500A",
+    "brand": "Soprano",
+    "price": 1104.34,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1777",
+    "code": "1777",
+    "name": "DISJ. CX MOLDADA DL630-X - 600A",
+    "brand": "Soprano",
+    "price": 953.33,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2357",
+    "code": "2357",
+    "name": "DISJ. CX MOLDADA DL630-X - 630A",
+    "brand": "Soprano",
+    "price": 1104.39,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1778",
+    "code": "1778",
+    "name": "DISJ. CX MOLDADA DL800-X - 800A",
+    "brand": "Soprano",
+    "price": 1630.96,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-519",
+    "code": "519",
+    "name": "DISJ. CX MOLDADA DLJ250-E - 100A",
+    "brand": "Soprano",
+    "price": 330.09,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-520",
+    "code": "520",
+    "name": "DISJ. CX MOLDADA DLJ250-E - 150A",
+    "brand": "Soprano",
+    "price": 265.59,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-521",
+    "code": "521",
+    "name": "DISJ. CX MOLDADA DLJ250-E - 175A",
+    "brand": "Soprano",
+    "price": 270.32,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2055",
+    "code": "2055",
+    "name": "DISJ. CX MOLDADA DLJ250-E - 200A",
+    "brand": "Soprano",
+    "price": 266.49,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2356",
+    "code": "2356",
+    "name": "DISJ. CX MOLDADA DLJ250-E - 225A",
+    "brand": "Soprano",
+    "price": 264.74,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-523",
+    "code": "523",
+    "name": "DISJ. CX MOLDADA DLJ250-E - 250A",
+    "brand": "Soprano",
+    "price": 264.74,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-524",
+    "code": "524",
+    "name": "DISJ. CX MOLDADA DSJN3-B - 175A",
+    "brand": "Soprano",
+    "price": 330.1,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2650",
+    "code": "2650",
+    "name": "DISJ. CX MOLDADA L100-X - 080A",
+    "brand": "Soprano",
+    "price": 213.98,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-582",
+    "code": "582",
+    "name": "DISJ. CX MOLDADA SECCION. DSJN3-S250A",
+    "brand": "Soprano",
+    "price": 330.09,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2844",
+    "code": "2844",
+    "name": "DISJ. DLJ250-E - 160A",
+    "brand": "Soprano",
+    "price": 264.74,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2923",
+    "code": "2923",
+    "name": "DISJ. NEMA BIP 15A",
+    "brand": "Soprano",
+    "price": 51.3,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1448",
+    "code": "1448",
+    "name": "DISJ. NEMA BIP 20A",
+    "brand": "Soprano",
+    "price": 51.18,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2925",
+    "code": "2925",
+    "name": "DISJ. NEMA BIP 25A",
+    "brand": "Soprano",
+    "price": 51.3,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1449",
+    "code": "1449",
+    "name": "DISJ. NEMA BIP 30A",
+    "brand": "Soprano",
+    "price": 51.21,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2926",
+    "code": "2926",
+    "name": "DISJ. NEMA BIP 35A",
+    "brand": "Soprano",
+    "price": 54.32,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1450",
+    "code": "1450",
+    "name": "DISJ. NEMA BIP 40A",
+    "brand": "Soprano",
+    "price": 55.38,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2358",
+    "code": "2358",
+    "name": "DISJ. NEMA BIP 50A",
+    "brand": "Soprano",
+    "price": 54.32,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1451",
+    "code": "1451",
+    "name": "DISJ. NEMA BIP 60A",
+    "brand": "Soprano",
+    "price": 66.05,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1452",
+    "code": "1452",
+    "name": "DISJ. NEMA BIP 70A",
+    "brand": "Soprano",
+    "price": 65.75,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2380",
+    "code": "2380",
+    "name": "DISJ. NEMA BIP 80A",
+    "brand": "Soprano",
+    "price": 63.1,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1819",
+    "code": "1819",
+    "name": "DISJ. NEMA TRIP 20A",
+    "brand": "Soprano",
+    "price": 57.98,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1820",
+    "code": "1820",
+    "name": "DISJ. NEMA TRIP 30A",
+    "brand": "Soprano",
+    "price": 57.21,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1821",
+    "code": "1821",
+    "name": "DISJ. NEMA TRIP 40A",
+    "brand": "Soprano",
+    "price": 62.62,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2379",
+    "code": "2379",
+    "name": "DISJ. NEMA TRIP 50A",
+    "brand": "Soprano",
+    "price": 58.99,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1822",
+    "code": "1822",
+    "name": "DISJ. NEMA TRIP 60A",
+    "brand": "Soprano",
+    "price": 82.18,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1823",
+    "code": "1823",
+    "name": "DISJ. NEMA TRIP 70A",
+    "brand": "Soprano",
+    "price": 82.38,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2211",
+    "code": "2211",
+    "name": "DISJ. NEMA TRIP 80A",
+    "brand": "Soprano",
+    "price": 84.84,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2922",
+    "code": "2922",
+    "name": "DISJ. NEMA UNIP 15A",
+    "brand": "Soprano",
+    "price": 11.45,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1445",
+    "code": "1445",
+    "name": "DISJ. NEMA UNIP 20A",
+    "brand": "Soprano",
+    "price": 11.68,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2924",
+    "code": "2924",
+    "name": "DISJ. NEMA UNIP 25A",
+    "brand": "Soprano",
+    "price": 11.45,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1446",
+    "code": "1446",
+    "name": "DISJ. NEMA UNIP 30A",
+    "brand": "Soprano",
+    "price": 11.69,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2051",
+    "code": "2051",
+    "name": "DISJ. NEMA UNIP 35A",
+    "brand": "Soprano",
+    "price": 17.97,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1443",
+    "code": "1443",
+    "name": "DISJ. NEMA UNIP 40A",
+    "brand": "Soprano",
+    "price": 18.11,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2210",
+    "code": "2210",
+    "name": "DISJ. NEMA UNIP 50A",
+    "brand": "Soprano",
+    "price": 18.07,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1444",
+    "code": "1444",
+    "name": "DISJ. NEMA UNIP 60A",
+    "brand": "Soprano",
+    "price": 30.18,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1447",
+    "code": "1447",
+    "name": "DISJ. NEMA UNIP 70A",
+    "brand": "Soprano",
+    "price": 30.38,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2052",
+    "code": "2052",
+    "name": "DISJ. NEMA UNIP 80A",
+    "brand": "Soprano",
+    "price": 30.2,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2393",
+    "code": "2393",
+    "name": "DISJ. PROT. MOTOR - DMS-032 (13~18) 05122.0013.01",
+    "brand": "Soprano",
+    "price": 114.37,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2394",
+    "code": "2394",
+    "name": "DISJ. PROT. MOTOR - DMS-032 (17~23) 05122.0014.01",
+    "brand": "Soprano",
+    "price": 99.42,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2395",
+    "code": "2395",
+    "name": "DISJ. PROT. MOTOR - DMS-032 (2,5~4) 05122.0008.01",
+    "brand": "Soprano",
+    "price": 119.34,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2519",
+    "code": "2519",
+    "name": "DISJ. PROT. MOTOR - DMS-032 (20~25)",
+    "brand": "Soprano",
+    "price": 99.38,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2520",
+    "code": "2520",
+    "name": "DISJ. PROT. MOTOR - DMS-032 (24~32)",
+    "brand": "Soprano",
+    "price": 99.38,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2396",
+    "code": "2396",
+    "name": "DISJ. PROT. MOTOR - DMS-032 (4~6,3) 05122.0009.01",
+    "brand": "Soprano",
+    "price": 119.34,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2397",
+    "code": "2397",
+    "name": "DISJ. PROT. MOTOR - DMS-032 (6~10) 05122.0011.01",
+    "brand": "Soprano",
+    "price": 119.34,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2398",
+    "code": "2398",
+    "name": "DISJ. PROT. MOTOR - DMS-032 (9~14) 05122.0012.01",
+    "brand": "Soprano",
+    "price": 99.38,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2518",
+    "code": "2518",
+    "name": "DISJ. PROT. MOTOR - DMS-080 (25~40)",
+    "brand": "Soprano",
+    "price": 339.72,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2399",
+    "code": "2399",
+    "name": "DISJ. PROT. MOTOR - DMS-080 (40~63) 05122.0018.01",
+    "brand": "Soprano",
+    "price": 293.38,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2400",
+    "code": "2400",
+    "name": "DISJ. PROT. MOTOR - DMS-080 (56~80) 05122.0019.01",
+    "brand": "Soprano",
+    "price": 293.38,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-549",
+    "code": "549",
+    "name": "DISJUNTOR BIP 100A 10KA SOPRANO",
+    "brand": "Soprano",
+    "price": 53.72,
+    "multiple": "6",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-538",
+    "code": "538",
+    "name": "DISJUNTOR BIP 10A SOPRANO",
+    "brand": "Soprano",
+    "price": 20.08,
+    "multiple": "6",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-539",
+    "code": "539",
+    "name": "DISJUNTOR BIP 16A SOPRANO",
+    "brand": "Soprano",
+    "price": 20.08,
+    "multiple": "6",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-540",
+    "code": "540",
+    "name": "DISJUNTOR BIP 20A SOPRANO",
+    "brand": "Soprano",
+    "price": 20.08,
+    "multiple": "6",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-541",
+    "code": "541",
+    "name": "DISJUNTOR BIP 25A SOPRANO",
+    "brand": "Soprano",
+    "price": 20.08,
+    "multiple": "6",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-542",
+    "code": "542",
+    "name": "DISJUNTOR BIP 32A SOPRANO",
+    "brand": "Soprano",
+    "price": 20.08,
+    "multiple": "6",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-543",
+    "code": "543",
+    "name": "DISJUNTOR BIP 40A SOPRANO",
+    "brand": "Soprano",
+    "price": 22.03,
+    "multiple": "6",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-544",
+    "code": "544",
+    "name": "DISJUNTOR BIP 50A SOPRANO",
+    "brand": "Soprano",
+    "price": 22.03,
+    "multiple": "6",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2342",
+    "code": "2342",
+    "name": "DISJUNTOR BIP 63A 6KA SOPRANO (CEMIG)",
+    "brand": "Soprano",
+    "price": 26.61,
+    "multiple": "6",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-545",
+    "code": "545",
+    "name": "DISJUNTOR BIP 63A SOPRANO",
+    "brand": "Soprano",
+    "price": 22.03,
+    "multiple": "6",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-537",
+    "code": "537",
+    "name": "DISJUNTOR BIP 6A SOPRANO",
+    "brand": "Soprano",
+    "price": 17.02,
+    "multiple": "6",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-546",
+    "code": "546",
+    "name": "DISJUNTOR BIP 70A 3KA SOPRANO",
+    "brand": "Soprano",
+    "price": 23.32,
+    "multiple": "6",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-547",
+    "code": "547",
+    "name": "DISJUNTOR BIP 80A 10KA SOPRANO",
+    "brand": "Soprano",
+    "price": 53.83,
+    "multiple": "6",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-548",
+    "code": "548",
+    "name": "DISJUNTOR BIP 90A 10KA SOPRANO",
+    "brand": "Soprano",
+    "price": 53.09,
+    "multiple": "6",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-536",
+    "code": "536",
+    "name": "DISJUNTOR MONOP 100A 10KA SOPRANO",
+    "brand": "Soprano",
+    "price": 24.95,
+    "multiple": "12",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-526",
+    "code": "526",
+    "name": "DISJUNTOR MONOP 10A SOPRANO",
+    "brand": "Soprano",
+    "price": 6.4,
+    "multiple": "12",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-527",
+    "code": "527",
+    "name": "DISJUNTOR MONOP 16A SOPRANO",
+    "brand": "Soprano",
+    "price": 6.4,
+    "multiple": "12",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-528",
+    "code": "528",
+    "name": "DISJUNTOR MONOP 20A SOPRANO",
+    "brand": "Soprano",
+    "price": 6.4,
+    "multiple": "12",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-529",
+    "code": "529",
+    "name": "DISJUNTOR MONOP 25A SOPRANO",
+    "brand": "Soprano",
+    "price": 6.4,
+    "multiple": "12",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-530",
+    "code": "530",
+    "name": "DISJUNTOR MONOP 32A SOPRANO",
+    "brand": "Soprano",
+    "price": 6.4,
+    "multiple": "12",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-531",
+    "code": "531",
+    "name": "DISJUNTOR MONOP 40A SOPRANO",
+    "brand": "Soprano",
+    "price": 7.45,
+    "multiple": "12",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-532",
+    "code": "532",
+    "name": "DISJUNTOR MONOP 50A SOPRANO",
+    "brand": "Soprano",
+    "price": 7.45,
+    "multiple": "12",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2341",
+    "code": "2341",
+    "name": "DISJUNTOR MONOP 63A 6KA SOPRANO (CEMIG)",
+    "brand": "Soprano",
+    "price": 12.53,
+    "multiple": "12",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-533",
+    "code": "533",
+    "name": "DISJUNTOR MONOP 63A SOPRANO",
+    "brand": "Soprano",
+    "price": 7.45,
+    "multiple": "12",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-525",
+    "code": "525",
+    "name": "DISJUNTOR MONOP 6A SOPRANO",
+    "brand": "Soprano",
+    "price": 6.4,
+    "multiple": "12",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-534",
+    "code": "534",
+    "name": "DISJUNTOR MONOP 70A 3KA SOPRANO",
+    "brand": "Soprano",
+    "price": 8.85,
+    "multiple": "12",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-535",
+    "code": "535",
+    "name": "DISJUNTOR MONOP 80A 10KA SOPRANO",
+    "brand": "Soprano",
+    "price": 21.64,
+    "multiple": "12",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-562",
+    "code": "562",
+    "name": "DISJUNTOR TRIP 100A 10KA SOPRANO",
+    "brand": "Soprano",
+    "price": 86.42,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-551",
+    "code": "551",
+    "name": "DISJUNTOR TRIP 10A SOPRANO",
+    "brand": "Soprano",
+    "price": 30.67,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-563",
+    "code": "563",
+    "name": "DISJUNTOR TRIP 125A 10KA SOPRANO",
+    "brand": "Soprano",
+    "price": 92.71,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-552",
+    "code": "552",
+    "name": "DISJUNTOR TRIP 16A SOPRANO",
+    "brand": "Soprano",
+    "price": 30.67,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-553",
+    "code": "553",
+    "name": "DISJUNTOR TRIP 20A SOPRANO",
+    "brand": "Soprano",
+    "price": 30.67,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-554",
+    "code": "554",
+    "name": "DISJUNTOR TRIP 25A SOPRANO",
+    "brand": "Soprano",
+    "price": 30.67,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-555",
+    "code": "555",
+    "name": "DISJUNTOR TRIP 32A SOPRANO",
+    "brand": "Soprano",
+    "price": 30.67,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-556",
+    "code": "556",
+    "name": "DISJUNTOR TRIP 40A SOPRANO",
+    "brand": "Soprano",
+    "price": 32.96,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-557",
+    "code": "557",
+    "name": "DISJUNTOR TRIP 50A SOPRANO",
+    "brand": "Soprano",
+    "price": 32.96,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2343",
+    "code": "2343",
+    "name": "DISJUNTOR TRIP 63A 6KA SOPRANO (CEMIG)",
+    "brand": "Soprano",
+    "price": 35.81,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-558",
+    "code": "558",
+    "name": "DISJUNTOR TRIP 63A SOPRANO",
+    "brand": "Soprano",
+    "price": 32.96,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-550",
+    "code": "550",
+    "name": "DISJUNTOR TRIP 6A SOPRANO",
+    "brand": "Soprano",
+    "price": 30.67,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-559",
+    "code": "559",
+    "name": "DISJUNTOR TRIP 70A 3KA SOPRANO",
+    "brand": "Soprano",
+    "price": 35.53,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-560",
+    "code": "560",
+    "name": "DISJUNTOR TRIP 80A 10KA SOPRANO",
+    "brand": "Soprano",
+    "price": 84.95,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-561",
+    "code": "561",
+    "name": "DISJUNTOR TRIP 90A 10KA SOPRANO",
+    "brand": "Soprano",
+    "price": 84.95,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-564",
+    "code": "564",
+    "name": "DISP.PROT.SURTO 20KA CLASSE II DPS1",
+    "brand": "Soprano",
+    "price": 23.58,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-565",
+    "code": "565",
+    "name": "DISP.PROT.SURTO 45KA CLASSE II DPS1",
+    "brand": "Soprano",
+    "price": 30.18,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3097",
+    "code": "3097",
+    "name": "FECHADURA POPLINE RETA BAN CROMADO ESP26 (40X53) 03003.0811.18",
+    "brand": "Soprano",
+    "price": 27.69,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3095",
+    "code": "3095",
+    "name": "FECHADURA POPLINE RETA EXT CROMADO ESP26 (40X53 PY45) 03001.0711.01",
+    "brand": "Soprano",
+    "price": 34.78,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3096",
+    "code": "3096",
+    "name": "FECHADURA POPLINE RETA INT CROMADO ESP26 (40X53) 03002.0811.18",
+    "brand": "Soprano",
+    "price": 27.69,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2340",
+    "code": "2340",
+    "name": "FITA ISOLANTE 18MMX20M SOPRANO (EMB. 10 ROLOS)",
+    "brand": "Soprano",
+    "price": 5.73,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2359",
+    "code": "2359",
+    "name": "INTERRUPTOR DR - DRA2 L-040A",
+    "brand": "Soprano",
+    "price": 89.3,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2360",
+    "code": "2360",
+    "name": "INTERRUPTOR DR - DRA4 L-040A",
+    "brand": "Soprano",
+    "price": 152.61,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-566",
+    "code": "566",
+    "name": "INTERRUPTOR DR - DRS2 L-025A",
+    "brand": "Soprano",
+    "price": 64.34,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-567",
+    "code": "567",
+    "name": "INTERRUPTOR DR - DRS2 L-040A",
+    "brand": "Soprano",
+    "price": 67.01,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-568",
+    "code": "568",
+    "name": "INTERRUPTOR DR - DRS2 L-063A",
+    "brand": "Soprano",
+    "price": 73.2,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-569",
+    "code": "569",
+    "name": "INTERRUPTOR DR - DRS4 H-080A",
+    "brand": "Soprano",
+    "price": 149.46,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-570",
+    "code": "570",
+    "name": "INTERRUPTOR DR - DRS4 H-100A",
+    "brand": "Soprano",
+    "price": 159.03,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1278",
+    "code": "1278",
+    "name": "INTERRUPTOR DR - DRS4 L-025A",
+    "brand": "Soprano",
+    "price": 73.51,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-571",
+    "code": "571",
+    "name": "INTERRUPTOR DR - DRS4 L-040A",
+    "brand": "Soprano",
+    "price": 82.58,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-572",
+    "code": "572",
+    "name": "INTERRUPTOR DR - DRS4 L-063A",
+    "brand": "Soprano",
+    "price": 92.32,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3098",
+    "code": "3098",
+    "name": "MACANETA POPLINE RETA 58MM CROMADO 03201.5967.30",
+    "brand": "Soprano",
+    "price": 13.3,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1432",
+    "code": "1432",
+    "name": "PLUG. PLP-4576-63A-3P+T-380\\440VCA-IP67 VERM",
+    "brand": "Soprano",
+    "price": 119.59,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1427",
+    "code": "1427",
+    "name": "PLUG. PLP-4579-63A-3P+T-220\\240VCA-IP67-9H AZUL",
+    "brand": "Soprano",
+    "price": 119.53,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1424",
+    "code": "1424",
+    "name": "PLUG. PLS-3076-16A-2P+T-220\\240VCA-IP44-6H AZUL",
+    "brand": "Soprano",
+    "price": 14.39,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2215",
+    "code": "2215",
+    "name": "PLUG. PLS-3079-16A-2P+T-380\\\\\\\\440VCA-IP44-9H VERM",
+    "brand": "Soprano",
+    "price": 14.09,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1425",
+    "code": "1425",
+    "name": "PLUG. PLS-3276-32A-2P+T-220\\240VCA-IP44-6H AZUL",
+    "brand": "Soprano",
+    "price": 21.77,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2217",
+    "code": "2217",
+    "name": "PLUG. PLS-3279-32A-2P+T-380\\\\\\\\440VCA-IP44-9H VERM",
+    "brand": "Soprano",
+    "price": 22.48,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2216",
+    "code": "2216",
+    "name": "PLUG. PLS-4076-16A-3P+T-380\\\\\\\\440VCA-IP44-6H VERM",
+    "brand": "Soprano",
+    "price": 15.53,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1435",
+    "code": "1435",
+    "name": "PLUG. PLS-4079-16A-3P+T-220\\240VCA-IP44-9H AZUL",
+    "brand": "Soprano",
+    "price": 14.78,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1431",
+    "code": "1431",
+    "name": "PLUG. PLS-4276-32A-3P+T-380\\440VCA-IP44-6H VERM",
+    "brand": "Soprano",
+    "price": 24.74,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1426",
+    "code": "1426",
+    "name": "PLUG. PLS-4279-32A-3P+T-220\\240VCA-IP44-9H AZUL",
+    "brand": "Soprano",
+    "price": 22.9,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2392",
+    "code": "2392",
+    "name": "RAS-12 - RELE TEMPORIZADOR RETARDO",
+    "brand": "Soprano",
+    "price": 68.23,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-573",
+    "code": "573",
+    "name": "RAS-21 - RELE FALTA E SEQ FASE 208 - 480V",
+    "brand": "Soprano",
+    "price": 75.27,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-574",
+    "code": "574",
+    "name": "RAS-41 - PROGRAMADOR HORARIO SEMANAL - 52 PROG",
+    "brand": "Soprano",
+    "price": 87.2,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1814",
+    "code": "1814",
+    "name": "RELE TERM. SOBREC. RTT-025-(1,6~2,5)",
+    "brand": "Soprano",
+    "price": 41.41,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-575",
+    "code": "575",
+    "name": "RELE TERM. SOBREC. RTT-025-(12~18)",
+    "brand": "Soprano",
+    "price": 41.69,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-576",
+    "code": "576",
+    "name": "RELE TERM. SOBREC. RTT-025-(17~25)",
+    "brand": "Soprano",
+    "price": 41.69,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1815",
+    "code": "1815",
+    "name": "RELE TERM. SOBREC. RTT-025-(2,5~4)",
+    "brand": "Soprano",
+    "price": 41.61,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1775",
+    "code": "1775",
+    "name": "RELE TERM. SOBREC. RTT-025-(5,5~8)",
+    "brand": "Soprano",
+    "price": 41.69,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-577",
+    "code": "577",
+    "name": "RELE TERM. SOBREC. RTT-025-(7~10)",
+    "brand": "Soprano",
+    "price": 41.69,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-578",
+    "code": "578",
+    "name": "RELE TERM. SOBREC. RTT-025-(9~13)",
+    "brand": "Soprano",
+    "price": 41.59,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-579",
+    "code": "579",
+    "name": "RELE TERM. SOBREC. RTT-036-(23~32)",
+    "brand": "Soprano",
+    "price": 75.67,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-580",
+    "code": "580",
+    "name": "RELE TERM. SOBREC. RTT-036-(30~40)",
+    "brand": "Soprano",
+    "price": 72.86,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-581",
+    "code": "581",
+    "name": "RELE TERM. SOBREC. RTT-093-(23~32)",
+    "brand": "Soprano",
+    "price": 103.27,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2966",
+    "code": "2966",
+    "name": "RELE TERM. SOBREC. RTT-093-(37~50)",
+    "brand": "Soprano",
+    "price": 79.13,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3070",
+    "code": "3070",
+    "name": "RELE TERM. SOBREC. RTT-093-(48~65)",
+    "brand": "Soprano",
+    "price": 90.44,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2257",
+    "code": "2257",
+    "name": "RELE TERM. SOBREC. RTT-093-(55~70)",
+    "brand": "Soprano",
+    "price": 100.01,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2954",
+    "code": "2954",
+    "name": "SINALIZADOR 22MM AMARELO 220VCA 05141.0106.02SOPRANO",
+    "brand": "Soprano",
+    "price": 7.92,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2956",
+    "code": "2956",
+    "name": "SINALIZADOR 22MM AZUL 220VCA 05141.0106.04 SOPRANO",
+    "brand": "Soprano",
+    "price": 7.92,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2953",
+    "code": "2953",
+    "name": "SINALIZADOR 22MM BRANCO 220VCA 05141.0106.01 SOPRANO",
+    "brand": "Soprano",
+    "price": 7.92,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2957",
+    "code": "2957",
+    "name": "SINALIZADOR 22MM VERDE 220VCA 05141.0106.05 SOPRANO",
+    "brand": "Soprano",
+    "price": 7.92,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2955",
+    "code": "2955",
+    "name": "SINALIZADOR 22MM VERMELHO 220VCA 05141.0106.03 SOPRANO",
+    "brand": "Soprano",
+    "price": 7.92,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1433",
+    "code": "1433",
+    "name": "TOM. SOB. TSP-4506-63A-3P+T-380\\440VCA-IP67 VERM",
+    "brand": "Soprano",
+    "price": 140.85,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1430",
+    "code": "1430",
+    "name": "TOM. SOB. TSP-4509-63A-3P+T-220\\240VCA-IP67-9H AZUL",
+    "brand": "Soprano",
+    "price": 144.16,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1352",
+    "code": "1352",
+    "name": "TOM. SOB. TSS-3006-16A-2P+T-220\\240VCA-IP44-6H AZUL",
+    "brand": "Soprano",
+    "price": 19.09,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2227",
+    "code": "2227",
+    "name": "TOM. SOB. TSS-3009-16A-2P+T-380\\\\\\\\440VCA-IP44-9H VERM",
+    "brand": "Soprano",
+    "price": 19.09,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1428",
+    "code": "1428",
+    "name": "TOM. SOB. TSS-3206-32A-2P+T-220\\240VCA-IP44-6H AZUL",
+    "brand": "Soprano",
+    "price": 28.14,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2420",
+    "code": "2420",
+    "name": "TOM. SOB. TSS-3209-32A-2P+T-380\\\\\\\\440VCA-IP44-9H",
+    "brand": "Soprano",
+    "price": 29.66,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2419",
+    "code": "2419",
+    "name": "TOM. SOB. TSS-4006-16A-3P+T-380\\\\\\\\440VCA-IP44-6H",
+    "brand": "Soprano",
+    "price": 21.42,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1436",
+    "code": "1436",
+    "name": "TOM. SOB. TSS-4009-16A-3P+T-220\\240VCA-IP44-9H AZUL",
+    "brand": "Soprano",
+    "price": 21.56,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1351",
+    "code": "1351",
+    "name": "TOM. SOB. TSS-4206-32A-3P+T-380\\440VCA-IP44-6H VERM",
+    "brand": "Soprano",
+    "price": 30.97,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1429",
+    "code": "1429",
+    "name": "TOM. SOB. TSS-4209-32A-3P+T-220\\240VCA-IP44-9H AZUL",
+    "brand": "Soprano",
+    "price": 30.77,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3168",
+    "code": "3168",
+    "name": "ADESICO ARALDITE HOBBY 23G TEKBOND",
+    "brand": "Tekbond",
+    "price": 28.69,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3167",
+    "code": "3167",
+    "name": "ADESIVO ARALDITE HOBBY 16G TEKBOND",
+    "brand": "Tekbond",
+    "price": 19.95,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3182",
+    "code": "3182",
+    "name": "ADESIVO INST 793 100G BICO ANTIENTUP TEKBOND",
+    "brand": "Tekbond",
+    "price": 36.28,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3183",
+    "code": "3183",
+    "name": "ADESIVO INST 793 20G BICO ANTIENTUP CX 10 TEKBOND",
+    "brand": "Tekbond",
+    "price": 9.72,
+    "multiple": "10",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3184",
+    "code": "3184",
+    "name": "ADESIVO INST 793 50G BICO ANTIENTUP TEKBOND",
+    "brand": "Tekbond",
+    "price": 24.78,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3159",
+    "code": "3159",
+    "name": "ADESIVO PARA TUBO PVC 175G TEK BOND",
+    "brand": "Tekbond",
+    "price": 9.3,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3162",
+    "code": "3162",
+    "name": "ADESIVO PARA TUBO PVC 75G TEK BOND",
+    "brand": "Tekbond",
+    "price": 9.27,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3160",
+    "code": "3160",
+    "name": "ADESIVO PARA TUBO PVC 850 G TEK BOND",
+    "brand": "Tekbond",
+    "price": 15.81,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3163",
+    "code": "3163",
+    "name": "ANEL VEDAÇÃO COM GUIA 150G TEK BOND",
+    "brand": "Tekbond",
+    "price": 5.53,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3165",
+    "code": "3165",
+    "name": "COLA BRANCA PVA EXTRA 500G TEK BOND",
+    "brand": "Tekbond",
+    "price": 15.35,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3190",
+    "code": "3190",
+    "name": "COLA CONTATO 200G TEKBOND",
+    "brand": "Tekbond",
+    "price": 17.22,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3191",
+    "code": "3191",
+    "name": "COLA CONTATO 30G BLISTER TEKBOND",
+    "brand": "Tekbond",
+    "price": 8.36,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3192",
+    "code": "3192",
+    "name": "COLA CONTATO 400G TEKBOND",
+    "brand": "Tekbond",
+    "price": 32.67,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3193",
+    "code": "3193",
+    "name": "COLA CONTATO 750G TEKBOND",
+    "brand": "Tekbond",
+    "price": 43.05,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3164",
+    "code": "3164",
+    "name": "DESENGIPANTE TEK LUB 300ML / 150 GR TEK BOND",
+    "brand": "Tekbond",
+    "price": 4.14,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3195",
+    "code": "3195",
+    "name": "ESPELHO FIX 85G BLISTER TEKBOND",
+    "brand": "Tekbond",
+    "price": 18.96,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3196",
+    "code": "3196",
+    "name": "ESPONJA MAGICA LEVE 3 PAGUE 2 TEKBOND",
+    "brand": "Tekbond",
+    "price": 12.92,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3197",
+    "code": "3197",
+    "name": "ESPUMA EXPANSIVA PU 230G/300ML TEKBOND",
+    "brand": "Tekbond",
+    "price": 16.33,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3199",
+    "code": "3199",
+    "name": "FITA BOPP EMPACOTAMENTO MARROM 48MM40M C/4RL TEKBOND",
+    "brand": "Tekbond",
+    "price": 15.84,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3198",
+    "code": "3198",
+    "name": "FITA BOPP EMPACOTAMENTO TRANSP 48MM40M C/4RL TEKBOND",
+    "brand": "Tekbond",
+    "price": 15.84,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3170",
+    "code": "3170",
+    "name": "MASSA EPOXI 100G TEKBOND",
+    "brand": "Tekbond",
+    "price": 5.34,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3169",
+    "code": "3169",
+    "name": "MASSA EPOXI 50G TEKBOND",
+    "brand": "Tekbond",
+    "price": 3.15,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3185",
+    "code": "3185",
+    "name": "PU40 BRANCO 310ML CARTUCHO TEKBOND",
+    "brand": "Tekbond",
+    "price": 40.99,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3186",
+    "code": "3186",
+    "name": "PU40 CINZA 310ML CARTUCHO TEKBOND",
+    "brand": "Tekbond",
+    "price": 40.99,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3188",
+    "code": "3188",
+    "name": "PU40 FIX PRETO 387G CARTUCHO TEKBOND",
+    "brand": "Tekbond",
+    "price": 12.24,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3187",
+    "code": "3187",
+    "name": "PU40 PRETO 310ML CARTUCHO TEKBOND",
+    "brand": "Tekbond",
+    "price": 40.99,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3172",
+    "code": "3172",
+    "name": "SILICNE ACETICO 256G CINZA TEKBOND",
+    "brand": "Tekbond",
+    "price": 10.14,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3171",
+    "code": "3171",
+    "name": "SILICONE ACETICO 256G BRANCO TEKBOND",
+    "brand": "Tekbond",
+    "price": 10.14,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3180",
+    "code": "3180",
+    "name": "SILICONE ACETICO 256G CONSTR TRANSP TEKCOND",
+    "brand": "Tekbond",
+    "price": 10.14,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3173",
+    "code": "3173",
+    "name": "SILICONE ACETICO 256G PRETO TEKBOND",
+    "brand": "Tekbond",
+    "price": 10.14,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3175",
+    "code": "3175",
+    "name": "SILICONE ACETICO 50G BRANCO BLISTER TEKCOND",
+    "brand": "Tekbond",
+    "price": 6.54,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3176",
+    "code": "3176",
+    "name": "SILICONE ACETICO 50G CINZA ALTA TEMP BLISTER TEKCOND",
+    "brand": "Tekbond",
+    "price": 7.24,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3181",
+    "code": "3181",
+    "name": "SILICONE ACETICO 50G CONSTR TRANSP TEKCOND",
+    "brand": "Tekbond",
+    "price": 4.99,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3177",
+    "code": "3177",
+    "name": "SILICONE ACETICO 50G PRETO ALTA TEMP BLISTER TEKCOND",
+    "brand": "Tekbond",
+    "price": 7.24,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3178",
+    "code": "3178",
+    "name": "SILICONE ACETICO 50G TRANSP BLISTER TEKCOND",
+    "brand": "Tekbond",
+    "price": 5.18,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-488",
+    "code": "488",
+    "name": "SILICONE ACETICO 50G TRANSP TEKBOND",
+    "brand": "Tekbond",
+    "price": 4.92,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3179",
+    "code": "3179",
+    "name": "SILICONE ACETICO 50G VERMELHO ALTA TEMP BLISTER TEKCOND",
+    "brand": "Tekbond",
+    "price": 7.24,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-3174",
+    "code": "3174",
+    "name": "SILICONE ACETICO ALTA TEMP VERMELHO 280G TEKBOND",
+    "brand": "Tekbond",
+    "price": 19.53,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2673",
+    "code": "2673",
+    "name": "BASE DE MONTAGEM TRILHO DIN - 221-500 4MM WAGO (EMB 10PÇ)",
+    "brand": "WAGO",
+    "price": 4.67,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2674",
+    "code": "2674",
+    "name": "BASE DE MONTAGEM TRILHO DIN - 221-510 6MM WAGO (EMB 10PÇ)",
+    "brand": "WAGO",
+    "price": 6.42,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2365",
+    "code": "2365",
+    "name": "CONECTOR 10P 221-420 32A WAGO (EMB 15 PÇ)",
+    "brand": "WAGO",
+    "price": 9.19,
+    "multiple": "15",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1875",
+    "code": "1875",
+    "name": "CONECTOR 2P 221-412 32A WAGO (EMB 100 PÇ)",
+    "brand": "WAGO",
+    "price": 2.3,
+    "multiple": "100",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2166",
+    "code": "2166",
+    "name": "CONECTOR 2P 221-612 41A 450V WAGO (EMB 50 PÇ)",
+    "brand": "WAGO",
+    "price": 4.63,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2167",
+    "code": "2167",
+    "name": "CONECTOR 3P 221-413 32A WAGO (EMB 50 PÇ)",
+    "brand": "WAGO",
+    "price": 3.02,
+    "multiple": "50",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1876",
+    "code": "1876",
+    "name": "CONECTOR 3P 221-613 41A 450V WAGO (EMB 30 PÇ)",
+    "brand": "WAGO",
+    "price": 5.09,
+    "multiple": "30",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1877",
+    "code": "1877",
+    "name": "CONECTOR 5P 221-415 32A 450V WAGO (EMB 25 PÇ)",
+    "brand": "WAGO",
+    "price": 4.63,
+    "multiple": "25",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-1883",
+    "code": "1883",
+    "name": "CONECTOR 5P 221-615 41A 450V WAGO (EMB 15 PÇ)",
+    "brand": "WAGO",
+    "price": 8.59,
+    "multiple": "15",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2168",
+    "code": "2168",
+    "name": "CONECTOR IN LINE MAX 4MM2 221-2411 WAGO (EMB 60 PÇ)",
+    "brand": "WAGO",
+    "price": 2.97,
+    "multiple": "60",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2651",
+    "code": "2651",
+    "name": "GEL BOX PROTECAO POR GEL P/LINHA 221 ATE 4MM TAMANHA 1 CINZA 207-1331 WAGO",
+    "brand": "WAGO",
+    "price": 46.4,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2652",
+    "code": "2652",
+    "name": "GEL BOX PROTECAO POR GEL P/LINHA 221 ATE 4MM TAMANHA 2 CINZA 207-1332 WAGO",
+    "brand": "WAGO",
+    "price": 65.74,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2653",
+    "code": "2653",
+    "name": "GEL BOX PROTECAO POR GEL P/LINHA 221 ATE 4MM TAMANHA 3 CINZA 207-1333 WAGO",
+    "brand": "WAGO",
+    "price": 86.99,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2656",
+    "code": "2656",
+    "name": "GEL BOX PROTECAO POR GEL P/LINHA 221 ATE 6MM TAMANHA 1 CINZA 207-1431 WAGO",
+    "brand": "WAGO",
+    "price": 59.44,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2657",
+    "code": "2657",
+    "name": "GEL BOX PROTECAO POR GEL P/LINHA 221 ATE 6MM TAMANHA 2 CINZA 207-1432 WAGO",
+    "brand": "WAGO",
+    "price": 78.66,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2658",
+    "code": "2658",
+    "name": "GEL BOX PROTECAO POR GEL P/LINHA 221 ATE 6MM TAMANHA 3 CINZA 207-1433 WAGO",
+    "brand": "WAGO",
+    "price": 91.41,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2654",
+    "code": "2654",
+    "name": "GEL BOX PROTECAO POR GEL P/LINHA 221 INLINE ATE 4MM TAMANHA 1 CINZA 207-1372 WAGO",
+    "brand": "WAGO",
+    "price": 91.17,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2655",
+    "code": "2655",
+    "name": "GEL BOX PROTECAO POR GEL P/LINHA 221 INLINE ATE 4MM TAMANHA 2 CINZA 207-1373 WAGO",
+    "brand": "WAGO",
+    "price": 96.59,
+    "multiple": "4",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2659",
+    "code": "2659",
+    "name": "KIT 832 - 2 VIAS (832-1102/037-000 + 832-1202) 832-099/000-001 WAGO",
+    "brand": "WAGO",
+    "price": 156.61,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2660",
+    "code": "2660",
+    "name": "KIT 832 - 3 VIAS (832-1103/037-000 + 832-1203) 832-099/000-002 WAGO",
+    "brand": "WAGO",
+    "price": 176.5,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2661",
+    "code": "2661",
+    "name": "KIT 832 - 4 VIAS (832-1104/037-000 + 832-1204) 832-099/000-003 WAGO",
+    "brand": "WAGO",
+    "price": 233.44,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2951",
+    "code": "2951",
+    "name": "DUCHA BALLERINA 3 TEMPERATURA 5350W 220V BRANCO",
+    "brand": "Zagonel",
+    "price": 53.69,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2952",
+    "code": "2952",
+    "name": "DUCHA BALLERINA 3 TEMPERATURA 5400W 127V BRANCO",
+    "brand": "Zagonel",
+    "price": 53.69,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2948",
+    "code": "2948",
+    "name": "DUCHA FLUIR 4 TEMPERATURA 5500W 127V BRANCO",
+    "brand": "Zagonel",
+    "price": 80.58,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2949",
+    "code": "2949",
+    "name": "DUCHA FLUIR 4 TEMPERATURA 6800W 220V BRANCO",
+    "brand": "Zagonel",
+    "price": 80.58,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2945",
+    "code": "2945",
+    "name": "DUCHA GORDUCHA 4 TEMPERATURA 5450W 127V BRANCO",
+    "brand": "Zagonel",
+    "price": 63.86,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2973",
+    "code": "2973",
+    "name": "DUCHA GORDUCHA 4 TEMPERATURA 5700W 220V BRANCO",
+    "brand": "Zagonel",
+    "price": 63.86,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2946",
+    "code": "2946",
+    "name": "DUCHA IDEALE PLUS 4 TEMPERATURA 5500W 127V BRANCO",
+    "brand": "Zagonel",
+    "price": 67.79,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2947",
+    "code": "2947",
+    "name": "DUCHA IDEALE PLUS 4 TEMPERATURA 6800W 220V BRANCO",
+    "brand": "Zagonel",
+    "price": 67.79,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2940",
+    "code": "2940",
+    "name": "DUCHA MOMENT 4 TEMP 5500W 127V BRANCO",
+    "brand": "Zagonel",
+    "price": 105.62,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2981",
+    "code": "2981",
+    "name": "DUCHA MOMENT 4 TEMP 5500W 220V BRANCO",
+    "brand": "Zagonel",
+    "price": 105.62,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2941",
+    "code": "2941",
+    "name": "DUCHA MOMENT ELETRONICA 5500W 127V BRANCO",
+    "brand": "Zagonel",
+    "price": 129.55,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2942",
+    "code": "2942",
+    "name": "DUCHA MOMENT ELETRONICA 6800W 220V BRANCO",
+    "brand": "Zagonel",
+    "price": 129.55,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2943",
+    "code": "2943",
+    "name": "DUCHA MOMENT ELETRONICA 7500W 220V BRANCO",
+    "brand": "Zagonel",
+    "price": 129.55,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2974",
+    "code": "2974",
+    "name": "DUCHA QUADRATTA ELETRONICA 5500W 127 BRANCO ZAGONEL",
+    "brand": "Zagonel",
+    "price": 171.11,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2982",
+    "code": "2982",
+    "name": "DUCHA QUADRATTA ELETRONICA 5500W 127V BLACK",
+    "brand": "Zagonel",
+    "price": 188.16,
+    "multiple": "1",
+    "source": "catalog"
+  },
+  {
+    "id": "palifer-2950",
+    "code": "2950",
+    "name": "DUCHA QUADRATTA ELETRONICA 7700W 220V BLACK",
+    "brand": "Zagonel",
+    "price": 188.16,
+    "multiple": "1",
+    "source": "catalog"
+  }
+]
