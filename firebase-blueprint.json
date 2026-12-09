@@ -457,6 +457,10 @@
           "minLength": 0,
           "maxLength": 30
         },
+        "stock": {
+          "type": "number",
+          "description": "Current inventory quantity available in stock."
+        },
         "source": {
           "type": "string",
           "enum": ["catalog", "custom"]
@@ -485,6 +489,103 @@
         "multiple",
         "source",
         "updatedAtISO",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StockEntry": {
+      "title": "StockEntry",
+      "description": "Goods intake / stock receipt record imported via Excel or entered manually.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "entryDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "supplier": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "invoiceNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "source": {
+          "type": "string",
+          "enum": ["excel", "manual"]
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "totalItems": {
+          "type": "number"
+        },
+        "totalQuantity": {
+          "type": "number"
+        },
+        "totalCost": {
+          "type": "number"
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list (max 300) of received stock items."
+        },
+        "createdAtISO": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "sellerId",
+        "sellerName",
+        "entryDate",
+        "supplier",
+        "invoiceNumber",
+        "source",
+        "fileName",
+        "notes",
+        "totalItems",
+        "totalQuantity",
+        "totalCost",
+        "items",
+        "createdAtISO",
         "createdAt",
         "updatedAt"
       ]
@@ -582,7 +683,11 @@
     },
     "/customProducts/{productId}": {
       "schema": { "$ref": "#/entities/CustomProduct" },
-      "description": "Seller-added products and custom prices persisted in Firestore."
+      "description": "Catalog price/stock overrides and seller-added products persisted in Firestore."
+    },
+    "/stockEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/StockEntry" },
+      "description": "Goods intake / stock entry batches recorded via Excel import or manual entry."
     },
     "/companySettings/{docId}": {
       "schema": { "$ref": "#/entities/CompanySettings" },

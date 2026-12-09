@@ -23,6 +23,7 @@ import { QuoteBuilder } from './components/QuoteBuilder';
 import { SavedQuotes } from './components/SavedQuotes';
 import { SellersView } from './components/SellersView';
 import { Sidebar } from './components/Sidebar';
+import { StockCommitPayload, StockEntryView } from './components/StockEntryView';
 import { auth } from './firebase';
 import {
   confirmOrderAtomicBatch,
@@ -31,9 +32,11 @@ import {
   deleteCustomerDoc,
   deleteCustomProductDoc,
   deleteQuoteDoc,
+  deleteStockEntryDoc,
   ensureSellerProfile,
   isBootstrappedAdminEmail,
   loadCompanySettingsDoc,
+  recordStockEntryBatch,
   sanitizeDocId,
   saveCompanySettingsDoc,
   saveCustomerDoc,
@@ -44,6 +47,7 @@ import {
   subscribeCustomProducts,
   subscribeQuotes,
   subscribeSellers,
+  subscribeStockEntries,
   updateBoletoDoc,
   updateSellerProfileDoc,
 } from './services/firestoreService';
@@ -59,6 +63,8 @@ import {
   QuoteStatus,
   SellerProfile,
   SellerRole,
+  StockEntry,
+  StockEntryItem,
   ToastMessage,
 } from './types';
 import {
@@ -96,6 +102,7 @@ const TAB_BREADCRUMB: Record<ActiveTab, string> = {
   customers: 'Clientes',
   finance: 'Financeiro',
   catalog: 'Catálogo e Preços',
+  stock: 'Entrada de Mercadorias',
   sellers: 'Vendedores',
   settings: 'Empresa e Backup',
 };
@@ -118,6 +125,7 @@ export default function App() {
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [boletos, setBoletos] = useState<BoletoEntry[]>([]);
   const [quotes, setQuotes] = useState<Quote[]>([]);
+  const [stockEntries, setStockEntries] = useState<StockEntry[]>([]);
   const [cloudLoaded, setCloudLoaded] = useState(false);
 
   const [activeQuote, setActiveQuote] = useState<Quote>(() => {
@@ -205,6 +213,7 @@ export default function App() {
         setCustomers([]);
         setBoletos([]);
         setCloudCustomProducts([]);
+        setStockEntries([]);
         setCloudLoaded(false);
         return;
       }
@@ -248,6 +257,7 @@ export default function App() {
     const unsubCustomers = subscribeCustomers(uid, isAdmin, setCustomers);
     const unsubBoletos = subscribeBoletos(uid, isAdmin, setBoletos);
     const unsubProducts = subscribeCustomProducts(uid, isAdmin, setCloudCustomProducts);
+    const unsubStockEntries = subscribeStockEntries(uid, isAdmin, setStockEntries);
 
     void loadCompanySettingsDoc()
       .then((cloudSettings) => {
@@ -269,6 +279,7 @@ export default function App() {
       unsubCustomers();
       unsubBoletos();
       unsubProducts();
+      unsubStockEntries();
     };
   }, [authReady, uid, isAdmin, sellerActive]);
 
@@ -587,6 +598,7 @@ export default function App() {
       brand: string;
       price: number;
       multiple: string;
+      stock?: number;
     }) => {
       if (!currentSeller) return;
       const now = new Date().toISOString();
@@ -599,6 +611,7 @@ export default function App() {
           brand: data.brand,
           price: data.price,
           multiple: data.multiple,
+          stock: data.stock !== undefined ? data.stock : existing?.stock,
           source: existing?.source || 'custom',
           sellerId: existing?.sellerId || currentSeller.uid,
           updatedAt: now,
@@ -617,6 +630,7 @@ export default function App() {
         brand: data.brand,
         price: data.price,
         multiple: data.multiple,
+        stock: data.stock,
         source: 'custom',
         updatedAt: now,
       };
@@ -624,6 +638,160 @@ export default function App() {
       pushToast(`Produto incluído no catálogo: ${created.name} (${formatBRL(created.price)})`);
     },
     [currentSeller, products, cloudCustomProducts, pushToast]
+  );
+
+  // Goods Intake / Stock Entry batch commit (Excel or Manual)
+  const handleCommitStockEntry = useCallback(
+    async (payload: StockCommitPayload) => {
+      if (!currentSeller || payload.items.length === 0) return;
+      const nowISO = new Date().toISOString();
+
+      const byId = new Map<string, Product>();
+      const byCode = new Map<string, Product>();
+      const byName = new Map<string, Product>();
+      for (const p of products) {
+        byId.set(p.id, p);
+        const nc = normalizeSearch(p.code);
+        if (nc) byCode.set(nc, p);
+        const nn = normalizeSearch(p.name);
+        if (nn) byName.set(nn, p);
+      }
+
+      const cloudIds = new Set(cloudCustomProducts.map((p) => p.id));
+      const pendingProducts = new Map<string, { product: Product; existsInCloud: boolean }>();
+      const workingCatalog: Product[] = [...products];
+      const entryItems: StockEntryItem[] = [];
+
+      for (let i = 0; i < payload.items.length; i += 1) {
+        const raw = payload.items[i];
+        const qty = Math.max(1, Math.round(raw.quantity));
+        const unitPrice = Math.max(0, Math.round(raw.unitPrice * 100) / 100);
+        const normCode = normalizeSearch(raw.code);
+        const normName = normalizeSearch(raw.name);
+
+        const existing =
+          (raw.productId ? byId.get(raw.productId) : undefined) ||
+          (normCode ? byCode.get(normCode) : undefined) ||
+          (normName ? byName.get(normName) : undefined);
+
+        if (existing) {
+          const pending = pendingProducts.get(existing.id);
+          const currentProd = pending ? pending.product : existing;
+          const prevStock = currentProd.stock ?? 0;
+          const nextStock = prevStock + qty;
+
+          const updatedProduct: Product = {
+            ...currentProd,
+            price:
+              payload.updateCatalogPrice && unitPrice > 0
+                ? unitPrice
+                : currentProd.price,
+            stock: nextStock,
+            updatedAt: nowISO,
+          };
+
+          pendingProducts.set(updatedProduct.id, {
+            product: updatedProduct,
+            existsInCloud: cloudIds.has(updatedProduct.id),
+          });
+          byId.set(updatedProduct.id, updatedProduct);
+
+          entryItems.push({
+            productId: updatedProduct.id,
+            code: updatedProduct.code,
+            name: updatedProduct.name,
+            brand: updatedProduct.brand,
+            quantity: qty,
+            unitPrice: unitPrice > 0 ? unitPrice : updatedProduct.price,
+            previousStock: prevStock,
+            newStock: nextStock,
+            isNewProduct: false,
+          });
+        } else {
+          const newCode = raw.code.trim() || generateNextCustomCode(workingCatalog);
+          const newId = sanitizeDocId(
+            `custom-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 5)}`,
+            'custom'
+          );
+          const createdProduct: Product = {
+            id: newId,
+            sellerId: currentSeller.uid,
+            code: newCode,
+            name: raw.name.trim().toUpperCase(),
+            brand: raw.brand.trim() || 'Próprio',
+            price: unitPrice,
+            multiple: raw.multiple.trim() || '1',
+            stock: qty,
+            source: 'custom',
+            updatedAt: nowISO,
+          };
+
+          workingCatalog.push(createdProduct);
+          byId.set(createdProduct.id, createdProduct);
+          if (normalizeSearch(createdProduct.code)) {
+            byCode.set(normalizeSearch(createdProduct.code), createdProduct);
+          }
+          if (normalizeSearch(createdProduct.name)) {
+            byName.set(normalizeSearch(createdProduct.name), createdProduct);
+          }
+
+          pendingProducts.set(createdProduct.id, {
+            product: createdProduct,
+            existsInCloud: false,
+          });
+
+          entryItems.push({
+            productId: createdProduct.id,
+            code: createdProduct.code,
+            name: createdProduct.name,
+            brand: createdProduct.brand,
+            quantity: qty,
+            unitPrice,
+            previousStock: 0,
+            newStock: qty,
+            isNewProduct: true,
+          });
+        }
+      }
+
+      const totalQuantity = entryItems.reduce((s, it) => s + it.quantity, 0);
+      const totalCost = entryItems.reduce((s, it) => s + it.quantity * it.unitPrice, 0);
+
+      const entry: StockEntry = {
+        id: sanitizeDocId(`stock-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, 'stock'),
+        sellerId: currentSeller.uid,
+        sellerName: currentSeller.name,
+        entryDate: payload.entryDate || todayISODate(),
+        supplier: payload.supplier,
+        invoiceNumber: payload.invoiceNumber,
+        source: payload.source,
+        fileName: payload.fileName,
+        notes: payload.notes,
+        totalItems: entryItems.length,
+        totalQuantity,
+        totalCost,
+        items: entryItems,
+        createdAt: nowISO,
+      };
+
+      await recordStockEntryBatch(entry, Array.from(pendingProducts.values()), currentSeller);
+      const newProductsCount = entryItems.filter((i) => i.isNewProduct).length;
+      pushToast(
+        `Entrada registrada no estoque: +${totalQuantity.toLocaleString('pt-BR')} un. em ${entryItems.length} ${
+          entryItems.length === 1 ? 'item' : 'itens'
+        }${newProductsCount > 0 ? ` (${newProductsCount} novos no catálogo)` : ''}.`,
+        'success'
+      );
+    },
+    [currentSeller, products, cloudCustomProducts, pushToast]
+  );
+
+  const handleDeleteStockEntry = useCallback(
+    (entryId: string) => {
+      void deleteStockEntryDoc(entryId);
+      pushToast('Registro de entrada removido do histórico.', 'warning');
+    },
+    [pushToast]
   );
 
   const handleQuickUpdatePrice = useCallback(
@@ -1183,6 +1351,7 @@ export default function App() {
         openBoletosCount={openBoletosCount}
         productsCount={products.length}
         customProductsCount={customProductsCount}
+        stockEntriesCount={stockEntries.length}
         sellersCount={sellers.length}
         currentSeller={currentSeller}
         isAdmin={isAdmin}
@@ -1409,12 +1578,23 @@ export default function App() {
                 setEditingProduct(null);
                 setProductModalOpen(true);
               }}
+              onOpenStockEntry={() => setActiveTab('stock')}
               onEditProduct={(product) => {
                 setEditingProduct(product);
                 setProductModalOpen(true);
               }}
               onQuickUpdatePrice={handleQuickUpdatePrice}
               onDeleteProduct={handleDeleteProduct}
+            />
+          )}
+
+          {activeTab === 'stock' && (
+            <StockEntryView
+              products={products}
+              stockEntries={stockEntries}
+              isAdmin={isAdmin}
+              onCommitStockEntry={handleCommitStockEntry}
+              onDeleteStockEntry={handleDeleteStockEntry}
             />
           )}
 

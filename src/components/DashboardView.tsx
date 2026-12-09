@@ -12,6 +12,7 @@ import {
   FolderClock,
   FolderOpen,
   Package,
+  PackagePlus,
   Plus,
   Settings,
   UserCheck,
@@ -309,6 +310,14 @@ export function DashboardView({
           )}
           <button
             type="button"
+            onClick={() => onNavigate('stock')}
+            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#162C42] bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition-colors whitespace-nowrap"
+          >
+            <PackagePlus className="w-4 h-4" />
+            Entrada Mercadorias (Excel)
+          </button>
+          <button
+            type="button"
             onClick={onStartNewQuote}
             className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#162C42] hover:bg-[#1E3A57] rounded-lg transition-colors whitespace-nowrap"
           >
@@ -379,7 +388,15 @@ export function DashboardView({
           <h2 id="main-menu-heading" className="font-display text-base font-semibold text-slate-900">
             Menu Principal
           </h2>
-          <div className="flex items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <button
+              type="button"
+              onClick={() => onNavigate('stock')}
+              className="inline-flex items-center gap-1 px-2.5 py-1 font-medium text-[#162C42] bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-md transition-colors whitespace-nowrap"
+            >
+              <PackagePlus className="w-3.5 h-3.5" />
+              Entrada Excel
+            </button>
             <button
               type="button"
               onClick={onOpenNewCustomer}

@@ -199,7 +199,7 @@ service cloud.firestore {
         ]) &&
         data.keys().hasOnly([
           'id', 'sellerId', 'code', 'name', 'brand', 'price', 'multiple',
-          'source', 'updatedAtISO', 'createdAt', 'updatedAt'
+          'stock', 'source', 'updatedAtISO', 'createdAt', 'updatedAt'
         ]) &&
         isValidId(data.id) &&
         data.id == productId &&
@@ -209,8 +209,39 @@ service cloud.firestore {
         data.brand is string && data.brand.size() <= 80 &&
         data.price is number && data.price >= 0 && data.price <= 100000000 &&
         data.multiple is string && data.multiple.size() <= 30 &&
+        (!('stock' in data) || (data.stock is number && data.stock >= 0 && data.stock <= 10000000)) &&
         data.source in ['catalog', 'custom'] &&
         data.updatedAtISO is string && data.updatedAtISO.size() >= 1 && data.updatedAtISO.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStockEntry(data, entryId) {
+      return data.keys().hasAll([
+          'id', 'sellerId', 'sellerName', 'entryDate', 'supplier', 'invoiceNumber',
+          'source', 'fileName', 'notes', 'totalItems', 'totalQuantity', 'totalCost',
+          'items', 'createdAtISO', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'sellerId', 'sellerName', 'entryDate', 'supplier', 'invoiceNumber',
+          'source', 'fileName', 'notes', 'totalItems', 'totalQuantity', 'totalCost',
+          'items', 'createdAtISO', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == entryId &&
+        isValidId(data.sellerId) &&
+        data.sellerName is string && data.sellerName.size() >= 1 && data.sellerName.size() <= 120 &&
+        data.entryDate is string && data.entryDate.size() >= 1 && data.entryDate.size() <= 20 &&
+        data.supplier is string && data.supplier.size() <= 160 &&
+        data.invoiceNumber is string && data.invoiceNumber.size() <= 60 &&
+        data.source in ['excel', 'manual'] &&
+        data.fileName is string && data.fileName.size() <= 160 &&
+        data.notes is string && data.notes.size() <= 1000 &&
+        data.totalItems is number && data.totalItems >= 1 && data.totalItems <= 300 &&
+        data.totalQuantity is number && data.totalQuantity >= 1 && data.totalQuantity <= 10000000 &&
+        data.totalCost is number && data.totalCost >= 0 && data.totalCost <= 1000000000 &&
+        data.items is list && data.items.size() >= 1 && data.items.size() <= 300 && data.items[0] is map &&
+        data.createdAtISO is string && data.createdAtISO.size() >= 1 && data.createdAtISO.size() <= 40 &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
     }
@@ -404,10 +435,10 @@ service cloud.firestore {
       );
     }
 
-    // 6. Seller Custom Products / Price Overrides
+    // 6. Shared Catalog Products, Price Overrides & Inventory Balances
     match /customProducts/{productId} {
-      allow get: if isVerified() && isValidId(productId) && (existing().sellerId == request.auth.uid || isAdmin());
-      allow list: if isVerified() && (existing().sellerId == request.auth.uid || isAdmin());
+      allow get: if isVerified() && isValidId(productId) && (isActiveSeller(request.auth.uid) || isAdmin());
+      allow list: if isVerified() && (isActiveSeller(request.auth.uid) || isAdmin());
 
       allow create: if isVerified() &&
         isValidId(productId) &&
@@ -424,18 +455,33 @@ service cloud.firestore {
         incoming().sellerId == existing().sellerId &&
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time &&
-        (
-          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
-            'code', 'name', 'brand', 'price', 'multiple', 'updatedAtISO', 'updatedAt'
-          ])) ||
-          (existing().sellerId == request.auth.uid &&
-            isActiveSeller(request.auth.uid) &&
-            incoming().diff(existing()).affectedKeys().hasOnly([
-              'code', 'name', 'brand', 'price', 'multiple', 'updatedAtISO', 'updatedAt'
-            ]))
-        );
+        (isAdmin() || isActiveSeller(request.auth.uid)) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'code', 'name', 'brand', 'price', 'multiple', 'stock', 'updatedAtISO', 'updatedAt'
+        ]);
 
       allow delete: if isVerified() && isValidId(productId) && (
+        isAdmin() ||
+        (existing().sellerId == request.auth.uid && isActiveSeller(request.auth.uid))
+      );
+    }
+
+    // 7. Stock Entries (Goods Intake via Excel / Manual)
+    match /stockEntries/{entryId} {
+      allow get: if isVerified() && isValidId(entryId) && (existing().sellerId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (existing().sellerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerified() &&
+        isValidId(entryId) &&
+        isValidStockEntry(incoming(), entryId) &&
+        incoming().sellerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (isActiveSeller(incoming().sellerId) || isAdmin());
+
+      allow update: if false;
+
+      allow delete: if isVerified() && isValidId(entryId) && (
         isAdmin() ||
         (existing().sellerId == request.auth.uid && isActiveSeller(request.auth.uid))
       );

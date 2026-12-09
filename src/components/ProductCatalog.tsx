@@ -3,6 +3,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  FileSpreadsheet,
   Pencil,
   Plus,
   Search,
@@ -22,6 +23,7 @@ interface ProductCatalogProps {
   products: Product[];
   onAddProductToQuote: (product: Product) => void;
   onOpenNewProduct: () => void;
+  onOpenStockEntry: () => void;
   onEditProduct: (product: Product) => void;
   onQuickUpdatePrice: (productId: string, newPrice: number) => void;
   onDeleteProduct: (productId: string) => void;
@@ -33,6 +35,7 @@ export function ProductCatalog({
   products,
   onAddProductToQuote,
   onOpenNewProduct,
+  onOpenStockEntry,
   onEditProduct,
   onQuickUpdatePrice,
   onDeleteProduct,
@@ -46,12 +49,14 @@ export function ProductCatalog({
   const brandSummary = useMemo(() => {
     const counts = new Map<string, number>();
     let customCount = 0;
+    let inStockCount = 0;
     for (const p of products) {
       counts.set(p.brand, (counts.get(p.brand) || 0) + 1);
       if (p.source === 'custom') customCount += 1;
+      if ((p.stock ?? 0) > 0) inStockCount += 1;
     }
     const brands = Array.from(counts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
-    return { brands, customCount };
+    return { brands, customCount, inStockCount };
   }, [products]);
 
   const filtered = useMemo(() => {
@@ -60,7 +65,13 @@ export function ProductCatalog({
 
     return products.filter((p) => {
       if (selectedBrand === 'CUSTOM' && p.source !== 'custom') return false;
-      if (selectedBrand !== 'ALL' && selectedBrand !== 'CUSTOM' && p.brand !== selectedBrand) {
+      if (selectedBrand === 'IN_STOCK' && (p.stock ?? 0) <= 0) return false;
+      if (
+        selectedBrand !== 'ALL' &&
+        selectedBrand !== 'CUSTOM' &&
+        selectedBrand !== 'IN_STOCK' &&
+        p.brand !== selectedBrand
+      ) {
         return false;
       }
       if (tokens.length === 0) return true;
@@ -107,14 +118,24 @@ export function ProductCatalog({
               {products.length} produtos armazenados · {brandSummary.customCount} cadastrados manualmente · Clique no preço para editar rapidamente
             </p>
           </div>
-          <button
-            type="button"
-            onClick={onOpenNewProduct}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#162C42] hover:bg-[#1E3A57] rounded-lg transition-colors whitespace-nowrap shrink-0"
-          >
-            <Plus className="w-4 h-4" />
-            Incluir Novo Produto
-          </button>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenStockEntry}
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-[#162C42] bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            >
+              <FileSpreadsheet className="w-4 h-4" />
+              Entrada via Excel
+            </button>
+            <button
+              type="button"
+              onClick={onOpenNewProduct}
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#162C42] hover:bg-[#1E3A57] rounded-lg transition-colors whitespace-nowrap shrink-0"
+            >
+              <Plus className="w-4 h-4" />
+              Incluir Novo Produto
+            </button>
+          </div>
         </div>
 
         {/* Search Input */}
@@ -157,6 +178,17 @@ export function ProductCatalog({
             }`}
           >
             Todos ({products.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSelectBrand('IN_STOCK')}
+            className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+              selectedBrand === 'IN_STOCK'
+                ? 'bg-[#162C42] text-white'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200/80'
+            }`}
+          >
+            Com Estoque ({brandSummary.inStockCount})
           </button>
           <button
             type="button"
@@ -214,7 +246,8 @@ export function ProductCatalog({
                     <th className="py-3 pl-5 pr-3 w-24">Código</th>
                     <th className="py-3 px-3 min-w-[260px]">Produto</th>
                     <th className="py-3 px-3 w-32">Fabricante</th>
-                    <th className="py-3 px-3 text-right w-24">Múltiplo</th>
+                    <th className="py-3 px-3 text-right w-20">Múlt.</th>
+                    <th className="py-3 px-3 text-right w-24">Estoque</th>
                     <th className="py-3 px-3 text-right w-36">Preço Unit.</th>
                     <th className="py-3 pl-3 pr-5 text-right w-48">Ações</th>
                   </tr>
@@ -222,6 +255,7 @@ export function ProductCatalog({
                 <tbody className="divide-y divide-slate-100 text-sm">
                   {pageItems.map((p) => {
                     const isEditingPrice = editingPriceId === p.id;
+                    const stockQty = p.stock ?? 0;
                     return (
                       <tr key={p.id} className="hover:bg-slate-50/80 transition-colors">
                         <td className="py-2.5 pl-5 pr-3 font-mono text-xs font-semibold text-[#162C42] whitespace-nowrap">
@@ -240,6 +274,17 @@ export function ProductCatalog({
                         </td>
                         <td className="py-2.5 px-3 text-right font-mono text-xs tabular-nums text-slate-500 whitespace-nowrap">
                           {p.multiple}
+                        </td>
+                        <td className="py-2.5 px-3 text-right font-mono text-xs tabular-nums whitespace-nowrap">
+                          <span
+                            className={
+                              stockQty > 0
+                                ? 'font-bold text-emerald-700'
+                                : 'text-slate-400'
+                            }
+                          >
+                            {stockQty.toLocaleString('pt-BR')}
+                          </span>
                         </td>
                         <td className="py-2.5 px-3 text-right whitespace-nowrap">
                           {isEditingPrice ? (

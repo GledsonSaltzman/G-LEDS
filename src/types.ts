@@ -20,9 +20,41 @@ export interface Product {
   brand: string;
   price: number;
   multiple: string;
+  stock?: number;
   source: ProductSource;
   sellerId?: string;
   updatedAt?: string;
+}
+
+export type StockEntrySource = 'excel' | 'manual';
+
+export interface StockEntryItem {
+  productId: string;
+  code: string;
+  name: string;
+  brand: string;
+  quantity: number;
+  unitPrice: number;
+  previousStock: number;
+  newStock: number;
+  isNewProduct: boolean;
+}
+
+export interface StockEntry {
+  id: string;
+  sellerId?: string;
+  sellerName?: string;
+  entryDate: string;
+  supplier: string;
+  invoiceNumber: string;
+  source: StockEntrySource;
+  fileName?: string;
+  notes?: string;
+  totalItems: number;
+  totalQuantity: number;
+  totalCost: number;
+  items: StockEntryItem[];
+  createdAt: string;
 }
 
 export interface Customer {
@@ -127,6 +159,7 @@ export type ActiveTab =
   | 'customers'
   | 'finance'
   | 'catalog'
+  | 'stock'
   | 'sellers'
   | 'settings';
 

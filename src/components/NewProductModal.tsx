@@ -16,6 +16,7 @@ interface NewProductModalProps {
     brand: string;
     price: number;
     multiple: string;
+    stock?: number;
   }) => void;
 }
 
@@ -32,6 +33,7 @@ export function NewProductModal({
   const [brand, setBrand] = useState('');
   const [priceText, setPriceText] = useState('');
   const [multiple, setMultiple] = useState('1');
+  const [stockText, setStockText] = useState('');
   const [error, setError] = useState('');
   const nameInputRef = useRef<HTMLInputElement>(null);
 
@@ -44,12 +46,16 @@ export function NewProductModal({
       setBrand(editingProduct.brand);
       setPriceText(formatDecimalBR(editingProduct.price));
       setMultiple(editingProduct.multiple || '1');
+      setStockText(
+        typeof editingProduct.stock === 'number' ? String(editingProduct.stock) : ''
+      );
     } else {
       setCode(suggestedCode);
       setName('');
       setBrand('Próprio');
       setPriceText('');
       setMultiple('1');
+      setStockText('');
     }
     setTimeout(() => nameInputRef.current?.focus(), 40);
   }, [isOpen, editingProduct, suggestedCode]);
@@ -69,6 +75,10 @@ export function NewProductModal({
       return;
     }
 
+    const parsedStock = stockText.trim()
+      ? Math.max(0, Math.round(Number.parseFloat(stockText.replace(',', '.')) || 0))
+      : undefined;
+
     onSave({
       id: editingProduct?.id,
       code: code.trim() || suggestedCode,
@@ -76,6 +86,7 @@ export function NewProductModal({
       brand: brand.trim() || 'Próprio',
       price: Math.round(numericPrice * 100) / 100,
       multiple: multiple.trim() || '1',
+      stock: parsedStock,
     });
     onClose();
   };
@@ -155,7 +166,7 @@ export function NewProductModal({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label htmlFor="prod-brand" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Fabricante / Marca
@@ -166,7 +177,7 @@ export function NewProductModal({
                 list="brand-suggestions"
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
-                placeholder="Ex.: Próprio, Lorenzetti, Soprano"
+                placeholder="Ex.: G-leds"
                 className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#162C42] focus:ring-2 focus:ring-[#162C42]/15"
               />
               <datalist id="brand-suggestions">
@@ -179,7 +190,7 @@ export function NewProductModal({
 
             <div>
               <label htmlFor="prod-multiple" className="block text-xs font-medium text-slate-700 mb-1.5">
-                Múltiplo / Embalagem
+                Múltiplo / Emb.
               </label>
               <input
                 id="prod-multiple"
@@ -188,6 +199,22 @@ export function NewProductModal({
                 onChange={(e) => setMultiple(e.target.value)}
                 placeholder="1"
                 className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#162C42] focus:ring-2 focus:ring-[#162C42]/15"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="prod-stock" className="block text-xs font-medium text-slate-700 mb-1.5">
+                Estoque Atual
+              </label>
+              <input
+                id="prod-stock"
+                type="number"
+                min={0}
+                step={1}
+                value={stockText}
+                onChange={(e) => setStockText(e.target.value)}
+                placeholder="0"
+                className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#162C42] focus:ring-2 focus:ring-[#162C42]/15"
               />
             </div>
           </div>

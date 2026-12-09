@@ -27,6 +27,7 @@ import {
   Quote,
   SellerProfile,
   SellerRole,
+  StockEntry,
 } from '../types';
 import { todayISODate } from '../utils/format';
 
@@ -648,17 +649,15 @@ export async function deleteBoletoDoc(boletoId: string): Promise<void> {
 }
 
 // =============================================================================
-// Custom Products & Catalog Price Overrides
+// Custom Products, Catalog Price Overrides & Stock Balances
 // =============================================================================
 export function subscribeCustomProducts(
-  uid: string,
-  isAdmin: boolean,
+  _uid: string,
+  _isAdmin: boolean,
   onData: (products: Product[]) => void
 ): () => void {
   const path = 'customProducts';
-  const q = isAdmin
-    ? query(collection(db, path), limit(400))
-    : query(collection(db, path), where('sellerId', '==', uid), limit(400));
+  const q = query(collection(db, path), limit(1000));
 
   return onSnapshot(
     q,
@@ -673,6 +672,7 @@ export function subscribeCustomProducts(
           brand: String(data.brand || 'Próprio'),
           price: Number(data.price || 0),
           multiple: String(data.multiple || '1'),
+          stock: typeof data.stock === 'number' ? Number(data.stock) : undefined,
           source: data.source === 'catalog' ? 'catalog' : 'custom',
           updatedAt: String(data.updatedAtISO || ''),
         };
@@ -685,16 +685,9 @@ export function subscribeCustomProducts(
   );
 }
 
-export async function saveCustomProductDoc(
-  product: Product,
-  seller: SellerProfile,
-  existsInCloud: boolean
-): Promise<void> {
-  const safeId = sanitizeDocId(product.id, 'custom');
-  const path = `customProducts/${safeId}`;
+function buildCustomProductCommonPayload(product: Product) {
   const nowISO = new Date().toISOString();
-
-  const common = {
+  const common: Record<string, unknown> = {
     code: clampString(product.code, 40),
     name: clampString(product.name, 240, 'PRODUTO'),
     brand: clampString(product.brand, 80, 'Próprio'),
@@ -703,6 +696,20 @@ export async function saveCustomProductDoc(
     updatedAtISO: clampString(product.updatedAt || nowISO, 40, nowISO),
     updatedAt: serverTimestamp(),
   };
+  if (typeof product.stock === 'number' && Number.isFinite(product.stock)) {
+    common.stock = clampNumber(product.stock, 0, 10000000, 0);
+  }
+  return common;
+}
+
+export async function saveCustomProductDoc(
+  product: Product,
+  seller: SellerProfile,
+  existsInCloud: boolean
+): Promise<void> {
+  const safeId = sanitizeDocId(product.id, 'custom');
+  const path = `customProducts/${safeId}`;
+  const common = buildCustomProductCommonPayload(product);
 
   try {
     if (existsInCloud) {
@@ -730,6 +737,163 @@ export async function deleteCustomProductDoc(productId: string): Promise<void> {
   const path = `customProducts/${safeId}`;
   try {
     await deleteDoc(doc(db, 'customProducts', safeId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
+// =============================================================================
+// Stock Entries (Goods Intake via Excel or Manual)
+// =============================================================================
+export function subscribeStockEntries(
+  uid: string,
+  isAdmin: boolean,
+  onData: (entries: StockEntry[]) => void
+): () => void {
+  const path = 'stockEntries';
+  const q = isAdmin
+    ? query(collection(db, path), limit(200))
+    : query(collection(db, path), where('sellerId', '==', uid), limit(200));
+
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      const list: StockEntry[] = snapshot.docs.map((d) => {
+        const data = d.data();
+        return {
+          id: String(data.id || d.id),
+          sellerId: String(data.sellerId || ''),
+          sellerName: String(data.sellerName || ''),
+          entryDate: String(data.entryDate || todayISODate()),
+          supplier: String(data.supplier || ''),
+          invoiceNumber: String(data.invoiceNumber || ''),
+          source: data.source === 'excel' ? 'excel' : 'manual',
+          fileName: data.fileName ? String(data.fileName) : undefined,
+          notes: data.notes ? String(data.notes) : undefined,
+          totalItems: Number(data.totalItems || 0),
+          totalQuantity: Number(data.totalQuantity || 0),
+          totalCost: Number(data.totalCost || 0),
+          items: Array.isArray(data.items) ? data.items : [],
+          createdAt: String(data.createdAtISO || new Date().toISOString()),
+        };
+      });
+      list.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      onData(list);
+    },
+    (error) => {
+      handleFirestoreError(error, OperationType.LIST, path);
+    }
+  );
+}
+
+export async function recordStockEntryBatch(
+  entry: StockEntry,
+  productUpserts: Array<{ product: Product; existsInCloud: boolean }>,
+  seller: SellerProfile
+): Promise<void> {
+  const safeEntryId = sanitizeDocId(entry.id, 'stock');
+  const nowISO = new Date().toISOString();
+
+  const safeItems = entry.items.slice(0, 300).map((it) => ({
+    productId: sanitizeDocId(it.productId, 'prod'),
+    code: clampString(it.code, 40),
+    name: clampString(it.name, 240, 'PRODUTO'),
+    brand: clampString(it.brand, 80, 'Próprio'),
+    quantity: clampNumber(it.quantity, 1, 1000000, 1),
+    unitPrice: clampNumber(it.unitPrice, 0, 100000000, 0),
+    previousStock: clampNumber(it.previousStock, 0, 10000000, 0),
+    newStock: clampNumber(it.newStock, 0, 10000000, 0),
+    isNewProduct: Boolean(it.isNewProduct),
+  }));
+
+  const totalItems = Math.max(1, safeItems.length);
+  const totalQuantity = clampNumber(
+    safeItems.reduce((sum, it) => sum + it.quantity, 0),
+    1,
+    10000000,
+    1
+  );
+  const totalCost = clampNumber(
+    safeItems.reduce((sum, it) => sum + it.quantity * it.unitPrice, 0),
+    0,
+    1000000000,
+    0
+  );
+
+  const entryPayload = {
+    id: safeEntryId,
+    sellerId: seller.uid,
+    sellerName: clampString(seller.name, 120, 'Vendedor'),
+    entryDate: clampString(entry.entryDate || todayISODate(), 20, todayISODate()),
+    supplier: clampString(entry.supplier || '', 160),
+    invoiceNumber: clampString(entry.invoiceNumber || '', 60),
+    source: entry.source === 'excel' ? 'excel' : 'manual',
+    fileName: clampString(entry.fileName || '', 160),
+    notes: clampString(entry.notes || '', 1000),
+    totalItems,
+    totalQuantity,
+    totalCost,
+    items: safeItems,
+    createdAtISO: clampString(entry.createdAt || nowISO, 40, nowISO),
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  };
+
+  // Deduplicate product upserts by sanitized ID (last write wins)
+  const deduped = new Map<string, { product: Product; existsInCloud: boolean }>();
+  for (const item of productUpserts) {
+    const safeProdId = sanitizeDocId(item.product.id, 'custom');
+    deduped.set(safeProdId, {
+      product: { ...item.product, id: safeProdId },
+      existsInCloud: item.existsInCloud,
+    });
+  }
+
+  const ops = Array.from(deduped.values());
+  const CHUNK_SIZE = 380;
+
+  try {
+    for (let i = 0; i < ops.length; i += CHUNK_SIZE) {
+      const slice = ops.slice(i, i + CHUNK_SIZE);
+      const isLastChunk = i + CHUNK_SIZE >= ops.length;
+      const batch = writeBatch(db);
+
+      for (const { product, existsInCloud } of slice) {
+        const ref = doc(db, 'customProducts', product.id);
+        const common = buildCustomProductCommonPayload(product);
+        if (existsInCloud) {
+          batch.update(ref, common);
+        } else {
+          batch.set(ref, {
+            ...common,
+            id: product.id,
+            sellerId: seller.uid,
+            source: product.source === 'catalog' ? 'catalog' : 'custom',
+            createdAt: serverTimestamp(),
+          });
+        }
+      }
+
+      if (isLastChunk) {
+        batch.set(doc(db, 'stockEntries', safeEntryId), entryPayload);
+      }
+
+      await batch.commit();
+    }
+
+    if (ops.length === 0) {
+      await setDoc(doc(db, 'stockEntries', safeEntryId), entryPayload);
+    }
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, `stockEntries/${safeEntryId}`);
+  }
+}
+
+export async function deleteStockEntryDoc(entryId: string): Promise<void> {
+  const safeId = sanitizeDocId(entryId, 'stock');
+  const path = `stockEntries/${safeId}`;
+  try {
+    await deleteDoc(doc(db, 'stockEntries', safeId));
   } catch (error) {
     handleFirestoreError(error, OperationType.DELETE, path);
   }

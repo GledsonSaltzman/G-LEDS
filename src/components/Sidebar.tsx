@@ -4,6 +4,7 @@ import {
   LayoutDashboard,
   LogOut,
   Package,
+  PackagePlus,
   Settings,
   UserCheck,
   Users,
@@ -22,6 +23,7 @@ interface SidebarProps {
   openBoletosCount: number;
   productsCount: number;
   customProductsCount: number;
+  stockEntriesCount: number;
   sellersCount: number;
   currentSeller: SellerProfile;
   isAdmin: boolean;
@@ -39,6 +41,7 @@ export function Sidebar({
   openBoletosCount,
   productsCount,
   customProductsCount,
+  stockEntriesCount,
   sellersCount,
   currentSeller,
   isAdmin,
@@ -86,6 +89,12 @@ export function Sidebar({
       label: 'Catálogo e Preços',
       meta: String(productsCount),
       icon: Package,
+    },
+    {
+      id: 'stock',
+      label: 'Entrada / Estoque',
+      meta: String(stockEntriesCount),
+      icon: PackagePlus,
     },
     {
       id: 'sellers',
